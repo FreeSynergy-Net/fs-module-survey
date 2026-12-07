@@ -1,0 +1,27 @@
+[package]
+name = "fs-module-survey"
+description = "FreeSynergy module survey: the kind Survey in typed tables, the kinds of question and the answer conditions as objects, the design commands"
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+
+[dependencies]
+# The contract: Registry, ConditionSpec, Handler, Stamped, Refusal.
+fs-interfaces = { version = "0.5.4", registry = "freesynergy" }
+# The value rules of a text mark (BasicRules); FT-1 changes the one adapter `kind/field.rs`.
+fs-types = { version = "0.1.2", registry = "freesynergy" }
+fs-objects = { version = "0.1", registry = "freesynergy", features = ["v5"] }
+# Only the shape `Ballot`; counting is not this module's job.
+fs-tally = { version = "0.1", registry = "freesynergy" }
+turso = { version = "=0.8.3", default-features = false }
+
+[dev-dependencies]
+# The reader of `catalog/commands.json` the host uses.
+fs-module = { version = "0.5.4", registry = "freesynergy" }
+serde_json = "1"
+tempfile = "3"
+tokio = { version = "1", features = ["rt", "macros", "time"] }
