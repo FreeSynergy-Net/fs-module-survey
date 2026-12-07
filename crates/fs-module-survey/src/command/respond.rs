@@ -15,9 +15,7 @@ use super::unit::Script;
 use crate::ports::Ports;
 use crate::refuse::{bad, conflict, forbidden};
 use crate::state::SurveyState;
-use crate::store::{
-    SurveyRow, boxed, is_invited, keep, questions, spend, survey, token_class,
-};
+use crate::store::{SurveyRow, boxed, is_invited, keep, questions, spend, survey, token_class};
 use crate::way::{self, Class, Entry, IssuedTokens, Roll, Shown, Token, TokenHash};
 
 struct Found(Option<(TokenHash, Class)>);

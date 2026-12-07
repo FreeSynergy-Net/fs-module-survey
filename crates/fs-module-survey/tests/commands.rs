@@ -109,9 +109,9 @@ async fn a_survey_is_designed_published_and_closed() {
 }
 
 #[tokio::test]
-async fn admits_takes_one_leaf_and_anonymity_does_not_open_yet() {
+async fn admits_takes_one_leaf_and_the_public_way_does_not_open() {
     let fx = Fx::new().await;
-    let s = fx.survey("anonymous-once").await;
+    let s = fx.survey("public").await;
     let on = Some(s.as_str());
     assert!(
         fx.run("survey.update", on, &[("admits", "group.member")])
@@ -149,5 +149,11 @@ fn declared_is_handled() {
     let declared = read_commands(COMMANDS, |_| CommandKind::Record).unwrap();
     let mut keys: Vec<&str> = declared.iter().map(|c| c.key.as_str()).collect();
     keys.sort_unstable();
-    assert_eq!(keys, handlers(&Ports::default()).unwrap().keys().collect::<Vec<_>>());
+    assert_eq!(
+        keys,
+        handlers(&Ports::default())
+            .unwrap()
+            .keys()
+            .collect::<Vec<_>>()
+    );
 }

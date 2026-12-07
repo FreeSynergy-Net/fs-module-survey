@@ -114,8 +114,8 @@ pub(crate) async fn keep(
     ];
     c.insert(&RESPONSE, row).await.map_err(layer)?;
     for (question, answer) in sheet {
-        let question = fs_objects::v5::codec::parse_id(question)
-            .ok_or_else(crate::refuse::not_found)?;
+        let question =
+            fs_objects::v5::codec::parse_id(question).ok_or_else(crate::refuse::not_found)?;
         for (position, m) in (0_i64..).zip(&answer.0) {
             let row = vec![
                 id_value(id),

@@ -33,7 +33,11 @@ async fn publishable(c: &Conn<'_>, id: ObjectId, row: &SurveyRow) -> Result<(), 
 
 /// Release the box of a survey at its present stage. A way without a floor has no box; the smallest group is never
 /// below the floor of the way, whatever the row says. Only close and widen call this.
-pub(super) async fn release_box(c: &Conn<'_>, id: ObjectId, row: &SurveyRow) -> Result<(), Refusal> {
+pub(super) async fn release_box(
+    c: &Conn<'_>,
+    id: ObjectId,
+    row: &SurveyRow,
+) -> Result<(), Refusal> {
     let Some(floor) = way::standard().get(&row.way).and_then(Participation::floor) else {
         return Ok(());
     };

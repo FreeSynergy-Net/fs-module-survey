@@ -24,7 +24,11 @@ fn read(args: &Args<'_>) -> Result<BTreeMap<String, Marks>, Refusal> {
             return Err(bad("argument-unknown"));
         };
         let n: u32 = n.parse().map_err(|_| bad("argument-unknown"))?;
-        let mark = out.entry((*question).to_owned()).or_default().entry(n).or_default();
+        let mark = out
+            .entry((*question).to_owned())
+            .or_default()
+            .entry(n)
+            .or_default();
         match *part {
             "option" => mark.option = Some(value.to_owned()),
             "text" => mark.text = Some(value.to_owned()),

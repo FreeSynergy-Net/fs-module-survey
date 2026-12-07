@@ -8,7 +8,7 @@ use fs_ballot::Lane;
 use fs_interfaces::module::Refusal;
 use fs_objects::v5::Conn;
 use fs_objects::v5::codec::{
-    get_id, get_int, get_opt_int, get_opt_text, id_value, int, opt_int, opt_text, parse_id, text,
+    get_id, get_int, get_opt_int, get_opt_text, id_value, int, opt_int, opt_text, text,
 };
 use fs_types::ObjectId;
 
@@ -25,8 +25,9 @@ fn lost() -> Refusal {
 }
 
 fn random_id() -> Result<ObjectId, Refusal> {
-    let hex = fs_ballot::random::token().map_err(|_| lost())?;
-    parse_id(&hex[..32]).ok_or_else(lost)
+    let mut bytes = [0_u8; 16];
+    fs_ballot::random::fill(&mut bytes).map_err(|_| lost())?;
+    Ok(ObjectId(bytes))
 }
 
 const COLUMNS: &str = "sheet, batch, stage, question, choice, weight, text";
