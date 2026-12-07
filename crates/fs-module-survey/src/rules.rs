@@ -1,8 +1,9 @@
 //! Who may run which command (SECURITY). The handlers check no rights; the wrapper of the service asks this object.
 //!
-//! Pattern: Strategy – the `RightsRules` of the kind Survey: `survey.create` for every sender the run profile let through;
-//! EVERYTHING else only the creator of that survey (`not-creator`, the same answer for an unknown survey). Fail closed:
-//! this includes `response.*` until their rule is decided. `survey.allow-ai` needs a person on top.
+//! Pattern: Strategy – the `RightsRules` of the kind Survey: `survey.create` and answering ([`ANSWERING`]) for every sender
+//! with a connection the run profile let through, where the DOOR of `response.*` decides (open, way, AI rule, electorate);
+//! EVERYTHING else only the creator of that survey (`not-creator`, the same answer for an unknown survey). Fail closed.
+//! `survey.allow-ai` needs a person in person on top.
 
 use std::sync::Arc;
 
@@ -15,6 +16,14 @@ pub const NOT_CREATOR: &str = "not-creator";
 pub const NOT_A_PERSON: &str = "not-a-person";
 /// The reason when there is no connection behind the context.
 pub const NO_CONNECTION: &str = "no-connection";
+
+/// The commands of the people who answer: the rules let them through, the door decides.
+pub const ANSWERING: [&str; 3] = ["response.submit", "response.save", "response.voluntary"];
+
+/// A person themselves: the actor is a person AND this is no run (a workflow step carries the person's actor).
+pub(crate) fn in_person(who: &Context) -> bool {
+    who.actor == Actor::Person && who.run.is_none()
+}
 
 /// Pattern: Strategy – who made the survey a record (a survey or one of its questions) belongs to.
 pub trait Creators: Send + Sync {
@@ -47,10 +56,10 @@ impl RightsRules for SurveyRules {
         if !matches!(ask.who.caller, Caller::Connection { .. }) {
             return Verdict::deny(NO_CONNECTION);
         }
-        if ask.command == "survey.create" {
+        if ask.command == "survey.create" || ANSWERING.contains(&ask.command) {
             return Verdict::Allow;
         }
-        if ask.command == "survey.allow-ai" && ask.who.actor != Actor::Person {
+        if ask.command == "survey.allow-ai" && !in_person(ask.who) {
             return Verdict::deny(NOT_A_PERSON);
         }
         if self.made(ask.who, ask.record) {

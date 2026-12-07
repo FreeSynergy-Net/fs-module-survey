@@ -298,8 +298,8 @@
       "help": {
         "topic": "survey-reopen",
         "text": {
-          "en": "Open a closed survey again.",
-          "de": "Öffnet eine geschlossene Umfrage wieder."
+          "en": "Open a closed survey again. Not for an anonymous one: its answers were released.",
+          "de": "Öffnet eine geschlossene Umfrage wieder. Nicht bei einer anonymen: Ihre Antworten sind freigegeben."
         }
       }
     },
@@ -390,8 +390,8 @@
       "help": {
         "topic": "survey-widen",
         "text": {
-          "en": "Release what the box may show, then open the next stage.",
-          "de": "Gibt frei, was die Urne zeigen darf, und beginnt die nächste Stufe."
+          "en": "Let more people answer. Not possible yet: the command is refused.",
+          "de": "Lässt mehr Menschen antworten. Noch nicht möglich: Der Befehl wird abgelehnt."
         }
       }
     },

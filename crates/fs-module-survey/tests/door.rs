@@ -6,12 +6,13 @@ mod common;
 
 use std::sync::Arc;
 
-use common::{AI, BOSS, Fx, person};
-use fs_interfaces::module::{Actor, Ask, Caller, Context, RightsRules};
+use common::{AI, BOSS, Fx, context, person};
+use fs_interfaces::module::{Actor, Ask, Context, RightsRules};
+use fs_interfaces::object::ProfileRef;
 use fs_module_survey::ports::Ports;
 use fs_module_survey::rules::{Creators, SurveyRules};
 use fs_module_survey::way::{Class, IssuedTokens, Shown, Token, TokenHash, standard};
-use fs_types::{BasicValue, PersonArt, PersonRef, Reference, Utc};
+use fs_types::Utc;
 
 struct Any;
 impl IssuedTokens for Any {
@@ -160,36 +161,84 @@ impl Creators for Boss {
 #[test]
 fn create_for_all_the_rest_for_the_creator() {
     let rules = SurveyRules::new(Arc::new(Boss));
-    let who = |n: u8, actor| {
-        let sender = PersonRef {
-            id: Reference::parse(&person(n)).unwrap(),
-            art: PersonArt::Person,
-            abzug: None,
-        };
-        let caller = Caller::Connection {
-            system_id: "1".into(),
-            system_name: None,
-        };
-        Context::from_connection(caller, actor, sender)
-    };
     let may = |who: &Context, command: &str, record| {
         rules
             .may(&Ask::new(who, command, record, Utc::from_millis(1)))
             .is_allowed()
     };
-    let (boss, other) = (who(BOSS, Actor::Person), who(2, Actor::Person));
+    let (boss, other) = (context(BOSS, Actor::Person), context(2, Actor::Person));
     assert!(may(&other, "survey.create", None));
     for command in [
         "survey.update",
         "survey.invite",
         "survey.widen",
-        "response.submit",
+        "response.other",
     ] {
         assert!(may(&boss, command, Some("s")), "{command}");
         assert!(!may(&other, command, Some("s")), "{command}");
         assert!(!may(&boss, command, Some("unknown")), "{command}");
         assert!(!may(&boss, command, None), "{command}");
     }
-    assert!(!may(&who(BOSS, Actor::Bot), "survey.allow-ai", Some("s")));
+    // Decision A, first row: a sender who is not the creator reaches the door.
+    for command in ["response.submit", "response.save", "response.voluntary"] {
+        assert!(may(&other, command, Some("s")), "{command}");
+    }
+    assert!(may(&boss, "survey.allow-ai", Some("s")));
+    let bot = context(BOSS, Actor::Bot);
+    assert!(!may(&bot, "survey.allow-ai", Some("s")));
+    // A run on the creator's own context is not the creator in person.
+    assert!(!may(&in_a_run(BOSS), "survey.allow-ai", Some("s")));
     assert!(rules.hidden(&other, "s", "name").is_some());
+}
+
+fn in_a_run(n: u8) -> Context {
+    context(n, Actor::Person).in_run(ProfileRef::named("workflow").unwrap())
+}
+
+/// Decision A, second row: the door then refuses the uninvited.
+#[tokio::test]
+async fn the_door_refuses_the_uninvited() {
+    let fx = Fx::new().await;
+    let (s, f) = fx.open("named", &[("admits", "survey.invited")]).await;
+    for command in ["response.submit", "response.save"] {
+        let said = fx.run(2, command, &s, &[(&f, "x")]).await.unwrap_err();
+        assert_eq!(said.detail, "not-admitted", "{command}");
+    }
+}
+
+/// The handler itself refuses a run, whatever the rules said.
+#[tokio::test]
+async fn allow_ai_is_refused_in_a_run() {
+    let fx = Fx::new().await;
+    let (s, _) = fx.open("named", &[]).await;
+    for allowed in ["yes", "no"] {
+        let args = [("allowed", allowed)];
+        let said = fx.send(in_a_run(BOSS), "survey.allow-ai", Some(&s), &args);
+        assert_eq!(said.await.unwrap_err().detail, "not-a-person", "{allowed}");
+    }
+    let sql = "SELECT COUNT(*) FROM survey_survey WHERE ai_allowed = 1";
+    assert_eq!(fx.count(sql).await, 0);
+}
+
+/// An unknown survey, a draft and a trashed one answer the same.
+#[tokio::test]
+async fn the_door_does_not_say_which_surveys_exist() {
+    let fx = Fx::new().await;
+    let args = [("name", "n"), ("way", "named")];
+    let draft = fx.run_as(BOSS, Actor::Person, "survey.create", None, &args);
+    let draft = draft.await.unwrap().record;
+    let (trashed, _) = fx.open("named", &[]).await;
+    fx.run(BOSS, "survey.delete", &trashed, &[]).await.unwrap();
+    let unknown = "urn:uuid:0190a000-0000-7000-8000-0000000000ff";
+    let said = |s: String| {
+        let fx = &fx;
+        async move {
+            let refused = fx.run(2, "response.submit", &s, &[]).await.unwrap_err();
+            format!("{refused:?}")
+        }
+    };
+    let of_unknown = said(unknown.into()).await;
+    assert!(of_unknown.contains("survey-is-not-open"), "{of_unknown}");
+    assert_eq!(said(draft).await, of_unknown);
+    assert_eq!(said(trashed).await, of_unknown);
 }

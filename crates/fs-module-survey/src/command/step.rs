@@ -34,13 +34,17 @@ async fn publishable(c: &Conn<'_>, id: ObjectId, row: &SurveyRow) -> Result<(), 
     all.iter().try_for_each(|q| check(&kinds, q))
 }
 
+/// Whether a survey of this way may be opened again after a close: only a way that is known and has no box. A box is
+/// released ONCE per survey; a second round would release the sheets since the last close, a group the creator picks.
+fn may_reopen(row: &SurveyRow) -> bool {
+    way::standard()
+        .get(&row.way)
+        .is_some_and(|w| w.floor().is_none())
+}
+
 /// Release the box of a survey at its present stage. A way without a floor has no box; the smallest group is never
-/// below the floor of the way, whatever the row says. Only close and widen call this.
-pub(super) async fn release_box(
-    c: &Conn<'_>,
-    id: ObjectId,
-    row: &SurveyRow,
-) -> Result<(), Refusal> {
+/// below the floor of the way, whatever the row says. Only close calls this.
+async fn release_box(c: &Conn<'_>, id: ObjectId, row: &SurveyRow) -> Result<(), Refusal> {
     let Some(floor) = way::standard().get(&row.way).and_then(Participation::floor) else {
         return Ok(());
     };
@@ -55,6 +59,9 @@ async fn go(c: &Conn<'_>, sent: &Stamped, step: Step) -> Result<ObjectId, Refusa
     let to = transition(row.state, step)?;
     if step == Step::Publish {
         publishable(c, id, &row).await?;
+    }
+    if step == Step::Reopen && !may_reopen(&row) {
+        return Err(conflict("box-was-released"));
     }
     changed(c, sent, id, None).await?;
     if step == Step::Close {

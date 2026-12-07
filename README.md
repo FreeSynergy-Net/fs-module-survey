@@ -9,6 +9,10 @@ answering, invitations and the rights rules. What is NOT here yet: a public link
 (`logic.set`); summaries and export as forms; the service; texts. Without a service that knows who is a person and brings tokens to
 people, everybody counts as an AI and no token is issued.
 
+**The ballot box:** an anonymous survey releases its answers once, at the close, and is not opened again. The smallest group
+protects against reading ONE sheet, not against a creator who fills an open survey with sheets of their own; `anonymous-once`
+is the way for that.
+
 **What does NOT belong here:** counting procedures (`fs-lib-tally`), decisions (`fs-module-decision`), windows, group logic.
 
 ## About the AI help
@@ -28,5 +32,9 @@ Objekte, fünf Antwort-Bedingungen, die Gestaltungs-Befehle, drei Teilnahmewege 
 das Antworten, Einladungen und die Rechte-Regeln. NOCH NICHT hier: öffentlicher Link, freiwillige Angaben, Bedingungen an
 gespeicherten Fragen (`logic.set`), Auswertung und Export als Forms, der Dienst, Texte. Ohne Dienst, der weiß, wer ein Mensch ist,
 und Marken zustellt, zählt jede Person als KI und es wird keine Marke ausgegeben.
+
+**Die Urne:** Eine anonyme Umfrage gibt ihre Antworten einmal frei, beim Schließen, und wird nicht wieder geöffnet. Die kleinste
+Gruppe schützt davor, EINEN Bogen zu lesen, nicht vor jemandem, der eine offene Umfrage selbst anlegt und mit eigenen Bögen
+füllt; dafür ist `anonymous-once` da.
 
 Mit Hilfe von Claude (KI, Anthropic; Claude Sonnet 5.5) gebaut. Lizenz Apache-2.0.

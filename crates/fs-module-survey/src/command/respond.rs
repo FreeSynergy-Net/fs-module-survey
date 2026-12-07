@@ -13,7 +13,7 @@ use super::args::{Args, record};
 use super::sheet::sheet;
 use super::unit::Script;
 use crate::ports::Ports;
-use crate::refuse::{bad, conflict, forbidden};
+use crate::refuse::{bad, conflict, forbidden, not_found};
 use crate::state::SurveyState;
 use crate::store::{SurveyRow, boxed, is_invited, keep, questions, spend, survey, token_class};
 use crate::way::{self, Class, Entry, IssuedTokens, Roll, Shown, Token, TokenHash};
@@ -34,9 +34,17 @@ async fn door(
     id: ObjectId,
     args: &Args<'_>,
 ) -> Result<(SurveyRow, Entry), Refusal> {
-    let row = survey(c, id).await?;
+    // An unknown (or trashed) survey and one that is not open answer the SAME: the door is no way to ask which ids exist.
+    let closed = || conflict("survey-is-not-open");
+    let row = survey(c, id).await.map_err(|said| {
+        if said.detail == not_found().detail {
+            closed()
+        } else {
+            said
+        }
+    })?;
     if row.state != SurveyState::Open {
-        return Err(conflict("survey-is-not-open"));
+        return Err(closed());
     }
     let ways = way::standard();
     let way = ways.get(&row.way).ok_or_else(|| bad("way-unknown"))?;

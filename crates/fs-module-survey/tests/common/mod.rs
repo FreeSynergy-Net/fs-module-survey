@@ -67,6 +67,16 @@ impl Fx {
         record: Option<&str>,
         args: &[(&str, &str)],
     ) -> Result<Applied, Refusal> {
+        self.send(context(who, actor), key, record, args).await
+    }
+
+    pub async fn send(
+        &self,
+        who: Context,
+        key: &str,
+        record: Option<&str>,
+        args: &[(&str, &str)],
+    ) -> Result<Applied, Refusal> {
         let mut command = Command::new("Survey", "Update", key);
         if let Some(r) = record {
             command = command.on(r);
@@ -74,16 +84,6 @@ impl Fx {
         for (k, v) in args {
             command = command.arg(k, v);
         }
-        let sender = PersonRef {
-            id: Reference::parse(&person(who)).unwrap(),
-            art: PersonArt::Person,
-            abzug: None,
-        };
-        let caller = Caller::Connection {
-            system_id: "1".into(),
-            system_name: None,
-        };
-        let who = Context::from_connection(caller, actor, sender);
         let sent = command.stamped_by_connection(who, Utc::from_millis(2_000));
         self.all.get(key).unwrap().run(&self.store, &sent).await
     }
@@ -138,6 +138,20 @@ impl Fx {
         c.finish(Ok(())).await.unwrap();
         n
     }
+}
+
+/// The context of a connection of person `n`.
+pub fn context(n: u8, actor: Actor) -> Context {
+    let sender = PersonRef {
+        id: Reference::parse(&person(n)).unwrap(),
+        art: PersonArt::Person,
+        abzug: None,
+    };
+    let caller = Caller::Connection {
+        system_id: "1".into(),
+        system_name: None,
+    };
+    Context::from_connection(caller, actor, sender)
 }
 
 pub fn id(record: &str) -> ObjectId {

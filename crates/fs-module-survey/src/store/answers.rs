@@ -11,6 +11,7 @@ use super::boxed::Sheet;
 use super::layer;
 use super::tables::ANSWER_MARK;
 use super::tables_box::{INVITED, RESPONSE, TOKEN};
+use crate::refuse::forbidden;
 use crate::way::Class;
 
 pub(crate) async fn token_class(
@@ -28,12 +29,19 @@ pub(crate) async fn token_class(
         .transpose()
 }
 
+/// Spend a token: exactly ONE row goes, else the command is refused and its unit rolls back. "Once" does not rest on what
+/// the database engine does with two writers.
 pub(crate) async fn spend(c: &Conn<'_>, survey: ObjectId, hash: &str) -> Result<(), Refusal> {
     let sql = "DELETE FROM survey_token WHERE survey = ? AND hash = ?";
-    c.exec(sql, vec![id_value(survey), text(hash)])
+    let gone = c
+        .exec(sql, vec![id_value(survey), text(hash)])
         .await
         .map_err(layer)?;
-    Ok(())
+    if gone == 1 {
+        Ok(())
+    } else {
+        Err(forbidden("token-unknown-or-spent"))
+    }
 }
 
 /// Add hashes and rewrite the list sorted: the row order says nothing about who was invited when.
@@ -129,4 +137,21 @@ pub(crate) async fn keep(
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::spend;
+    use crate::store::Store;
+    use fs_types::ObjectId;
+
+    /// A token that is not there (any more) is not spent.
+    #[tokio::test]
+    async fn spending_removes_exactly_one_row() {
+        let store = Store::open(":memory:", 1_000).await.unwrap();
+        let c = store.layer().begin().await.unwrap();
+        let said = spend(&c, ObjectId([7; 16]), "gone").await.unwrap_err();
+        assert_eq!(said.detail, "token-unknown-or-spent");
+        c.finish(Ok(())).await.unwrap();
+    }
 }

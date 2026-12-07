@@ -2,17 +2,17 @@
 //!
 //! Pattern: Command. Rights (creator only) are the rules' job (`crate::rules`), not these.
 
-use fs_interfaces::module::{Actor, Refusal};
+use fs_interfaces::module::Refusal;
 use fs_interfaces::object::Stamped;
 use fs_objects::v5::Conn;
-use fs_objects::v5::codec::{boolean, id_value, int};
+use fs_objects::v5::codec::{boolean, id_value};
 use fs_types::{BasicValue, ObjectId, Reference};
 
 use super::args::{Args, changed, record};
-use super::step::release_box;
 use super::unit::Script;
 use crate::ports::Ports;
 use crate::refuse::{bad, conflict, forbidden};
+use crate::rules::in_person;
 use crate::state::SurveyState;
 use crate::store::{add_tokens, is_invited, layer, record_invited, survey};
 use crate::way::{self, Class};
@@ -66,7 +66,9 @@ impl Script for Invite {
     }
 }
 
-/// Release at the old stage, THEN raise it. A survey whose electorate is locked cannot be widened.
+/// Refuses: no way has an electorate that can be widened yet, and a widen that widens nothing would only release the
+/// box at a moment the creator picks. It writes and releases NOTHING. The body comes back with the first electorate that
+/// can grow, and with the rule "the electorate after is strictly larger".
 pub(super) struct Widen;
 impl Script for Widen {
     const KEY: &'static str = "survey.widen";
@@ -80,22 +82,12 @@ impl Script for Widen {
         if row.admits_locked {
             return Err(conflict("admits-locked"));
         }
-        let next = row
-            .stage
-            .checked_add(1)
-            .filter(|n| *n != u16::MAX)
-            .ok_or_else(|| conflict("too-many-stages"))?;
-        changed(c, sent, id, None).await?;
-        release_box(c, id, &row).await?;
-        let sql = "UPDATE survey_survey SET stage = ? WHERE id = ?";
-        c.exec(sql, vec![int(i64::from(next)), id_value(id)])
-            .await
-            .map_err(layer)?;
-        Ok(id)
+        Err(conflict("nothing-to-widen"))
     }
 }
 
-/// `allowed` = `yes` or `no`, in a draft or open survey. HUMAN ONLY: a bot, or a sender not proven a person, is refused.
+/// `allowed` = `yes` or `no`, in a draft or open survey. HUMAN ONLY: a bot, a run, or a sender not proven a person, is
+/// refused.
 pub(super) struct AllowAi(pub(super) Ports);
 impl Script for AllowAi {
     const KEY: &'static str = "survey.allow-ai";
@@ -107,9 +99,7 @@ impl Script for AllowAi {
         }
         let allowed = args.yes("allowed")?;
         let person = sent.who().person.id.canonical();
-        if sent.who().actor != Actor::Person
-            || (allowed && self.0.class_of(&person) != Class::Person)
-        {
+        if !in_person(sent.who()) || (allowed && self.0.class_of(&person) != Class::Person) {
             return Err(forbidden("not-a-person"));
         }
         let row = survey(c, id).await?;

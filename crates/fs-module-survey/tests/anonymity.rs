@@ -6,6 +6,8 @@ mod common;
 
 use common::{AI, BOSS, Fx, person};
 use fs_module_survey::way::Class;
+use fs_objects::v5::codec::{get_id, get_text};
+use fs_types::ObjectId;
 
 /// Facts 1, 2 and 5: nothing leaves at a submit or a read; close releases; what stays below the group stays pending.
 #[tokio::test]
@@ -21,31 +23,78 @@ async fn released_only_at_close_and_a_small_rest_stays() {
     assert_eq!(fx.out(&s, Class::Person).await.len(), 0);
     fx.run(BOSS, "survey.close", &s, &[]).await.unwrap();
     assert_eq!(fx.out(&s, Class::Person).await.len(), 3);
-    fx.run(BOSS, "survey.reopen", &s, &[]).await.unwrap();
+
+    let (s, f) = fx.open("anonymous-open", &[]).await;
     for who in [5, 6] {
-        fx.submit(who, &s, &f, "late").await.unwrap();
+        fx.submit(who, &s, &f, "few").await.unwrap();
     }
     fx.run(BOSS, "survey.close", &s, &[]).await.unwrap();
-    assert_eq!(fx.out(&s, Class::Person).await.len(), 3);
+    assert_eq!(fx.out(&s, Class::Person).await.len(), 0);
     assert_eq!(fx.waiting(&s, Class::Person).await, 2);
 }
 
-/// Fact 1, second half: widen releases at the OLD stage, then raises it.
+/// The box is released once: a widen that widens nothing releases nothing.
 #[tokio::test]
-async fn widen_releases_at_the_old_stage() {
+async fn widen_releases_nothing() {
     let fx = Fx::new().await;
     let (s, f) = fx.open("anonymous-open", &[]).await;
     for who in [2, 3, 4] {
         fx.submit(who, &s, &f, "first").await.unwrap();
     }
-    fx.run(BOSS, "survey.widen", &s, &[]).await.unwrap();
-    for who in [5, 6, 7] {
-        fx.submit(who, &s, &f, "second").await.unwrap();
+    let said = fx.run(BOSS, "survey.widen", &s, &[]).await.unwrap_err();
+    assert_eq!(said.detail, "nothing-to-widen");
+    assert_eq!(fx.out(&s, Class::Person).await.len(), 0);
+    assert_eq!(fx.waiting(&s, Class::Person).await, 3);
+    let sql = "SELECT COUNT(*) FROM survey_survey WHERE stage <> 0";
+    assert_eq!(fx.count(sql).await, 0);
+}
+
+/// The box is released once: a closed survey with a box is not opened again; a named one is.
+#[tokio::test]
+async fn a_survey_with_a_box_is_not_reopened() {
+    let fx = Fx::new().await;
+    for way in ["anonymous-open", "anonymous-once"] {
+        let (s, _) = fx.open(way, &[]).await;
+        fx.run(BOSS, "survey.close", &s, &[]).await.unwrap();
+        let said = fx.run(BOSS, "survey.reopen", &s, &[]).await.unwrap_err();
+        assert_eq!(said.detail, "box-was-released", "{way}");
     }
-    let stages = |all: Vec<(i64, _)>| all.into_iter().map(|x| x.0).collect::<Vec<_>>();
-    assert_eq!(stages(fx.out(&s, Class::Person).await), [0, 0, 0]);
+    let (s, f) = fx.open("named", &[]).await;
     fx.run(BOSS, "survey.close", &s, &[]).await.unwrap();
-    assert_eq!(stages(fx.out(&s, Class::Person).await), [0, 0, 0, 1, 1, 1]);
+    fx.run(BOSS, "survey.reopen", &s, &[]).await.unwrap();
+    fx.submit(2, &s, &f, "again").await.unwrap();
+}
+
+/// The sheet ids and the answers of the box, in row order.
+async fn rows(fx: &Fx) -> Vec<(ObjectId, String)> {
+    let c = fx.store.layer().begin().await.unwrap();
+    let sql = "SELECT sheet, text FROM survey_box WHERE text IS NOT NULL ORDER BY rowid";
+    let found = c.query(sql, vec![]).await.unwrap();
+    let out = found
+        .iter()
+        .map(|r| (get_id(r, 0).unwrap(), get_text(r, 1).unwrap()))
+        .collect();
+    c.finish(Ok(())).await.unwrap();
+    out
+}
+
+/// Every sheet rewrites the waiting rows: no id stays, and the row order is not the order of arrival.
+#[tokio::test]
+async fn the_waiting_rows_do_not_say_who_came_when() {
+    let mut firsts = std::collections::BTreeSet::new();
+    // Two sheets in 40 boxes: all in one order by chance is one in 2^39.
+    for _ in 0..40 {
+        let fx = Fx::new().await;
+        let (s, f) = fx.open("anonymous-open", &[]).await;
+        fx.submit(2, &s, &f, "earlier").await.unwrap();
+        let before = rows(&fx).await;
+        fx.submit(3, &s, &f, "later").await.unwrap();
+        let after = rows(&fx).await;
+        assert_eq!(after.len(), 2);
+        assert!(after.iter().all(|a| a.0 != before[0].0), "an id stayed");
+        firsts.insert(after[0].1.clone());
+    }
+    assert_eq!(firsts.len(), 2, "always in the same order: {firsts:?}");
 }
 
 /// Fact 3: a named survey has no box and never releases.
@@ -56,7 +105,6 @@ async fn a_named_survey_never_releases() {
     for who in [2, 3, 4] {
         fx.submit(who, &s, &f, "yes").await.unwrap();
     }
-    fx.run(BOSS, "survey.widen", &s, &[]).await.unwrap();
     fx.run(BOSS, "survey.close", &s, &[]).await.unwrap();
     assert_eq!(fx.out(&s, Class::Person).await.len(), 0);
     assert_eq!(fx.count("SELECT COUNT(*) FROM survey_box").await, 0);
@@ -79,8 +127,14 @@ async fn each_lane_is_counted_alone() {
     // Together they are three; neither lane is.
     assert_eq!(fx.out(&s, Class::Person).await.len(), 0);
     assert_eq!(fx.out(&s, Class::Ai).await.len(), 0);
-    fx.run(BOSS, "survey.reopen", &s, &[]).await.unwrap();
-    fx.submit(4, &s, &f, "person").await.unwrap();
+
+    let (s, f) = fx.open("anonymous-open", &[]).await;
+    fx.run(BOSS, "survey.allow-ai", &s, &[("allowed", "yes")])
+        .await
+        .unwrap();
+    for who in [2, 3, 4, AI] {
+        fx.submit(who, &s, &f, "x").await.unwrap();
+    }
     fx.run(BOSS, "survey.close", &s, &[]).await.unwrap();
     assert_eq!(fx.out(&s, Class::Person).await.len(), 3);
     assert_eq!(fx.out(&s, Class::Ai).await.len(), 0);
