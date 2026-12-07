@@ -4,7 +4,7 @@
 //! rule, the electorate, the answers, ONE write unit. Nothing of the sender is read or written unless the entry keeps them,
 //! and no revision or time of the survey changes.
 
-use fs_interfaces::module::{Actor, Refusal};
+use fs_interfaces::module::Refusal;
 use fs_interfaces::object::Stamped;
 use fs_objects::v5::Conn;
 use fs_types::{BasicValue, ObjectId};
@@ -14,6 +14,7 @@ use super::sheet::sheet;
 use super::unit::Script;
 use crate::ports::Ports;
 use crate::refuse::{bad, conflict, forbidden, not_found};
+use crate::rules::in_person;
 use crate::state::SurveyState;
 use crate::store::{SurveyRow, boxed, is_invited, keep, questions, spend, survey, token_class};
 use crate::way::{self, Class, Entry, IssuedTokens, Roll, Shown, Token, TokenHash};
@@ -48,7 +49,7 @@ async fn door(
     }
     let ways = way::standard();
     let way = ways.get(&row.way).ok_or_else(|| bad("way-unknown"))?;
-    // A token, or the sender: never both, and with a token the sender is not looked at.
+    // A token, or the sender: never both, and with a token nobody asks who the sender is.
     let (shown, found) = if let Some(text) = args.get("token") {
         let token = Token::new(text);
         let hash = token.hash();
@@ -56,14 +57,14 @@ async fn door(
         (Shown::Token(token), class.map(|class| (hash, class)))
     } else {
         let person = sent.who().person.id.canonical();
-        let class = if sent.who().actor == Actor::Person {
-            ports.class_of(&person)
-        } else {
-            Class::Ai
-        };
+        let class = ports.class_of(&person);
         (Shown::Sender { person, class }, None)
     };
-    let entry = way.admit(&shown, &Found(found))?;
+    let mut entry = way.admit(&shown, &Found(found))?;
+    // A bot or a run on a person's context is not the person answering, with a token too.
+    if !in_person(sent.who()) {
+        entry.class = Class::Ai;
+    }
     if entry.class == Class::Ai && !row.ai_allowed {
         return Err(forbidden("ai-not-allowed"));
     }

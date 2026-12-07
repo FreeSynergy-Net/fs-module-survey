@@ -220,6 +220,46 @@ async fn allow_ai_is_refused_in_a_run() {
     assert_eq!(fx.count(sql).await, 0);
 }
 
+/// K5: a run on a person's context is counted as an AI, in every way in.
+#[tokio::test]
+async fn a_run_answers_as_an_ai() {
+    let fx = Fx::new().await;
+    let (s, f) = fx.open("anonymous-open", &[]).await;
+    let args = [(f.as_str(), "x")];
+    let by_run = || fx.send(in_a_run(2), "response.submit", Some(&s), &args);
+    assert_eq!(by_run().await.unwrap_err().detail, "ai-not-allowed");
+    fx.submit(2, &s, &f, "x").await.unwrap();
+    let yes = [("allowed", "yes")];
+    fx.run(BOSS, "survey.allow-ai", &s, &yes).await.unwrap();
+    by_run().await.unwrap();
+    assert_eq!(fx.waiting(&s, Class::Person).await, 1);
+    assert_eq!(fx.waiting(&s, Class::Ai).await, 1);
+
+    // `named` keeps the person, in the AI class.
+    let (s, f) = fx.open("named", &[]).await;
+    fx.run(BOSS, "survey.allow-ai", &s, &yes).await.unwrap();
+    let args = [(f.as_str(), "x")];
+    let said = fx.send(in_a_run(2), "response.submit", Some(&s), &args);
+    said.await.unwrap();
+    let kept = format!(
+        "SELECT COUNT(*) FROM survey_response WHERE person = '{}' AND class = '{}'",
+        person(2),
+        Class::Ai.word()
+    );
+    assert_eq!(fx.count(&kept).await, 1);
+
+    // A token issued to a person does not make a run one.
+    let (s, f) = fx.open("anonymous-once", &[]).await;
+    let who = person(2);
+    fx.run(BOSS, "survey.invite", &s, &[("person.1", &who)])
+        .await
+        .unwrap();
+    let token = fx.post.0.lock().unwrap()[0].1.clone();
+    let args = [("token", token.as_str()), (f.as_str(), "x")];
+    let said = fx.send(in_a_run(2), "response.submit", Some(&s), &args);
+    assert_eq!(said.await.unwrap_err().detail, "ai-not-allowed");
+}
+
 /// An unknown survey, a draft and a trashed one answer the same.
 #[tokio::test]
 async fn the_door_does_not_say_which_surveys_exist() {
