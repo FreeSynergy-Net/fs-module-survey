@@ -21,3 +21,9 @@ pub fn conflict(code: &str) -> Refusal {
 pub fn not_found() -> Refusal {
     Refusal::of("not-found", 404, "survey-or-question-unknown")
 }
+
+/// `forbidden` 403.
+#[must_use]
+pub fn forbidden(code: &str) -> Refusal {
+    Refusal::of("forbidden", 403, code)
+}

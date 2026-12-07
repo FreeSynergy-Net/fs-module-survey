@@ -10,6 +10,7 @@ use fs_objects::v5::spec::{
     Table,
 };
 
+use super::tables_box::{BOX, INVITED, RESPONSE, TOKEN};
 use crate::state::STATES;
 
 /// The survey; id, name and owner are in the envelope too.
@@ -22,6 +23,10 @@ pub(crate) const SURVEY: Table = Table {
         Col::req("min_group", Int),
         Col::opt("admits", Text),
         Col::req("state", Enum(STATES)),
+        Col::req("ai_allowed", Bool),
+        Col::req("ai_locked", Bool),
+        Col::req("admits_locked", Bool),
+        Col::req("stage", Int),
         Col::req("created", Utc),
         Col::req("updated", Utc),
     ],
@@ -81,7 +86,7 @@ pub(crate) const CATEGORY: Table = Table {
     indexes: &[],
 };
 
-/// One mark of an answer (written from DS-4 on).
+/// One mark of the answer of a kept person.
 pub(crate) const ANSWER_MARK: Table = Table {
     name: "survey_answer_mark",
     cols: &[
@@ -95,11 +100,22 @@ pub(crate) const ANSWER_MARK: Table = Table {
     constraints: &[
         "PRIMARY KEY (response, question, position)",
         "FOREIGN KEY (question) REFERENCES survey_question(id) ON DELETE CASCADE",
+        "FOREIGN KEY (response) REFERENCES survey_response(id) ON DELETE CASCADE",
     ],
     indexes: &[],
 };
 
-const STEP1: [Table; 5] = [SURVEY, QUESTION, OPTION, CATEGORY, ANSWER_MARK];
+const STEP1: [Table; 9] = [
+    SURVEY,
+    QUESTION,
+    OPTION,
+    CATEGORY,
+    RESPONSE,
+    ANSWER_MARK,
+    BOX,
+    TOKEN,
+    INVITED,
+];
 
 /// The domain of the module `survey`.
 pub const DOMAIN: Domain = Domain::new(

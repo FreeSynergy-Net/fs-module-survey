@@ -22,10 +22,15 @@ pub(crate) struct SurveyRow {
     pub admits: Option<String>,
     pub state: SurveyState,
     pub created: i64,
+    pub ai_allowed: bool,
+    pub ai_locked: bool,
+    pub admits_locked: bool,
+    pub stage: u16,
 }
 
 pub(crate) async fn survey(c: &Conn<'_>, id: ObjectId) -> Result<SurveyRow, Refusal> {
-    let sql = "SELECT s.name, s.way, s.min_group, s.admits, s.state, s.created FROM survey_survey s \
+    let sql = "SELECT s.name, s.way, s.min_group, s.admits, s.state, s.created, \
+               s.ai_allowed, s.ai_locked, s.admits_locked, s.stage FROM survey_survey s \
                JOIN objects o ON o.id = s.id WHERE s.id = ? AND o.deleted IS NULL";
     let rows = c.query(sql, vec![id_value(id)]).await.map_err(layer)?;
     let r = rows.first().ok_or_else(not_found)?;
@@ -38,6 +43,11 @@ pub(crate) async fn survey(c: &Conn<'_>, id: ObjectId) -> Result<SurveyRow, Refu
             admits: get_opt_text(r, 3)?,
             state: SurveyState::Draft,
             created: get_int(r, 5)?,
+            ai_allowed: get_bool(r, 6)?,
+            ai_locked: get_bool(r, 7)?,
+            admits_locked: get_bool(r, 8)?,
+            // A damaged number never lowers a stage into an earlier one.
+            stage: u16::try_from(get_int(r, 9)?).unwrap_or(u16::MAX),
         };
         Ok((row, word))
     };

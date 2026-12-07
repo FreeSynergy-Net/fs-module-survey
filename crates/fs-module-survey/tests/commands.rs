@@ -6,6 +6,7 @@ use fs_interfaces::module::{Actor, Applied, Caller, Context, Refusal};
 use fs_interfaces::object::{Command, Handlers};
 use fs_module::{CommandKind, read_commands};
 use fs_module_survey::command::handlers;
+use fs_module_survey::ports::Ports;
 use fs_module_survey::store::Store;
 use fs_types::{BasicValue, PersonArt, PersonRef, Reference, Utc};
 
@@ -20,7 +21,7 @@ impl Fx {
     async fn new() -> Self {
         Self {
             store: Store::open(":memory:", 1_000).await.unwrap(),
-            all: handlers().unwrap(),
+            all: handlers(&Ports::default()).unwrap(),
         }
     }
 
@@ -148,5 +149,5 @@ fn declared_is_handled() {
     let declared = read_commands(COMMANDS, |_| CommandKind::Record).unwrap();
     let mut keys: Vec<&str> = declared.iter().map(|c| c.key.as_str()).collect();
     keys.sort_unstable();
-    assert_eq!(keys, handlers().unwrap().keys().collect::<Vec<_>>());
+    assert_eq!(keys, handlers(&Ports::default()).unwrap().keys().collect::<Vec<_>>());
 }

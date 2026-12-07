@@ -41,6 +41,15 @@ impl<'a> Args<'a> {
             .transpose()
     }
 
+    /// Missing or `no` is false, `yes` is true, anything else is refused.
+    pub(super) fn yes(&self, name: &str) -> Result<bool, Refusal> {
+        match self.get(name) {
+            None | Some("no") => Ok(false),
+            Some("yes") => Ok(true),
+            Some(_) => Err(bad("argument-not-yes-or-no")),
+        }
+    }
+
     pub(super) fn names(&self) -> impl Iterator<Item = (&'a str, &'a str)> {
         self.0.iter().map(|(k, v)| (*k, *v))
     }
