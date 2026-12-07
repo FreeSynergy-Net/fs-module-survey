@@ -54,4 +54,8 @@ impl QuestionKind for Number {
     fn field_type(&self) -> Option<&str> {
         Some("whole")
     }
+
+    fn number(&self, _q: &Question) -> bool {
+        true
+    }
 }

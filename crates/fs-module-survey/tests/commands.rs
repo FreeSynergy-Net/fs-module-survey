@@ -82,11 +82,11 @@ async fn a_survey_is_designed_published_and_closed() {
     fx.run("question.move", q, &[("position", "1")])
         .await
         .unwrap();
-    fx.run("question.edit", q, &[("title", "Why then?")])
+    fx.run("question.update", q, &[("title", "Why then?")])
         .await
         .unwrap();
     assert!(
-        fx.run("question.edit", q, &[("kind", "scale")])
+        fx.run("question.update", q, &[("kind", "scale")])
             .await
             .is_err()
     );
@@ -95,7 +95,7 @@ async fn a_survey_is_designed_published_and_closed() {
         .await
         .unwrap();
     fx.run("survey.publish", on, &[]).await.unwrap();
-    assert!(fx.run("survey.edit", on, &[("name", "x")]).await.is_err());
+    assert!(fx.run("survey.update", on, &[("name", "x")]).await.is_err());
     assert!(fx.run("question.add", on, &PICK).await.is_err());
     for step in [
         "survey.close",
@@ -113,11 +113,11 @@ async fn admits_takes_one_leaf_and_anonymity_does_not_open_yet() {
     let s = fx.survey("anonymous-once").await;
     let on = Some(s.as_str());
     assert!(
-        fx.run("survey.edit", on, &[("admits", "group.member")])
+        fx.run("survey.update", on, &[("admits", "group.member")])
             .await
             .is_err()
     );
-    fx.run("survey.edit", on, &[("admits", "survey.invited")])
+    fx.run("survey.update", on, &[("admits", "survey.invited")])
         .await
         .unwrap();
     fx.run("question.add", on, &PICK).await.unwrap();
@@ -136,7 +136,7 @@ async fn trash_restore_purge() {
         "not in the trash"
     );
     fx.run("survey.delete", on, &[]).await.unwrap();
-    assert!(fx.run("survey.edit", on, &[("name", "x")]).await.is_err());
+    assert!(fx.run("survey.update", on, &[("name", "x")]).await.is_err());
     fx.run("survey.restore", on, &[]).await.unwrap();
     fx.run("survey.delete", on, &[]).await.unwrap();
     fx.run("survey.purge", on, &[]).await.unwrap();

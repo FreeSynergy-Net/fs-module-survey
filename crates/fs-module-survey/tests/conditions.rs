@@ -58,6 +58,14 @@ async fn the_leaves_answer_from_the_facts() {
             spec("answer.at-most", &[("question", "n"), ("value", "4")]),
             Said::No,
         ),
+        (
+            spec("answer.equals", &[("question", "n"), ("value", "5")]),
+            Said::Yes,
+        ),
+        (
+            spec("answer.equals", &[("question", "n"), ("value", "4")]),
+            Said::No,
+        ),
     ];
     for (stored, expected) in cases {
         assert_eq!(ask(&stored, &sheet).await, expected, "{stored:?}");

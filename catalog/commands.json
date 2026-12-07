@@ -47,9 +47,9 @@
       }
     },
     {
-      "capability": "survey.edit",
+      "capability": "survey.update",
       "call": "FormSource.invoke",
-      "label": "survey.cmd.survey-edit",
+      "label": "survey.cmd.survey-update",
       "access": "write",
       "params": [
         {
@@ -78,7 +78,7 @@
         }
       ],
       "help": {
-        "topic": "survey-edit",
+        "topic": "survey-update",
         "text": {
           "en": "Change a draft survey.",
           "de": "Ändert eine Umfrage im Entwurf."
@@ -164,9 +164,9 @@
       }
     },
     {
-      "capability": "question.edit",
+      "capability": "question.update",
       "call": "FormSource.invoke",
-      "label": "survey.cmd.question-edit",
+      "label": "survey.cmd.question-update",
       "access": "write",
       "params": [
         {
@@ -207,7 +207,7 @@
         }
       ],
       "help": {
-        "topic": "question-edit",
+        "topic": "question-update",
         "text": {
           "en": "Change a question of a draft survey.",
           "de": "Ändert eine Frage einer Umfrage im Entwurf."

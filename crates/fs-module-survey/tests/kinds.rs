@@ -122,6 +122,15 @@ fn hidden_totals_hold_only_the_number() {
 }
 
 #[test]
+fn dates_are_counted_and_have_no_mean() {
+    let answers = [one(None, None, Some("2026-01-01"))];
+    let kinds = standard();
+    let date = kinds.get("date").unwrap();
+    let s = date.summarize(&question("date"), &answers, true);
+    assert!(!s.hidden && s.answers == 1 && s.mean.is_none());
+}
+
+#[test]
 fn two_rankings_of_the_same_options_differ_on_the_wire() {
     let mark = |id| Mark::new(Some(id), None, None);
     let mut ab = wire("q", &Answer(vec![mark("a"), mark("b")]));

@@ -23,6 +23,8 @@ pub(super) trait Test: Copy + Send + Sync + 'static {
     const VALUE: bool = true;
     /// Whether `value` must be a whole number.
     const NUMBER: bool = false;
+    /// Whether `value` names an option, where the question has options.
+    const OPTION: bool = Self::VALUE && !Self::NUMBER;
     fn holds(marks: &[Seen], value: &str) -> bool;
 }
 
@@ -49,7 +51,10 @@ impl Test for Equals {
     const KEY: &'static str = "answer.equals";
     fn holds(marks: &[Seen], value: &str) -> bool {
         let [m] = marks else { return false };
-        m.option.as_deref() == Some(value) || m.text.as_deref() == Some(value)
+        let weight = m.weight.as_deref().and_then(|w| w.parse::<i64>().ok());
+        m.option.as_deref() == Some(value)
+            || m.text.as_deref() == Some(value)
+            || weight.is_some_and(|w| value.parse() == Ok(w))
     }
 }
 

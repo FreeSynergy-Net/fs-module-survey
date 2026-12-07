@@ -1,4 +1,4 @@
-//! `survey.create`, `survey.edit`, `survey.classify`.
+//! `survey.create`, `survey.update`, `survey.classify`.
 //!
 //! Pattern: Command.
 
@@ -93,9 +93,9 @@ impl Script for Create {
     }
 }
 
-pub(super) struct Edit;
-impl Script for Edit {
-    const KEY: &'static str = "survey.edit";
+pub(super) struct Update;
+impl Script for Update {
+    const KEY: &'static str = "survey.update";
     async fn run(&self, c: &Conn<'_>, sent: &Stamped) -> Result<ObjectId, Refusal> {
         let id = record(sent)?;
         let row = apply(draft(c, id).await?, &Args::of(sent, known)?)?;

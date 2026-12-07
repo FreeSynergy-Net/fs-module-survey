@@ -73,4 +73,8 @@ impl QuestionKind for Scale {
     fn shape(&self) -> Shape {
         Shape::Plain
     }
+
+    fn number(&self, _q: &Question) -> bool {
+        true
+    }
 }

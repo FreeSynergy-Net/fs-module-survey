@@ -16,10 +16,10 @@ pub fn handlers() -> Result<Handlers<Store>, Refused> {
     let mut all = Handlers::<Store>::new();
     let list: [Box<dyn Handler<Store>>; 14] = [
         Of::boxed(survey::Create),
-        Of::boxed(survey::Edit),
+        Of::boxed(survey::Update),
         Of::boxed(survey::Classify),
         Of::boxed(question::Add),
-        Of::boxed(question::Edit),
+        Of::boxed(question::Update),
         Of::boxed(question::Move),
         Of::boxed(question::Remove),
         Of::boxed(step::Publish),

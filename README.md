@@ -4,7 +4,7 @@ FreeSynergy module `survey`: ask and collect. A survey is a list of questions; A
 follows.
 
 **Status: 0.0.1, first package (design only), not released.** What is here: the survey in typed tables, eight kinds of question as
-objects, five answer conditions, the design commands (create, edit, classify, questions, publish, close, reopen, archive, trash).
+objects, five answer conditions, the design commands (create, update, classify, questions, publish, close, reopen, archive, trash).
 What is NOT here yet: the ways in, the ballot box and answering; invitations; conditions on a stored question (`logic.set`);
 summaries and export as forms; the service; texts. Until the ways in exist only `named` surveys can be published.
 

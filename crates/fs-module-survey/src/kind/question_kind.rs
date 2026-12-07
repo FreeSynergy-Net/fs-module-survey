@@ -43,6 +43,11 @@ pub trait QuestionKind: Keyed + Send + Sync {
     fn field_type(&self) -> Option<&str> {
         None
     }
+
+    /// Whether an answer to this question is one number (what `at-least` and `at-most` compare).
+    fn number(&self, _question: &Question) -> bool {
+        false
+    }
 }
 
 /// The question kinds of a running module.

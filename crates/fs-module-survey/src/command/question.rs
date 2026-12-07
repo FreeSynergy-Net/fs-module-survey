@@ -1,4 +1,4 @@
-//! `question.add`, `question.edit`, `question.move`, `question.remove` – draft only.
+//! `question.add`, `question.update`, `question.move`, `question.remove` – draft only.
 //!
 //! Pattern: Command.
 
@@ -53,9 +53,9 @@ impl Script for Add {
     }
 }
 
-pub(super) struct Edit;
-impl Script for Edit {
-    const KEY: &'static str = "question.edit";
+pub(super) struct Update;
+impl Script for Update {
+    const KEY: &'static str = "question.update";
     async fn run(&self, c: &Conn<'_>, sent: &Stamped) -> Result<ObjectId, Refusal> {
         let (survey, id) = of_record(c, sent).await?;
         // The kind of a question never changes.
