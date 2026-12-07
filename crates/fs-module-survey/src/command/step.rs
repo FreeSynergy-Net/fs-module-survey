@@ -1,6 +1,6 @@
 //! `survey.publish`, `survey.close`, `survey.reopen`, `survey.archive`.
 //!
-//! Pattern: Command over the State machine of [`crate::state`]. DS-4 adds the release of the ballot box at close.
+//! Pattern: Command over the State machine of [`crate::state`]. Close releases the ballot box.
 
 use fs_interfaces::module::Refusal;
 use fs_interfaces::object::Stamped;
@@ -14,12 +14,16 @@ use super::unit::Script;
 use crate::kind::standard;
 use crate::refuse::conflict;
 use crate::state::{Step, transition};
-use crate::store::{SurveyRow, layer, questions, survey};
+use crate::store::{SurveyRow, boxed, layer, questions, survey};
+use crate::way::{self, Participation};
 
-/// What must hold to publish. Only `named` surveys open until DS-4 brings the ways in with their smallest group:
-/// nothing that promises anonymity may open without the object that keeps the promise.
+/// What must hold to publish: the way is built (nothing that promises anonymity opens without the object that keeps the
+/// promise) and the questions are well made.
 async fn publishable(c: &Conn<'_>, id: ObjectId, row: &SurveyRow) -> Result<(), Refusal> {
-    if row.way != "named" {
+    if !way::standard()
+        .get(&row.way)
+        .is_some_and(Participation::built)
+    {
         return Err(conflict("way-not-built-yet"));
     }
     let all = questions(c, id).await?;
@@ -28,6 +32,20 @@ async fn publishable(c: &Conn<'_>, id: ObjectId, row: &SurveyRow) -> Result<(), 
     }
     let kinds = standard();
     all.iter().try_for_each(|q| check(&kinds, q))
+}
+
+/// Release the box of a survey at its present stage. A way without a floor has no box; the smallest group is never
+/// below the floor of the way, whatever the row says. Only close and widen call this.
+pub(super) async fn release_box(
+    c: &Conn<'_>,
+    id: ObjectId,
+    row: &SurveyRow,
+) -> Result<(), Refusal> {
+    let Some(floor) = way::standard().get(&row.way).and_then(Participation::floor) else {
+        return Ok(());
+    };
+    let min = u16::try_from(row.min_group).unwrap_or(u16::MAX).max(floor);
+    boxed::release(c, id, row.stage, min).await
 }
 
 async fn go(c: &Conn<'_>, sent: &Stamped, step: Step) -> Result<ObjectId, Refusal> {
@@ -39,6 +57,9 @@ async fn go(c: &Conn<'_>, sent: &Stamped, step: Step) -> Result<ObjectId, Refusa
         publishable(c, id, &row).await?;
     }
     changed(c, sent, id, None).await?;
+    if step == Step::Close {
+        release_box(c, id, &row).await?;
+    }
     let sql = "UPDATE survey_survey SET state = ?, updated = ? WHERE id = ?";
     let values = vec![text(to.word()), int(sent.at().millis()), id_value(id)];
     c.exec(sql, values).await.map_err(layer)?;

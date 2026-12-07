@@ -1,7 +1,8 @@
-//! FreeSynergy module survey: ask and collect (cut `decisions-surveys`, package DS-3).
+//! FreeSynergy module survey: ask and collect (cut `decisions-surveys`, packages DS-3, DS-4).
 //!
-//! Pattern: Strategy in a Registry (kinds of question), Factory Method in a Registry (answer conditions), Command handlers.
-//! Not here: counting procedures (`fs-tally`), decisions, windows, and until DS-4 the ways in, the ballot box and submit.
+//! Pattern: Strategy in a Registry (kinds of question), Factory Method in a Registry (answer conditions), Strategy
+//! in a Registry (ways in), Command handlers.
+//! Not here: counting procedures (`fs-tally`), the rules of the ballot box (`fs-ballot`), decisions, windows.
 
 #![forbid(unsafe_code)]
 #![allow(clippy::result_large_err)] // `Refusal` is the one refusal type of the contract
@@ -9,6 +10,9 @@
 pub mod command;
 pub mod condition;
 pub mod kind;
+pub mod ports;
 pub mod refuse;
+pub mod rules;
 pub mod state;
 pub mod store;
+pub mod way;

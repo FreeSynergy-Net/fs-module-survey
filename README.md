@@ -3,10 +3,11 @@
 FreeSynergy module `survey`: ask and collect. A survey is a list of questions; ActivityStreams 2 `Question` is the standard it
 follows.
 
-**Status: 0.0.1, first package (design only), not released.** What is here: the survey in typed tables, eight kinds of question as
-objects, five answer conditions, the design commands (create, update, classify, questions, publish, close, reopen, archive, trash).
-What is NOT here yet: the ways in, the ballot box and answering; invitations; conditions on a stored question (`logic.set`);
-summaries and export as forms; the service; texts. Until the ways in exist only `named` surveys can be published.
+**Status: 0.0.1, not released, no service yet.** What is here: the survey in typed tables, eight kinds of question as
+objects, five answer conditions, the design commands, three ways in (named, anonymous-open, anonymous-once), the ballot box,
+answering, invitations and the rights rules. What is NOT here yet: a public link; voluntary details; conditions on a stored question
+(`logic.set`); summaries and export as forms; the service; texts. Without a service that knows who is a person and brings tokens to
+people, everybody counts as an AI and no token is issued.
 
 **What does NOT belong here:** counting procedures (`fs-lib-tally`), decisions (`fs-module-decision`), windows, group logic.
 
@@ -22,9 +23,10 @@ Licence: Apache-2.0.
 FreeSynergy-Modul `survey`: fragen und sammeln. Eine Umfrage ist eine Liste von Fragen; der Standard dafür ist `Question` aus
 ActivityStreams 2.
 
-**Stand: 0.0.1, erstes Paket (nur Gestaltung), nicht veröffentlicht.** Hier ist: die Umfrage in typisierten Tabellen, acht
-Frage-Arten als Objekte, fünf Antwort-Bedingungen, die Gestaltungs-Befehle. NOCH NICHT hier: Teilnahmewege, Urne und Antworten,
-Einladungen, Bedingungen an gespeicherten Fragen (`logic.set`), Auswertung und Export als Forms, der Dienst, Texte. Bis die
-Teilnahmewege da sind, lassen sich nur namentliche Umfragen veröffentlichen.
+**Stand: 0.0.1, nicht veröffentlicht, noch kein Dienst.** Hier ist: die Umfrage in typisierten Tabellen, acht Frage-Arten als
+Objekte, fünf Antwort-Bedingungen, die Gestaltungs-Befehle, drei Teilnahmewege (namentlich, anonym offen, anonym einmal), die Urne,
+das Antworten, Einladungen und die Rechte-Regeln. NOCH NICHT hier: öffentlicher Link, freiwillige Angaben, Bedingungen an
+gespeicherten Fragen (`logic.set`), Auswertung und Export als Forms, der Dienst, Texte. Ohne Dienst, der weiß, wer ein Mensch ist,
+und Marken zustellt, zählt jede Person als KI und es wird keine Marke ausgegeben.
 
 Mit Hilfe von Claude (KI, Anthropic; Claude Sonnet 5.5) gebaut. Lizenz Apache-2.0.

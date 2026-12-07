@@ -36,6 +36,18 @@
           "type": "text",
           "label": "survey.param.admits",
           "required": false
+        },
+        {
+          "path": "ai_locked",
+          "type": "text",
+          "label": "survey.param.ai_locked",
+          "required": false
+        },
+        {
+          "path": "admits_locked",
+          "type": "text",
+          "label": "survey.param.admits_locked",
+          "required": false
         }
       ],
       "help": {
@@ -345,6 +357,110 @@
         "text": {
           "en": "Delete a trashed survey for good.",
           "de": "Löscht eine Umfrage aus dem Papierkorb endgültig."
+        }
+      }
+    },
+    {
+      "capability": "survey.invite",
+      "call": "FormSource.invoke",
+      "label": "survey.cmd.survey-invite",
+      "access": "write",
+      "params": [
+        {
+          "path": "person.<n>",
+          "type": "text",
+          "label": "survey.param.person",
+          "required": true
+        }
+      ],
+      "help": {
+        "topic": "survey-invite",
+        "text": {
+          "en": "Invite people to an open survey. A way with tokens sends each person their own.",
+          "de": "Lädt Menschen zu einer offenen Umfrage ein. Ein Weg mit Marken schickt jeder Person ihre eigene."
+        }
+      }
+    },
+    {
+      "capability": "survey.widen",
+      "call": "FormSource.invoke",
+      "label": "survey.cmd.survey-widen",
+      "access": "write",
+      "params": [],
+      "help": {
+        "topic": "survey-widen",
+        "text": {
+          "en": "Release what the box may show, then open the next stage.",
+          "de": "Gibt frei, was die Urne zeigen darf, und beginnt die nächste Stufe."
+        }
+      }
+    },
+    {
+      "capability": "survey.allow-ai",
+      "call": "FormSource.invoke",
+      "label": "survey.cmd.survey-allow-ai",
+      "access": "write",
+      "params": [
+        {
+          "path": "allowed",
+          "type": "text",
+          "label": "survey.param.allowed",
+          "required": true
+        }
+      ],
+      "help": {
+        "topic": "survey-allow-ai",
+        "text": {
+          "en": "Allow AIs to answer (yes or no). Only a person can do this.",
+          "de": "Erlaubt KI zu antworten (yes oder no). Das kann nur ein Mensch."
+        }
+      }
+    },
+    {
+      "capability": "response.submit",
+      "call": "FormSource.invoke",
+      "label": "survey.cmd.response-submit",
+      "access": "write",
+      "params": [
+        {
+          "path": "answer.<question>.<n>.<part>",
+          "type": "text",
+          "label": "survey.param.answer",
+          "required": false
+        },
+        {
+          "path": "token",
+          "type": "text",
+          "label": "survey.param.token",
+          "required": false
+        }
+      ],
+      "help": {
+        "topic": "response-submit",
+        "text": {
+          "en": "Hand in your answers.",
+          "de": "Gibt deine Antworten ab."
+        }
+      }
+    },
+    {
+      "capability": "response.save",
+      "call": "FormSource.invoke",
+      "label": "survey.cmd.response-save",
+      "access": "write",
+      "params": [
+        {
+          "path": "answer.<question>.<n>.<part>",
+          "type": "text",
+          "label": "survey.param.answer",
+          "required": false
+        }
+      ],
+      "help": {
+        "topic": "response-save",
+        "text": {
+          "en": "Keep a draft of your answers (named surveys only).",
+          "de": "Speichert einen Entwurf deiner Antworten (nur namentliche Umfragen)."
         }
       }
     }
