@@ -8,7 +8,7 @@ use common::{BOSS, Fx};
 use fs_interfaces::module::{Actor, Value};
 use fs_interfaces::object::ConditionSpec;
 use fs_module::check_leaf_maker;
-use fs_module_survey::condition::standard;
+use fs_module_survey::condition::{is_asked, standard};
 
 const ROWS: &str = "SELECT COUNT(*) FROM survey_condition";
 
@@ -170,4 +170,58 @@ fn the_five_leaves_pass_the_kit_row_of_the_contract() {
             "{key}"
         );
     }
+}
+
+#[test]
+fn only_a_clear_yes_asks_a_question() {
+    let mut spec = ConditionSpec::default();
+    spec.kind = "answer.answered".into();
+    spec.args = vec![Value::new("question", "q")];
+    let answered = [
+        Value::new("about.answered.q", "yes"),
+        Value::new("about.answer.q.1.text", "sun"),
+    ];
+    let unanswered = [Value::new("about.answered.q", "no")];
+    assert_eq!(is_asked(&spec, &answered), Ok(true));
+    assert_eq!(is_asked(&spec, &unanswered), Ok(false));
+    assert_eq!(is_asked(&spec, &[]), Ok(false), "not decided is not asked");
+}
+
+/// Take the `kind` pair away: the other pairs of the condition stay.
+async fn damage(fx: &Fx) {
+    let c = fx.store.layer().begin().await.unwrap();
+    let sql = "DELETE FROM survey_condition WHERE path = 'kind'";
+    c.exec(sql, vec![]).await.unwrap();
+    c.finish(Ok(())).await.unwrap();
+    assert_eq!(fx.count(ROWS).await, 2);
+}
+
+/// A draft whose second question has a condition: `(survey, pick)`.
+async fn conditional(fx: &Fx) -> (String, String) {
+    let (s, pick, text) = draft(fx).await;
+    set(fx, &text, &equals(&pick, "a")).await.unwrap();
+    (s, pick)
+}
+
+#[tokio::test]
+async fn damaged_condition_rows_refuse_publish() {
+    let fx = Fx::new().await;
+    let (s, _) = conditional(&fx).await;
+    damage(&fx).await;
+    let said = fx.run(BOSS, "survey.publish", &s, &[]).await;
+    let refused = said.expect_err("damage is never `no condition`");
+    assert_eq!(refused.detail, "store-damaged");
+}
+
+#[tokio::test]
+async fn damaged_condition_rows_refuse_submit() {
+    let fx = Fx::new().await;
+    let (s, pick) = conditional(&fx).await;
+    fx.run(BOSS, "survey.publish", &s, &[]).await.unwrap();
+    damage(&fx).await;
+    let choice = format!("answer.{pick}.1.option");
+    let args = [(choice.as_str(), "b")];
+    let said = fx.run(2, "response.submit", &s, &args).await;
+    let refused = said.expect_err("damage is never `no condition`");
+    assert_eq!(refused.detail, "store-damaged");
 }
