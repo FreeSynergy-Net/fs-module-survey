@@ -16,7 +16,7 @@ fs-interfaces = { version = "0.5.4", registry = "freesynergy" }
 fs-types = { version = "0.1.2", registry = "freesynergy" }
 fs-objects = { version = "0.1", registry = "freesynergy", features = ["v5"] }
 # Only the shape `Ballot`; counting is not this module's job. 0.3.0 is not in the registry yet: pinned to its commit.
-fs-tally = { git = "https://github.com/FreeSynergy-Net/fs-lib-tally", rev = "6a67bb8544f5f288850ee5ae45cf682ead57ffb5" }
+fs-tally = { version = "0.3.0", git = "https://github.com/FreeSynergy-Net/fs-lib-tally", rev = "6a67bb8544f5f288850ee5ae45cf682ead57ffb5" }
 # The rules of the ballot box (random place, shuffled batches of at least the smallest group) and the token hash.
 fs-ballot = { version = "0.1", registry = "freesynergy" }
 turso = { version = "=0.8.3", default-features = false }
