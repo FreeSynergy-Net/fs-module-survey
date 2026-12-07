@@ -1,7 +1,8 @@
 //! `response.submit` and `response.save` – THE door (SECURITY).
 //!
 //! Pattern: Command; Template Method with fixed steps a way in cannot bend: open, what was shown, the way admits, the AI
-//! rule, the electorate, the answers, ONE write unit. Nothing of the sender is read or written unless the entry keeps them,
+//! rule, the electorate, the answers (only to questions that are asked), ONE write unit. Unless the entry keeps them:
+//! nothing that says WHO the sender is; whether it is a person in person is read and never written,
 //! and no revision or time of the survey changes.
 
 use fs_interfaces::module::Refusal;
@@ -16,7 +17,9 @@ use crate::ports::Ports;
 use crate::refuse::{bad, conflict, forbidden, not_found};
 use crate::rules::in_person;
 use crate::state::SurveyState;
-use crate::store::{SurveyRow, boxed, is_invited, keep, questions, spend, survey, token_class};
+use crate::store::{
+    SurveyRow, boxed, conditions, is_invited, keep, questions, spend, survey, token_class,
+};
 use crate::way::{self, Class, Entry, IssuedTokens, Roll, Shown, Token, TokenHash};
 
 struct Found(Option<(TokenHash, Class)>);
@@ -91,7 +94,8 @@ impl Script for Submit {
         let id = record(sent)?;
         let args = Args::of(sent, known)?;
         let (row, entry) = door(c, &self.0, sent, id, &args).await?;
-        let sheet = sheet(&args, &questions(c, id).await?, true)?;
+        let (all, when) = (questions(c, id).await?, conditions(c, id).await?);
+        let sheet = sheet(&args, &all, &when, true)?;
         if let Some(hash) = &entry.spends {
             spend(c, id, hash).await?;
         }
@@ -117,7 +121,8 @@ impl Script for Save {
         let Some(person) = &entry.keeps else {
             return Err(forbidden("way-keeps-no-draft"));
         };
-        let sheet = sheet(&args, &questions(c, id).await?, false)?;
+        let (all, when) = (questions(c, id).await?, conditions(c, id).await?);
+        let sheet = sheet(&args, &all, &when, false)?;
         let head = (entry.class, false, row.stage);
         keep(c, id, person, head, &sheet, sent.at().millis()).await?;
         Ok(id)

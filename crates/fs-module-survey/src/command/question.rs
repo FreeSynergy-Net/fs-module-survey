@@ -23,7 +23,10 @@ async fn order(c: &Conn<'_>, survey: ObjectId) -> Result<Vec<ObjectId>, Refusal>
 }
 
 /// The draft survey of the question the command is about.
-async fn of_record(c: &Conn<'_>, sent: &Stamped) -> Result<(ObjectId, ObjectId), Refusal> {
+pub(super) async fn of_record(
+    c: &Conn<'_>,
+    sent: &Stamped,
+) -> Result<(ObjectId, ObjectId), Refusal> {
     let id = record(sent)?;
     let survey = survey_of_question(c, id).await?;
     draft(c, survey).await?;

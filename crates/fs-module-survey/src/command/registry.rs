@@ -5,7 +5,7 @@
 use fs_interfaces::object::{Handler, Handlers, Refused};
 
 use super::unit::Of;
-use super::{invite, question, respond, step, survey, trash};
+use super::{invite, logic, question, respond, step, survey, trash};
 use crate::ports::Ports;
 use crate::store::Store;
 
@@ -15,7 +15,7 @@ use crate::store::Store;
 /// A key is registered twice.
 pub fn handlers(ports: &Ports) -> Result<Handlers<Store>, Refused> {
     let mut all = Handlers::<Store>::new();
-    let list: [Box<dyn Handler<Store>>; 19] = [
+    let list: [Box<dyn Handler<Store>>; 20] = [
         Of::boxed(survey::Create),
         Of::boxed(survey::Update),
         Of::boxed(survey::Classify),
@@ -23,6 +23,7 @@ pub fn handlers(ports: &Ports) -> Result<Handlers<Store>, Refused> {
         Of::boxed(question::Update),
         Of::boxed(question::Move),
         Of::boxed(question::Remove),
+        Of::boxed(logic::Set),
         Of::boxed(step::Publish),
         Of::boxed(step::Close),
         Of::boxed(step::Reopen),

@@ -11,14 +11,16 @@ use fs_types::ObjectId;
 use super::args::{Args, changed, record};
 use super::question_args::check;
 use super::unit::Script;
+use crate::condition::well_made;
 use crate::kind::standard;
 use crate::refuse::conflict;
 use crate::state::{Step, transition};
-use crate::store::{SurveyRow, boxed, layer, questions, survey};
+use crate::store::{SurveyRow, boxed, conditions, layer, questions, survey};
 use crate::way::{self, Participation};
 
 /// What must hold to publish: the way is built (nothing that promises anonymity opens without the object that keeps the
-/// promise) and the questions are well made.
+/// promise), the questions are well made and every condition still names what stands before it (a question may have been
+/// moved, removed or changed since `logic.set`).
 async fn publishable(c: &Conn<'_>, id: ObjectId, row: &SurveyRow) -> Result<(), Refusal> {
     if !way::standard()
         .get(&row.way)
@@ -31,7 +33,14 @@ async fn publishable(c: &Conn<'_>, id: ObjectId, row: &SurveyRow) -> Result<(), 
         return Err(conflict("survey-needs-a-question"));
     }
     let kinds = standard();
-    all.iter().try_for_each(|q| check(&kinds, q))
+    all.iter().try_for_each(|q| check(&kinds, q))?;
+    let when = conditions(c, id).await?;
+    for (i, q) in all.iter().enumerate() {
+        if let Some(spec) = when.get(&q.id) {
+            well_made(spec, &all[..i], &kinds)?;
+        }
+    }
+    Ok(())
 }
 
 /// Whether a survey of this way may be opened again after a close: only a way that is known and has no box. A box is

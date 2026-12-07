@@ -262,6 +262,27 @@
       }
     },
     {
+      "capability": "logic.set",
+      "call": "FormSource.invoke",
+      "label": "survey.cmd.logic-set",
+      "access": "write",
+      "params": [
+        {
+          "path": "condition.<path>",
+          "type": "text",
+          "label": "survey.param.condition",
+          "required": false
+        }
+      ],
+      "help": {
+        "topic": "logic-set",
+        "text": {
+          "en": "Say when a question of a draft survey is asked (the record is the question): condition.kind, condition.arg.question, condition.arg.value. It names an earlier question. Without arguments the question is always asked.",
+          "de": "Legt fest, wann eine Frage einer Umfrage im Entwurf gestellt wird (der Datensatz ist die Frage): condition.kind, condition.arg.question, condition.arg.value. Genannt wird eine frühere Frage. Ohne Argumente wird die Frage immer gestellt."
+        }
+      }
+    },
+    {
       "capability": "survey.publish",
       "call": "FormSource.invoke",
       "label": "survey.cmd.survey-publish",

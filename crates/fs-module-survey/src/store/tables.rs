@@ -75,6 +75,21 @@ pub(crate) const OPTION: Table = Table {
     indexes: &[],
 };
 
+/// One pair of the stored condition of a question (the contract's flat form, empty prefix).
+pub(crate) const CONDITION: Table = Table {
+    name: "survey_condition",
+    cols: &[
+        Col::req("owner", Ref),
+        Col::req("path", Text),
+        Col::req("text", FreeText),
+    ],
+    constraints: &[
+        "PRIMARY KEY (owner, path)",
+        "FOREIGN KEY (owner) REFERENCES survey_question(id) ON DELETE CASCADE",
+    ],
+    indexes: &[],
+};
+
 /// The categories of a survey.
 pub(crate) const CATEGORY: Table = Table {
     name: "survey_category",
@@ -105,10 +120,11 @@ pub(crate) const ANSWER_MARK: Table = Table {
     indexes: &[],
 };
 
-const STEP1: [Table; 9] = [
+const STEP1: [Table; 10] = [
     SURVEY,
     QUESTION,
     OPTION,
+    CONDITION,
     CATEGORY,
     RESPONSE,
     ANSWER_MARK,

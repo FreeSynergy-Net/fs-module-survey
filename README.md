@@ -5,9 +5,10 @@ follows.
 
 **Status: 0.0.1, not released, no service yet.** What is here: the survey in typed tables, eight kinds of question as
 objects, five answer conditions, the design commands, three ways in (named, anonymous-open, anonymous-once), the ballot box,
-answering, invitations and the rights rules. What is NOT here yet: a public link; voluntary details; conditions on a stored question
-(`logic.set`); summaries and export as forms; the service; texts. Without a service that knows who is a person and brings tokens to
-people, everybody counts as an AI and no token is issued.
+answering, invitations, conditions on a stored question (`logic.set`: ONE comparison per question for now) and the rights
+rules. What is NOT here yet: a public link; voluntary details; several comparisons joined by and / or / not; summaries and export
+as forms; the service; texts. Without a service that knows who is a person and brings tokens to people, everybody counts as an AI
+and no token is issued.
 
 **The ballot box:** an anonymous survey releases its answers once, at the close, and is not opened again. The smallest group
 protects against reading ONE sheet, not against a creator who fills an open survey with sheets of their own; `anonymous-once`
@@ -29,9 +30,10 @@ ActivityStreams 2.
 
 **Stand: 0.0.1, nicht veröffentlicht, noch kein Dienst.** Hier ist: die Umfrage in typisierten Tabellen, acht Frage-Arten als
 Objekte, fünf Antwort-Bedingungen, die Gestaltungs-Befehle, drei Teilnahmewege (namentlich, anonym offen, anonym einmal), die Urne,
-das Antworten, Einladungen und die Rechte-Regeln. NOCH NICHT hier: öffentlicher Link, freiwillige Angaben, Bedingungen an
-gespeicherten Fragen (`logic.set`), Auswertung und Export als Forms, der Dienst, Texte. Ohne Dienst, der weiß, wer ein Mensch ist,
-und Marken zustellt, zählt jede Person als KI und es wird keine Marke ausgegeben.
+das Antworten, Einladungen, Bedingungen an gespeicherten Fragen (`logic.set`: vorerst EIN Vergleich je Frage) und die
+Rechte-Regeln. NOCH NICHT hier: öffentlicher Link, freiwillige Angaben, mehrere Vergleiche mit und / oder / nicht,
+Auswertung und Export als Forms, der Dienst, Texte. Ohne Dienst, der weiß, wer ein Mensch ist, und Marken zustellt, zählt jede
+Person als KI und es wird keine Marke ausgegeben.
 
 **Die Urne:** Eine anonyme Umfrage gibt ihre Antworten einmal frei, beim Schließen, und wird nicht wieder geöffnet. Die kleinste
 Gruppe schützt davor, EINEN Bogen zu lesen, nicht vor jemandem, der eine offene Umfrage selbst anlegt und mit eigenen Bögen
