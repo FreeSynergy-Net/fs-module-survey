@@ -1,7 +1,8 @@
-//! The five makers and the design check.
+//! The makers and the design check.
 
 use fs_interfaces::module::Value;
-use fs_interfaces::object::{Answer as Said, ConditionSpec, Router};
+use fs_interfaces::object::{Answer as Said, COMBINATORS, ConditionSpec, Router};
+use fs_module::check_leaf_maker;
 use fs_module_survey::condition::{check_design, facts, standard};
 use fs_module_survey::kind::{self, Answer, Choice, Limits, Mark, Question};
 use fs_types::Utc;
@@ -25,8 +26,41 @@ async fn ask(stored: &ConditionSpec, sheet: &[(&str, &Answer)]) -> Said {
 }
 
 #[test]
-fn five_makers() {
-    assert_eq!(standard().len(), 5);
+fn five_leaves_and_four_combinators() {
+    assert_eq!(standard().len(), 5 + COMBINATORS.len());
+}
+
+/// Every leaf the registry holds, so a new one is checked without being listed here.
+#[test]
+fn every_registered_leaf_refuses_what_it_does_not_take() {
+    let makers = standard();
+    let leaves = makers.keys().filter(|k| !COMBINATORS.contains(k));
+    let mut seen = 0;
+    for key in leaves {
+        seen += 1;
+        let maker = makers.get(key).unwrap();
+        let takes = |s: &ConditionSpec| maker.make(s, &makers).is_ok();
+        let bare = spec(key, &[("question", "q")]);
+        let valued = spec(key, &[("question", "q"), ("value", "1")]);
+        let good = if takes(&bare) {
+            assert!(!takes(&valued), "{key}: a value it has no use for");
+            bare
+        } else {
+            valued
+        };
+        let faults = check_leaf_maker(maker, &good, &makers);
+        assert_eq!(faults, Vec::<String>::new(), "{key}");
+        // The kit row doubles the first argument only: here every argument, and a fact, is given twice.
+        let mut bound = good;
+        bound.args.push(Value::new("about.answered.q", "yes"));
+        assert!(takes(&bound), "{key}");
+        for argument in &bound.args {
+            let mut twice = bound.clone();
+            twice.args.push(argument.clone());
+            assert!(!takes(&twice), "{key}: {} twice", argument.path);
+        }
+    }
+    assert!(seen >= 5);
 }
 
 #[tokio::test]

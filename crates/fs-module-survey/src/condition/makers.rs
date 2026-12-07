@@ -7,7 +7,7 @@ use std::marker::PhantomData;
 
 use fs_interfaces::module::Refusal;
 use fs_interfaces::object::{
-    ABOUT, Condition, ConditionMaker, ConditionSpec, Keyed, Refused, Registry,
+    ABOUT, Condition, ConditionMaker, ConditionSpec, Keyed, Refused, Registry, register_combinators,
 };
 
 use super::leaf::{Answered, AtLeast, AtMost, Equals, Includes, Leaf, Test};
@@ -126,11 +126,11 @@ pub fn register(makers: &mut Registry<dyn ConditionMaker>) -> Result<(), Refused
     each_leaf(&mut Register(makers))
 }
 
-/// A registry with the five leaves only.
+/// The registry of a condition of this module: the five leaves and the combinators of the contract.
 #[must_use]
 pub fn standard() -> Registry<dyn ConditionMaker> {
     let mut makers = Registry::new();
-    // The five keys are constants and differ (test `five_makers`).
-    let _ = register(&mut makers);
+    // The keys are constants and differ (test `five_leaves_and_four_combinators`).
+    let _ = register(&mut makers).and_then(|()| register_combinators(&mut makers));
     makers
 }

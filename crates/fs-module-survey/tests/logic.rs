@@ -3,36 +3,14 @@
 #![allow(clippy::result_large_err)] // `Refusal` is the one refusal type of the contract
 
 mod common;
+#[path = "common/draft.rs"]
+mod logic_draft;
 
 use common::{BOSS, Fx};
-use fs_interfaces::module::{Actor, Value};
+use fs_interfaces::module::Value;
 use fs_interfaces::object::ConditionSpec;
-use fs_module::check_leaf_maker;
-use fs_module_survey::condition::{is_asked, standard};
-
-const ROWS: &str = "SELECT COUNT(*) FROM survey_condition";
-
-/// A draft with a pick (options `a`, `b`) and a required text: `(survey, pick, text)`, the questions as bare ids.
-async fn draft(fx: &Fx) -> (String, String, String) {
-    let args = [("name", "Summer"), ("way", "named")];
-    let made = fx.run_as(BOSS, Actor::Person, "survey.create", None, &args);
-    let s = made.await.unwrap().record;
-    let pick = [
-        ("kind", "single-choice"),
-        ("title", "When?"),
-        ("option.1.id", "a"),
-        ("option.1.label", "June"),
-        ("option.2.id", "b"),
-        ("option.2.label", "July"),
-    ];
-    let text = [("kind", "text"), ("title", "Why?"), ("required", "true")];
-    let mut ids = Vec::new();
-    for q in [&pick[..], &text[..]] {
-        let made = fx.run(BOSS, "question.add", &s, q).await.unwrap().record;
-        ids.push(made.trim_start_matches("urn:uuid:").to_owned());
-    }
-    (s, ids[0].clone(), ids[1].clone())
-}
+use fs_module_survey::condition::is_asked;
+use logic_draft::{ROWS, draft, set};
 
 fn equals<'a>(question: &'a str, value: &'a str) -> [(&'a str, &'a str); 3] {
     [
@@ -40,11 +18,6 @@ fn equals<'a>(question: &'a str, value: &'a str) -> [(&'a str, &'a str); 3] {
         ("condition.arg.question", question),
         ("condition.arg.value", value),
     ]
-}
-
-async fn set(fx: &Fx, question: &str, args: &[(&str, &str)]) -> Result<(), String> {
-    let done = fx.run(BOSS, "logic.set", question, args).await;
-    done.map(drop).map_err(|r| r.detail)
 }
 
 #[tokio::test]
@@ -80,11 +53,6 @@ async fn what_is_not_well_made_is_not_stored() {
         ("condition.arg.question", text.as_str()),
     ];
     let no_option = equals(&pick, "z");
-    let combinator = [
-        ("condition.kind", "all"),
-        ("condition.1.kind", "answer.answered"),
-        ("condition.1.arg.question", pick.as_str()),
-    ];
     let about = [
         ("condition.kind", "answer.answered"),
         ("condition.arg.question", pick.as_str()),
@@ -95,7 +63,6 @@ async fn what_is_not_well_made_is_not_stored() {
         (&text, &itself[..]),
         (&pick, &later[..]),
         (&text, &no_option[..]),
-        (&text, &combinator[..]),
         (&text, &about[..]),
         (&text, &foreign[..]),
     ] {
@@ -147,29 +114,6 @@ async fn the_door_takes_answers_only_to_what_is_asked() {
         .await
         .unwrap();
     fx.run(3, "response.submit", &s, &[july]).await.unwrap();
-}
-
-#[test]
-fn the_five_leaves_pass_the_kit_row_of_the_contract() {
-    let makers = standard();
-    for (key, value) in [
-        ("answer.answered", None),
-        ("answer.equals", Some("a")),
-        ("answer.includes", Some("a")),
-        ("answer.at-least", Some("1")),
-        ("answer.at-most", Some("1")),
-    ] {
-        let mut good = ConditionSpec::default();
-        good.kind = key.into();
-        good.args = vec![Value::new("question", "q")];
-        good.args.extend(value.map(|v| Value::new("value", v)));
-        let maker = makers.get(key).unwrap();
-        assert_eq!(
-            check_leaf_maker(maker, &good, &makers),
-            Vec::<String>::new(),
-            "{key}"
-        );
-    }
 }
 
 #[test]

@@ -12,6 +12,7 @@ use fs_types::ObjectId;
 
 use super::layer;
 use super::tables::CONDITION;
+use crate::condition::builds;
 
 /// Replace the condition of a question; `None` leaves it without one.
 pub(crate) async fn put_condition(
@@ -29,7 +30,8 @@ pub(crate) async fn put_condition(
     Ok(())
 }
 
-/// The conditions of a survey by question id. Rows that say no description are damage, never "no condition".
+/// The conditions of a survey by question id. Rows that say no description, or one the makers do not build (a `not`
+/// that lost its part), are damage, never "no condition".
 pub(crate) async fn conditions(
     c: &Conn<'_>,
     survey: ObjectId,
@@ -52,7 +54,9 @@ pub(crate) async fn conditions(
         .into_iter()
         .map(|(owner, pairs)| {
             let spec = ConditionSpec::from_args("", &pairs).map_err(|_| damaged())?;
-            Ok((owner, spec.ok_or_else(damaged)?))
+            let spec = spec.ok_or_else(damaged)?;
+            builds(&spec).map_err(|_| damaged())?;
+            Ok((owner, spec))
         })
         .collect()
 }

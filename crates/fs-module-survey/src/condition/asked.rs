@@ -26,6 +26,14 @@ fn make(spec: &ConditionSpec, facts: &[Value]) -> Result<Box<dyn Condition>, Ref
         .make(&bound, &makers)
 }
 
+/// Whether the makers build `spec`: every node of it, asked about nothing.
+///
+/// # Errors
+/// `bad-arguments`.
+pub(crate) fn builds(spec: &ConditionSpec) -> Result<(), Refusal> {
+    make(spec, &[]).map(drop)
+}
+
 /// A condition of the question that comes after `earlier`: the makers build it and the design check passes.
 ///
 /// # Errors
@@ -35,7 +43,7 @@ pub fn well_made(
     earlier: &[Question],
     kinds: &QuestionKinds,
 ) -> Result<(), Refusal> {
-    make(spec, &[])?;
+    builds(spec)?;
     check(spec, earlier, kinds)
 }
 

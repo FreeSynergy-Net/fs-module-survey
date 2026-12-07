@@ -277,8 +277,8 @@
       "help": {
         "topic": "logic-set",
         "text": {
-          "en": "Say when a question of a draft survey is asked (the record is the question): condition.kind, condition.arg.question, condition.arg.value. It names an earlier question. Without arguments the question is always asked.",
-          "de": "Legt fest, wann eine Frage einer Umfrage im Entwurf gestellt wird (der Datensatz ist die Frage): condition.kind, condition.arg.question, condition.arg.value. Genannt wird eine frühere Frage. Ohne Argumente wird die Frage immer gestellt."
+          "en": "Say when a question of a draft survey is asked (the record is the question): condition.kind, condition.arg.question, condition.arg.value. all, any, one and not join comparisons: condition.kind, condition.1.kind, condition.1.arg.question, condition.2.kind and so on. A comparison names an earlier question. Without arguments the question is always asked.",
+          "de": "Legt fest, wann eine Frage einer Umfrage im Entwurf gestellt wird (der Datensatz ist die Frage): condition.kind, condition.arg.question, condition.arg.value. all, any, one und not verbinden Vergleiche: condition.kind, condition.1.kind, condition.1.arg.question, condition.2.kind und so weiter. Ein Vergleich nennt eine frühere Frage. Ohne Argumente wird die Frage immer gestellt."
         }
       }
     },

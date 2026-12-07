@@ -5,8 +5,8 @@ follows.
 
 **Status: 0.0.1, not released, no service yet.** What is here: the survey in typed tables, eight kinds of question as
 objects, five answer conditions, the design commands, three ways in (named, anonymous-open, anonymous-once), the ballot box,
-answering, invitations, conditions on a stored question (`logic.set`: ONE comparison per question for now) and the rights
-rules. What is NOT here yet: a public link; voluntary details; several comparisons joined by and / or / not; summaries and export
+answering, invitations, conditions on a stored question (`logic.set`: comparisons joined by all / any / one / not) and the rights
+rules. What is NOT here yet: a public link; voluntary details; summaries and export
 as forms; the service; texts. Without a service that knows who is a person and brings tokens to people, everybody counts as an AI
 and no token is issued.
 
@@ -30,8 +30,8 @@ ActivityStreams 2.
 
 **Stand: 0.0.1, nicht veröffentlicht, noch kein Dienst.** Hier ist: die Umfrage in typisierten Tabellen, acht Frage-Arten als
 Objekte, fünf Antwort-Bedingungen, die Gestaltungs-Befehle, drei Teilnahmewege (namentlich, anonym offen, anonym einmal), die Urne,
-das Antworten, Einladungen, Bedingungen an gespeicherten Fragen (`logic.set`: vorerst EIN Vergleich je Frage) und die
-Rechte-Regeln. NOCH NICHT hier: öffentlicher Link, freiwillige Angaben, mehrere Vergleiche mit und / oder / nicht,
+das Antworten, Einladungen, Bedingungen an gespeicherten Fragen (`logic.set`: Vergleiche verbunden mit all / any / one / not) und die
+Rechte-Regeln. NOCH NICHT hier: öffentlicher Link, freiwillige Angaben,
 Auswertung und Export als Forms, der Dienst, Texte. Ohne Dienst, der weiß, wer ein Mensch ist, und Marken zustellt, zählt jede
 Person als KI und es wird keine Marke ausgegeben.
 
