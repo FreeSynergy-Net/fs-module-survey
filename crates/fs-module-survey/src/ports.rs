@@ -14,11 +14,15 @@ pub trait Marking: Send + Sync {
     fn is_ai(&self, person: &str) -> Option<bool>;
 }
 
+/// The token did not reach the person.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct NotDelivered;
+
 /// Pattern: Strategy – brings a token to the invited person and to NOBODY else; the inviter never gets it back.
 pub trait Delivery: Send + Sync {
     /// # Errors
     /// It did not reach the person; nothing of the invitation is kept then.
-    fn deliver(&self, person: &str, survey: ObjectId, token: &str) -> Result<(), ()>;
+    fn deliver(&self, person: &str, survey: ObjectId, token: &str) -> Result<(), NotDelivered>;
 }
 
 /// Pattern: Null Object – no marking: everybody counts as an AI; no delivery: no token is issued.
@@ -31,8 +35,8 @@ impl Marking for Nobody {
 }
 
 impl Delivery for Nobody {
-    fn deliver(&self, _person: &str, _survey: ObjectId, _token: &str) -> Result<(), ()> {
-        Err(())
+    fn deliver(&self, _person: &str, _survey: ObjectId, _token: &str) -> Result<(), NotDelivered> {
+        Err(NotDelivered)
     }
 }
 

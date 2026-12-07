@@ -20,7 +20,10 @@ use crate::way::{self, Participation};
 /// What must hold to publish: the way is built (nothing that promises anonymity opens without the object that keeps the
 /// promise) and the questions are well made.
 async fn publishable(c: &Conn<'_>, id: ObjectId, row: &SurveyRow) -> Result<(), Refusal> {
-    if !way::standard().get(&row.way).is_some_and(|w| w.built()) {
+    if !way::standard()
+        .get(&row.way)
+        .is_some_and(Participation::built)
+    {
         return Err(conflict("way-not-built-yet"));
     }
     let all = questions(c, id).await?;

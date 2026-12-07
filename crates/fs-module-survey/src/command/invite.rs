@@ -54,7 +54,7 @@ impl Script for Invite {
                 self.0
                     .delivery
                     .deliver(person, id, &token)
-                    .map_err(|()| Refusal::of("unavailable", 503, "token-not-delivered"))?;
+                    .map_err(|_| Refusal::of("unavailable", 503, "token-not-delivered"))?;
                 tokens.push((fs_ballot::hash_token(&token), class));
             }
         }

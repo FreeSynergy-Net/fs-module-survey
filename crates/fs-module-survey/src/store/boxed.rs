@@ -153,7 +153,7 @@ pub(crate) async fn release(
         let rows = c.query(sql, vec![id_value(survey)]).await.map_err(layer)?;
         let batch = get_int(rows.first().ok_or_else(lost)?, 0).map_err(layer)? + 1;
         clear_pending(c, survey, class).await?;
-        for sheet in lane.batches().iter().flat_map(|b| b.ballots()) {
+        for sheet in lane.batches().iter().flat_map(fs_ballot::Batch::ballots) {
             write(c, survey, class, Some((batch, stage)), sheet).await?;
         }
     }

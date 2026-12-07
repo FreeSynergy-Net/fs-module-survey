@@ -7,7 +7,7 @@ use std::sync::{Arc, Mutex};
 use fs_interfaces::module::{Actor, Applied, Caller, Context, Refusal};
 use fs_interfaces::object::{Command, Handlers};
 use fs_module_survey::command::handlers;
-use fs_module_survey::ports::{Delivery, Marking, Ports};
+use fs_module_survey::ports::{Delivery, Marking, NotDelivered, Ports};
 use fs_module_survey::store::Store;
 use fs_module_survey::store::boxed::{Sheet, held_back, released};
 use fs_module_survey::way::Class;
@@ -33,7 +33,7 @@ impl Marking for Marked {
 #[derive(Default)]
 pub struct Post(pub Mutex<Vec<(String, String)>>);
 impl Delivery for Post {
-    fn deliver(&self, who: &str, _survey: ObjectId, token: &str) -> Result<(), ()> {
+    fn deliver(&self, who: &str, _survey: ObjectId, token: &str) -> Result<(), NotDelivered> {
         self.0.lock().unwrap().push((who.into(), token.into()));
         Ok(())
     }

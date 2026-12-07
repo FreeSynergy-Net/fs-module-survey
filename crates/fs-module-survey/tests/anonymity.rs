@@ -15,10 +15,10 @@ async fn released_only_at_close_and_a_small_rest_stays() {
     for who in [2, 3, 4] {
         fx.submit(who, &s, &f, "yes").await.unwrap();
     }
-    assert!(fx.out(&s, Class::Person).await.is_empty());
+    assert_eq!(fx.out(&s, Class::Person).await.len(), 0);
     assert_eq!(fx.waiting(&s, Class::Person).await, 3);
     // Reading twice changed nothing.
-    assert!(fx.out(&s, Class::Person).await.is_empty());
+    assert_eq!(fx.out(&s, Class::Person).await.len(), 0);
     fx.run(BOSS, "survey.close", &s, &[]).await.unwrap();
     assert_eq!(fx.out(&s, Class::Person).await.len(), 3);
     fx.run(BOSS, "survey.reopen", &s, &[]).await.unwrap();
@@ -58,7 +58,7 @@ async fn a_named_survey_never_releases() {
     }
     fx.run(BOSS, "survey.widen", &s, &[]).await.unwrap();
     fx.run(BOSS, "survey.close", &s, &[]).await.unwrap();
-    assert!(fx.out(&s, Class::Person).await.is_empty());
+    assert_eq!(fx.out(&s, Class::Person).await.len(), 0);
     assert_eq!(fx.count("SELECT COUNT(*) FROM survey_box").await, 0);
     assert_eq!(fx.count("SELECT COUNT(*) FROM survey_response").await, 3);
 }
@@ -77,13 +77,13 @@ async fn each_lane_is_counted_alone() {
     fx.submit(AI, &s, &f, "machine").await.unwrap();
     fx.run(BOSS, "survey.close", &s, &[]).await.unwrap();
     // Together they are three; neither lane is.
-    assert!(fx.out(&s, Class::Person).await.is_empty());
-    assert!(fx.out(&s, Class::Ai).await.is_empty());
+    assert_eq!(fx.out(&s, Class::Person).await.len(), 0);
+    assert_eq!(fx.out(&s, Class::Ai).await.len(), 0);
     fx.run(BOSS, "survey.reopen", &s, &[]).await.unwrap();
     fx.submit(4, &s, &f, "person").await.unwrap();
     fx.run(BOSS, "survey.close", &s, &[]).await.unwrap();
     assert_eq!(fx.out(&s, Class::Person).await.len(), 3);
-    assert!(fx.out(&s, Class::Ai).await.is_empty());
+    assert_eq!(fx.out(&s, Class::Ai).await.len(), 0);
     assert_eq!(fx.waiting(&s, Class::Ai).await, 1);
 }
 
