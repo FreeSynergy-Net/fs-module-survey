@@ -12,7 +12,7 @@ publish = ["freesynergy"]
 [dependencies]
 # The contract: Registry, ConditionSpec, Handler, Stamped, Refusal.
 # 0.5.5 (the flat form of a stored condition) is not in the registry yet: pinned to its commit.
-fs-interfaces = { version = "0.5.5", git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "a12aa13cb391d70c17e5bcf1bbd7b9a2e45218b3" }
+fs-interfaces = { version = "0.5.5", git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "29f1ad399f366575c54505e268bd80f45d7d1d2f" }
 # The value rules of a text mark (BasicRules); FT-1 changes the one adapter `kind/field.rs`.
 fs-types = { version = "0.1.2", registry = "freesynergy" }
 fs-objects = { version = "0.1", registry = "freesynergy", features = ["v5"] }
@@ -24,7 +24,7 @@ turso = { version = "=0.8.3", default-features = false }
 
 [dev-dependencies]
 # The reader of `catalog/commands.json` the host uses.
-fs-module = { version = "0.5.5", git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "a12aa13cb391d70c17e5bcf1bbd7b9a2e45218b3" }
+fs-module = { version = "0.5.5", git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "29f1ad399f366575c54505e268bd80f45d7d1d2f" }
 serde_json = "1"
 tempfile = "3"
 tokio = { version = "1", features = ["rt", "macros", "time"] }

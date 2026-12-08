@@ -13,4 +13,4 @@ rust-version = "1.89"
 # fs-tally asks the registry for the registry type; the contract above brings the same crate from its commit. ONE state of
 # it, until 0.5.5 is published and this block and the two git entries of the crate go.
 [patch."https://github.com/FreeSynergy-Net/fs-crates"]
-fs-kernel-registry = { version = "0.5.5", git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "a12aa13cb391d70c17e5bcf1bbd7b9a2e45218b3" }
+fs-kernel-registry = { version = "0.5.5", git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "29f1ad399f366575c54505e268bd80f45d7d1d2f" }
