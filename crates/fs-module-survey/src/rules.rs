@@ -7,7 +7,7 @@
 
 use std::sync::Arc;
 
-use fs_interfaces::module::{Actor, Ask, Caller, Context, HiddenReason, RightsRules, Verdict};
+use fs_interfaces::module::{Ask, Caller, Context, HiddenReason, RightsRules, Verdict};
 use fs_types::BasicValue;
 
 /// The reason when the sender did not make the survey, or there is none.
@@ -22,7 +22,7 @@ pub const ANSWERING: [&str; 3] = ["response.submit", "response.save", "response.
 
 /// A person themselves: the actor is a person AND this is no run (a workflow step carries the person's actor).
 pub(crate) fn in_person(who: &Context) -> bool {
-    who.actor == Actor::Person && who.run.is_none()
+    who.in_person()
 }
 
 /// Pattern: Strategy – who made the survey a record (a survey or one of its questions) belongs to.

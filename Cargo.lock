@@ -706,7 +706,7 @@ dependencies = [
 [[package]]
 name = "fs-interfaces"
 version = "0.5.5"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=29f1ad399f366575c54505e268bd80f45d7d1d2f#29f1ad399f366575c54505e268bd80f45d7d1d2f"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=6445ad9a3043aeaa4cfe712ad90dc0ce03df36d1#6445ad9a3043aeaa4cfe712ad90dc0ce03df36d1"
 dependencies = [
  "capnp",
  "fs-kernel-formats",
@@ -735,7 +735,7 @@ dependencies = [
 [[package]]
 name = "fs-kernel-formats"
 version = "0.5.5"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=29f1ad399f366575c54505e268bd80f45d7d1d2f#29f1ad399f366575c54505e268bd80f45d7d1d2f"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=6445ad9a3043aeaa4cfe712ad90dc0ce03df36d1#6445ad9a3043aeaa4cfe712ad90dc0ce03df36d1"
 dependencies = [
  "fs-kernel-registry",
 ]
@@ -743,12 +743,12 @@ dependencies = [
 [[package]]
 name = "fs-kernel-registry"
 version = "0.5.5"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=29f1ad399f366575c54505e268bd80f45d7d1d2f#29f1ad399f366575c54505e268bd80f45d7d1d2f"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=6445ad9a3043aeaa4cfe712ad90dc0ce03df36d1#6445ad9a3043aeaa4cfe712ad90dc0ce03df36d1"
 
 [[package]]
 name = "fs-module"
 version = "0.5.5"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=29f1ad399f366575c54505e268bd80f45d7d1d2f#29f1ad399f366575c54505e268bd80f45d7d1d2f"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=6445ad9a3043aeaa4cfe712ad90dc0ce03df36d1#6445ad9a3043aeaa4cfe712ad90dc0ce03df36d1"
 dependencies = [
  "capnp",
  "capnp-rpc",
