@@ -61,7 +61,7 @@ pub(super) fn sheet(
     let mut given = read(args)?;
     let kinds = standard();
     let mut out = Sheet::new();
-    // Every earlier question, answered or not: what a condition is asked about.
+    // The earlier questions that were asked, answered or not: what a condition is asked about. A skipped one is not here.
     let mut before = Vec::with_capacity(questions.len());
     for q in questions {
         let marks = given.remove(&q.id).unwrap_or_default();
@@ -73,7 +73,9 @@ pub(super) fn sheet(
             .ok_or_else(|| bad("question-kind-unknown"))?;
         let answer = kind.check_answer(q, &Answer(marks.into_values().collect()))?;
         let asked = asked(when.get(&q.id), &before)?;
-        before.push((q.id.as_str(), answer.clone()));
+        if asked {
+            before.push((q.id.as_str(), answer.clone()));
+        }
         if !answer.0.is_empty() {
             if !asked {
                 return Err(bad("question-not-asked"));

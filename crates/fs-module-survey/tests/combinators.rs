@@ -196,3 +196,36 @@ async fn the_bounds_of_the_contract_hold_for_a_stored_condition() {
         );
     }
 }
+
+#[tokio::test]
+async fn a_skipped_question_is_open_and_an_empty_one_is_no() {
+    let fx = Fx::new().await;
+    let (s, pick, text) = draft(&fx).await;
+    let mid = add(&fx, &s, &[("kind", "text"), ("title", "Where?")]).await;
+    let last = add(&fx, &s, &[("kind", "text"), ("title", "Else?")]).await;
+    let june_only = [
+        ("condition.kind", "answer.equals"),
+        ("condition.arg.question", pick.as_str()),
+        ("condition.arg.value", "a"),
+    ];
+    set(&fx, &mid, &june_only).await.unwrap();
+    let not_no = [
+        ("condition.kind", "not"),
+        ("condition.1.kind", "answer.equals"),
+        ("condition.1.arg.question", mid.as_str()),
+        ("condition.1.arg.value", "no"),
+    ];
+    set(&fx, &last, &not_no).await.unwrap();
+    fx.run(BOSS, "survey.publish", &s, &[]).await.unwrap();
+    let choice = format!("answer.{pick}.1.option");
+    let why = format!("answer.{text}.1.text");
+    let rest = format!("answer.{last}.1.text");
+    let (why, x) = ((why.as_str(), "sun"), (rest.as_str(), "x"));
+    // `mid` skipped: nobody was asked, so `not` does not turn that into a yes.
+    let skipped = [(choice.as_str(), "b"), why, x];
+    let refused = fx.run(2, "response.submit", &s, &skipped).await;
+    assert_eq!(refused.unwrap_err().detail, "question-not-asked");
+    // `mid` reached and left empty: it is known that it does not say `no`.
+    let empty = [(choice.as_str(), "a"), why, x];
+    fx.run(2, "response.submit", &s, &empty).await.unwrap();
+}
