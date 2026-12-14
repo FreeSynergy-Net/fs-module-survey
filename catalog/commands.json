@@ -119,7 +119,7 @@
       }
     },
     {
-      "capability": "question.add",
+      "capability": "survey.question.add",
       "call": "FormSource.invoke",
       "label": "survey.cmd.question-add",
       "access": "write",
@@ -176,7 +176,7 @@
       }
     },
     {
-      "capability": "question.update",
+      "capability": "survey.question.update",
       "call": "FormSource.invoke",
       "label": "survey.cmd.question-update",
       "access": "write",
@@ -227,7 +227,7 @@
       }
     },
     {
-      "capability": "question.move",
+      "capability": "survey.question.move",
       "call": "FormSource.invoke",
       "label": "survey.cmd.question-move",
       "access": "write",
@@ -248,7 +248,7 @@
       }
     },
     {
-      "capability": "question.remove",
+      "capability": "survey.question.remove",
       "call": "FormSource.invoke",
       "label": "survey.cmd.question-remove",
       "access": "delete",
@@ -262,7 +262,7 @@
       }
     },
     {
-      "capability": "logic.set",
+      "capability": "survey.logic.set",
       "call": "FormSource.invoke",
       "label": "survey.cmd.logic-set",
       "access": "write",
@@ -438,7 +438,7 @@
       }
     },
     {
-      "capability": "response.submit",
+      "capability": "survey.response.submit",
       "call": "FormSource.invoke",
       "label": "survey.cmd.response-submit",
       "access": "write",
@@ -465,7 +465,7 @@
       }
     },
     {
-      "capability": "response.save",
+      "capability": "survey.response.save",
       "call": "FormSource.invoke",
       "label": "survey.cmd.response-save",
       "access": "write",

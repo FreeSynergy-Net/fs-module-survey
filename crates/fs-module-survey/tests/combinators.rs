@@ -1,4 +1,4 @@
-//! `logic.set` with `all` / `any` / `one` / `not`: stored as rows, checked at every depth, bounded by the contract.
+//! `survey.logic.set` with `all` / `any` / `one` / `not`: stored as rows, checked at every depth, bounded by the contract.
 
 #![allow(clippy::result_large_err)] // `Refusal` is the one refusal type of the contract
 
@@ -48,15 +48,15 @@ async fn a_nested_condition_is_stored_as_rows_and_the_door_follows_it() {
     let no = (why.as_str(), "no");
     let x = (rest.as_str(), "x");
     for args in [[june, no, x], [july, sun, x]] {
-        let refused = fx.run(2, "response.submit", &s, &args).await;
+        let refused = fx.run(2, "survey.response.submit", &s, &args).await;
         assert_eq!(refused.unwrap_err().detail, "question-not-asked");
     }
-    let missing = fx.run(2, "response.submit", &s, &[june, sun]).await;
+    let missing = fx.run(2, "survey.response.submit", &s, &[june, sun]).await;
     let missing = missing.unwrap_err().detail;
     assert_eq!(missing, "required-question-not-answered");
     let all = [june, sun, x];
-    fx.run(2, "response.submit", &s, &all).await.unwrap();
-    fx.run(3, "response.submit", &s, &[june, no]).await.unwrap();
+    fx.run(2, "survey.response.submit", &s, &all).await.unwrap();
+    fx.run(3, "survey.response.submit", &s, &[june, no]).await.unwrap();
 }
 
 #[tokio::test]
@@ -144,7 +144,7 @@ async fn damaged(rows: &str) {
         let choice = format!("answer.{pick}.1.option");
         let answer = [(choice.as_str(), "b")];
         let said = if published {
-            fx.run(2, "response.submit", &s, &answer).await
+            fx.run(2, "survey.response.submit", &s, &answer).await
         } else {
             fx.run(BOSS, "survey.publish", &s, &[]).await
         };
@@ -162,7 +162,7 @@ async fn damaged_nested_rows_refuse_publish_and_submit() {
     damaged("path = '1.arg.value'").await;
 }
 
-/// `logic.set` with `spec` below `condition.`, built by hand: `to_args` would refuse what is too big before it is sent.
+/// `survey.logic.set` with `spec` below `condition.`, built by hand: `to_args` would refuse what is too big before it is sent.
 fn pairs(spec: &ConditionSpec, at: &str, out: &mut Vec<(String, String)>) {
     out.push((format!("{at}.kind"), spec.kind.clone()));
     for a in &spec.args {
@@ -223,9 +223,9 @@ async fn a_skipped_question_is_open_and_an_empty_one_is_no() {
     let (why, x) = ((why.as_str(), "sun"), (rest.as_str(), "x"));
     // `mid` skipped: nobody was asked, so `not` does not turn that into a yes.
     let skipped = [(choice.as_str(), "b"), why, x];
-    let refused = fx.run(2, "response.submit", &s, &skipped).await;
+    let refused = fx.run(2, "survey.response.submit", &s, &skipped).await;
     assert_eq!(refused.unwrap_err().detail, "question-not-asked");
     // `mid` reached and left empty: it is known that it does not say `no`.
     let empty = [(choice.as_str(), "a"), why, x];
-    fx.run(2, "response.submit", &s, &empty).await.unwrap();
+    fx.run(2, "survey.response.submit", &s, &empty).await.unwrap();
 }

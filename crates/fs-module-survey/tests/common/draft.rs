@@ -1,4 +1,4 @@
-//! A draft with two questions, for the tests of `logic.set`.
+//! A draft with two questions, for the tests of `survey.logic.set`.
 
 use fs_interfaces::module::Actor;
 
@@ -27,7 +27,7 @@ pub async fn draft(fx: &Fx) -> (String, String, String) {
 
 /// One more question; its bare id.
 pub async fn add(fx: &Fx, survey: &str, question: &[(&str, &str)]) -> String {
-    let made = fx.run(BOSS, "question.add", survey, question).await;
+    let made = fx.run(BOSS, "survey.question.add", survey, question).await;
     made.unwrap()
         .record
         .trim_start_matches("urn:uuid:")
@@ -35,6 +35,6 @@ pub async fn add(fx: &Fx, survey: &str, question: &[(&str, &str)]) -> String {
 }
 
 pub async fn set(fx: &Fx, question: &str, args: &[(&str, &str)]) -> Result<(), String> {
-    let done = fx.run(BOSS, "logic.set", question, args).await;
+    let done = fx.run(BOSS, "survey.logic.set", question, args).await;
     done.map(drop).map_err(|r| r.detail)
 }

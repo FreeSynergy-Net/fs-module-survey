@@ -20,7 +20,7 @@ use crate::way::{self, Participation};
 
 /// What must hold to publish: the way is built (nothing that promises anonymity opens without the object that keeps the
 /// promise), the questions are well made and every condition still names what stands before it (a question may have been
-/// moved, removed or changed since `logic.set`).
+/// moved, removed or changed since `survey.logic.set`).
 async fn publishable(c: &Conn<'_>, id: ObjectId, row: &SurveyRow) -> Result<(), Refusal> {
     if !way::standard()
         .get(&row.way)

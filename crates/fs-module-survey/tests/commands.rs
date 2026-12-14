@@ -76,28 +76,28 @@ async fn a_survey_is_designed_published_and_closed() {
         fx.run("survey.publish", on, &[]).await.is_err(),
         "no question yet"
     );
-    let first = fx.run("question.add", on, &PICK).await.unwrap().record;
+    let first = fx.run("survey.question.add", on, &PICK).await.unwrap().record;
     let text = [("kind", "text"), ("title", "Why?")];
-    let second = fx.run("question.add", on, &text).await.unwrap().record;
+    let second = fx.run("survey.question.add", on, &text).await.unwrap().record;
     let q = Some(second.as_str());
-    fx.run("question.move", q, &[("position", "1")])
+    fx.run("survey.question.move", q, &[("position", "1")])
         .await
         .unwrap();
-    fx.run("question.update", q, &[("title", "Why then?")])
+    fx.run("survey.question.update", q, &[("title", "Why then?")])
         .await
         .unwrap();
     assert!(
-        fx.run("question.update", q, &[("kind", "scale")])
+        fx.run("survey.question.update", q, &[("kind", "scale")])
             .await
             .is_err()
     );
-    fx.run("question.remove", Some(&first), &[]).await.unwrap();
+    fx.run("survey.question.remove", Some(&first), &[]).await.unwrap();
     fx.run("survey.classify", on, &[("category.1", "club")])
         .await
         .unwrap();
     fx.run("survey.publish", on, &[]).await.unwrap();
     assert!(fx.run("survey.update", on, &[("name", "x")]).await.is_err());
-    assert!(fx.run("question.add", on, &PICK).await.is_err());
+    assert!(fx.run("survey.question.add", on, &PICK).await.is_err());
     for step in [
         "survey.close",
         "survey.reopen",
@@ -121,7 +121,7 @@ async fn admits_takes_one_leaf_and_the_public_way_does_not_open() {
     fx.run("survey.update", on, &[("admits", "survey.invited")])
         .await
         .unwrap();
-    fx.run("question.add", on, &PICK).await.unwrap();
+    fx.run("survey.question.add", on, &PICK).await.unwrap();
     let said = fx.run("survey.publish", on, &[]).await.unwrap_err();
     assert_eq!(said.detail, "way-not-built-yet");
 }
@@ -131,7 +131,7 @@ async fn trash_restore_purge() {
     let fx = Fx::new().await;
     let s = fx.survey("named").await;
     let on = Some(s.as_str());
-    fx.run("question.add", on, &PICK).await.unwrap();
+    fx.run("survey.question.add", on, &PICK).await.unwrap();
     assert!(
         fx.run("survey.purge", on, &[]).await.is_err(),
         "not in the trash"

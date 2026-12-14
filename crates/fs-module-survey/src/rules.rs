@@ -18,7 +18,7 @@ pub const NOT_A_PERSON: &str = "not-a-person";
 pub const NO_CONNECTION: &str = "no-connection";
 
 /// The commands of the people who answer: the rules let them through, the door decides.
-pub const ANSWERING: [&str; 3] = ["response.submit", "response.save", "response.voluntary"];
+pub const ANSWERING: [&str; 3] = ["survey.response.submit", "survey.response.save", "survey.response.voluntary"];
 
 /// A person themselves: the actor is a person AND this is no run (a workflow step carries the person's actor).
 pub(crate) fn in_person(who: &Context) -> bool {

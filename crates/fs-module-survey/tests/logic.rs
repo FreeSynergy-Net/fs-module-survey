@@ -1,4 +1,4 @@
-//! `logic.set`: the stored condition, the publish check and the door.
+//! `survey.logic.set`: the stored condition, the publish check and the door.
 
 #![allow(clippy::result_large_err)] // `Refusal` is the one refusal type of the contract
 
@@ -32,14 +32,14 @@ async fn a_condition_is_stored_as_rows_replaced_and_taken_away() {
     set(&fx, &text, &equals(&pick, "b")).await.unwrap();
     assert_eq!(fx.count(ROWS).await, 3);
     let renamed = [("title", "Why then?")];
-    fx.run(BOSS, "question.update", &text, &renamed)
+    fx.run(BOSS, "survey.question.update", &text, &renamed)
         .await
         .unwrap();
     assert_eq!(fx.count(ROWS).await, 3, "an update keeps the condition");
     set(&fx, &text, &[]).await.unwrap();
     assert_eq!(fx.count(ROWS).await, 0);
     set(&fx, &text, &equals(&pick, "a")).await.unwrap();
-    fx.run(BOSS, "question.remove", &text, &[]).await.unwrap();
+    fx.run(BOSS, "survey.question.remove", &text, &[]).await.unwrap();
     assert_eq!(fx.count(ROWS).await, 0);
 }
 
@@ -80,11 +80,11 @@ async fn publish_refuses_a_condition_that_lost_its_question() {
     let (s, pick, text) = draft(&fx).await;
     set(&fx, &text, &equals(&pick, "a")).await.unwrap();
     let first = [("position", "1")];
-    fx.run(BOSS, "question.move", &text, &first).await.unwrap();
+    fx.run(BOSS, "survey.question.move", &text, &first).await.unwrap();
     let refused = fx.run(BOSS, "survey.publish", &s, &[]).await.unwrap_err();
     assert_eq!(refused.detail, "condition-needs-an-earlier-question");
-    fx.run(BOSS, "question.move", &pick, &first).await.unwrap();
-    fx.run(BOSS, "question.remove", &pick, &[]).await.unwrap();
+    fx.run(BOSS, "survey.question.move", &pick, &first).await.unwrap();
+    fx.run(BOSS, "survey.question.remove", &pick, &[]).await.unwrap();
     assert!(fx.run(BOSS, "survey.publish", &s, &[]).await.is_err());
 }
 
@@ -99,21 +99,21 @@ async fn the_door_takes_answers_only_to_what_is_asked() {
     let june = (choice.as_str(), "a");
     let july = (choice.as_str(), "b");
     let because = (why.as_str(), "sun");
-    for key in ["response.save", "response.submit"] {
+    for key in ["survey.response.save", "survey.response.submit"] {
         for args in [&[july, because][..], &[because][..]] {
             let refused = fx.run(2, key, &s, args).await.unwrap_err();
             assert_eq!(refused.detail, "question-not-asked", "{key}");
         }
     }
-    let missing = fx.run(2, "response.submit", &s, &[june]).await;
+    let missing = fx.run(2, "survey.response.submit", &s, &[june]).await;
     assert_eq!(
         missing.unwrap_err().detail,
         "required-question-not-answered"
     );
-    fx.run(2, "response.submit", &s, &[june, because])
+    fx.run(2, "survey.response.submit", &s, &[june, because])
         .await
         .unwrap();
-    fx.run(3, "response.submit", &s, &[july]).await.unwrap();
+    fx.run(3, "survey.response.submit", &s, &[july]).await.unwrap();
 }
 
 #[test]
@@ -165,7 +165,7 @@ async fn damaged_condition_rows_refuse_submit() {
     damage(&fx).await;
     let choice = format!("answer.{pick}.1.option");
     let args = [(choice.as_str(), "b")];
-    let said = fx.run(2, "response.submit", &s, &args).await;
+    let said = fx.run(2, "survey.response.submit", &s, &args).await;
     let refused = said.expect_err("damage is never `no condition`");
     assert_eq!(refused.detail, "store-damaged");
 }

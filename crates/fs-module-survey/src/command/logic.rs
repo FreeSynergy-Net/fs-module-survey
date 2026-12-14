@@ -1,4 +1,4 @@
-//! `logic.set` – when a question is asked; draft only.
+//! `survey.logic.set` – when a question is asked; draft only.
 //!
 //! Pattern: Command. The record is the question; the arguments are the contract's flat form below `condition.`; no
 //! argument at all takes the condition away.
@@ -19,7 +19,7 @@ use crate::store::{put_condition, questions};
 
 pub(super) struct Set;
 impl Script for Set {
-    const KEY: &'static str = "logic.set";
+    const KEY: &'static str = "survey.logic.set";
     async fn run(&self, c: &Conn<'_>, sent: &Stamped) -> Result<ObjectId, Refusal> {
         let (survey, id) = of_record(c, sent).await?;
         Args::of(sent, |n| n.starts_with("condition."))?;

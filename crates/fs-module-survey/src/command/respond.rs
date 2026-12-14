@@ -1,4 +1,4 @@
-//! `response.submit` and `response.save` – THE door (SECURITY).
+//! `survey.response.submit` and `survey.response.save` – THE door (SECURITY).
 //!
 //! Pattern: Command; Template Method with fixed steps a way in cannot bend: open, what was shown, the way admits, the AI
 //! rule, the electorate, the answers (only to questions that are asked), ONE write unit. Unless the entry keeps them:
@@ -89,7 +89,7 @@ fn known(name: &str) -> bool {
 
 pub(super) struct Submit(pub(super) Ports);
 impl Script for Submit {
-    const KEY: &'static str = "response.submit";
+    const KEY: &'static str = "survey.response.submit";
     async fn run(&self, c: &Conn<'_>, sent: &Stamped) -> Result<ObjectId, Refusal> {
         let id = record(sent)?;
         let args = Args::of(sent, known)?;
@@ -113,7 +113,7 @@ impl Script for Submit {
 /// A draft: only for ways that keep the person.
 pub(super) struct Save(pub(super) Ports);
 impl Script for Save {
-    const KEY: &'static str = "response.save";
+    const KEY: &'static str = "survey.response.save";
     async fn run(&self, c: &Conn<'_>, sent: &Stamped) -> Result<ObjectId, Refusal> {
         let id = record(sent)?;
         let args = Args::of(sent, |n| n.starts_with("answer."))?;
