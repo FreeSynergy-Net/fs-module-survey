@@ -12,3 +12,4 @@ What is left to complete THIS repo. Tick the existing line in the same commit th
 - [ ] CI line: run the check on pull requests (branch `unreviewed/pr-trigger`).
 - [ ] Tag only after fs-tally is in the registry and pinned here (the pin card below).
 - [ ] Program `fs-surveys` (repo FreeSynergy-Net/fs-surveys) depends on this module; keep both in step.
+- [ ] After CN-1 (platform connections): publish a survey as a platform poll (`PollMirror`) and take totals or ballots back the way the survey itself works: an anonymous survey goes only to an anonymous platform poll, and its totals come back in a separate lane, never joined to a person (CONTRACT-connection.md P2).
