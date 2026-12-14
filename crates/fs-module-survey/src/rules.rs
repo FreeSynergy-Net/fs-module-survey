@@ -51,13 +51,13 @@ impl SurveyRules {
     fn made(&self, who: &Context, record: Option<&str>) -> bool {
         record
             .and_then(|r| self.creators.creator_of(r))
-            .is_some_and(|c| c == who.person.id.canonical())
+            .is_some_and(|c| c == who.person().id.canonical())
     }
 }
 
 impl RightsRules for SurveyRules {
     fn may(&self, ask: &Ask<'_>) -> Verdict {
-        if !matches!(ask.who.caller, Caller::Connection { .. }) {
+        if !matches!(ask.who.caller(), Caller::Connection { .. }) {
             return Verdict::deny(NO_CONNECTION);
         }
         if ask.command == "survey.create" || ANSWERING.contains(&ask.command) {

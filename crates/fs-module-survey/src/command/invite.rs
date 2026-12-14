@@ -98,7 +98,7 @@ impl Script for AllowAi {
             return Err(bad("allowed-missing"));
         }
         let allowed = args.yes("allowed")?;
-        let person = sent.who().person.id.canonical();
+        let person = sent.who().person().id.canonical();
         if !in_person(sent.who()) || (allowed && self.0.class_of(&person) != Class::Person) {
             return Err(forbidden("not-a-person"));
         }

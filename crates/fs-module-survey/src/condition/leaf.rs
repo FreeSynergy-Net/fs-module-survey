@@ -4,7 +4,7 @@
 
 use std::collections::BTreeMap;
 
-use fs_interfaces::object::{ABOUT, Answer as Said, Condition, Dispatch, Verdict};
+use fs_interfaces::object::{ABOUT, Answer as Said, Answering, Condition, Dispatch};
 use fs_types::Utc;
 
 /// One mark as the facts say it.
@@ -128,7 +128,7 @@ impl<T: Test> Leaf<T> {
 }
 
 impl<T: Test> Condition for Leaf<T> {
-    fn fulfilled<'a>(&'a self, _bus: &'a dyn Dispatch, _at: Utc) -> Verdict<'a> {
+    fn fulfilled<'a>(&'a self, _bus: &'a dyn Dispatch, _at: Utc) -> Answering<'a> {
         let said = self.said();
         Box::pin(std::future::ready(said))
     }

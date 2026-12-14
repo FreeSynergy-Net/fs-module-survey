@@ -7,7 +7,7 @@ use std::marker::PhantomData;
 
 use fs_interfaces::module::Refusal;
 use fs_interfaces::object::{
-    ABOUT, Condition, ConditionMaker, ConditionSpec, Keyed, Refused, Registry, register_combinators,
+    Bound, Condition, ConditionMaker, Keyed, Makers, Refused, Registry, register_combinators,
 };
 
 use super::leaf::{Answered, AtLeast, AtMost, Equals, Includes, Leaf, Test};
@@ -22,21 +22,20 @@ impl<T: Test> Keyed for Maker<T> {
 }
 
 impl<T: Test> ConditionMaker for Maker<T> {
-    fn make(
-        &self,
-        spec: &ConditionSpec,
-        _makers: &Registry<dyn ConditionMaker>,
-    ) -> Result<Box<dyn Condition>, Refusal> {
-        if !spec.parts.is_empty() {
+    fn make(&self, spec: &Bound, _makers: &dyn Makers) -> Result<Box<dyn Condition>, Refusal> {
+        if !spec.parts().is_empty() {
             return Err(bad("condition-leaf-has-no-parts"));
         }
         let (mut question, mut value) = (None, None);
-        let mut about = BTreeMap::new();
-        for a in &spec.args {
+        let about: BTreeMap<String, String> = spec
+            .facts()
+            .iter()
+            .map(|f| (f.path.clone(), f.text.clone()))
+            .collect();
+        for a in spec.args() {
             let twice = match a.path.as_str() {
                 "question" => question.replace(a.text.clone()).is_some(),
                 "value" if T::VALUE => value.replace(a.text.clone()).is_some(),
-                p if p.starts_with(ABOUT) => about.insert(a.path.clone(), a.text.clone()).is_some(),
                 _ => return Err(bad("condition-argument-unknown")),
             };
             if twice {

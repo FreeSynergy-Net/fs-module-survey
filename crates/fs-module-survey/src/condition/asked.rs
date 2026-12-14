@@ -21,7 +21,7 @@ fn make(spec: &ConditionSpec, facts: &[Value]) -> Result<Box<dyn Condition>, Ref
     let makers = standard();
     let bound = spec.about(facts)?;
     makers
-        .get(&bound.kind)
+        .get(bound.kind())
         .ok_or_else(|| bad("condition-kind-unknown"))?
         .make(&bound, &makers)
 }

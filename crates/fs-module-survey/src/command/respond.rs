@@ -59,7 +59,7 @@ async fn door(
         let class = token_class(c, id, &hash).await?;
         (Shown::Token(token), class.map(|class| (hash, class)))
     } else {
-        let person = sent.who().person.id.canonical();
+        let person = sent.who().person().id.canonical();
         let class = ports.class_of(&person);
         (Shown::Sender { person, class }, None)
     };

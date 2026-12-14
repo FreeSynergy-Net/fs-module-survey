@@ -18,7 +18,7 @@ async fn ask(stored: &ConditionSpec, sheet: &[(&str, &Answer)]) -> Said {
     let makers = standard();
     let bound = stored.about(&facts(sheet)).unwrap();
     let made = makers
-        .get(&bound.kind)
+        .get(bound.kind())
         .unwrap()
         .make(&bound, &makers)
         .unwrap();
@@ -39,7 +39,11 @@ fn every_registered_leaf_refuses_what_it_does_not_take() {
     for key in leaves {
         seen += 1;
         let maker = makers.get(key).unwrap();
-        let takes = |s: &ConditionSpec| maker.make(s, &makers).is_ok();
+        let takes_with = |s: &ConditionSpec, facts: &[Value]| {
+            s.about(facts)
+                .is_ok_and(|b| maker.make(&b, &makers).is_ok())
+        };
+        let takes = |s: &ConditionSpec| takes_with(s, &[]);
         let bare = spec(key, &[("question", "q")]);
         let valued = spec(key, &[("question", "q"), ("value", "1")]);
         let good = if takes(&bare) {
@@ -52,8 +56,10 @@ fn every_registered_leaf_refuses_what_it_does_not_take() {
         assert_eq!(faults, Vec::<String>::new(), "{key}");
         // The kit row doubles the first argument only: here every argument, and a fact, is given twice.
         let mut bound = good;
-        bound.args.push(Value::new("about.answered.q", "yes"));
-        assert!(takes(&bound), "{key}");
+        assert!(
+            takes_with(&bound, &[Value::new("about.answered.q", "yes")]),
+            "{key}"
+        );
         for argument in &bound.args {
             let mut twice = bound.clone();
             twice.args.push(argument.clone());
@@ -114,7 +120,14 @@ fn a_maker_refuses_what_it_does_not_know() {
         spec("answer.equals", &[("question", "p")]),
         spec("answer.at-least", &[("question", "p"), ("value", "x")]),
     ] {
-        assert!(makers.get(&bad.kind).unwrap().make(&bad, &makers).is_err());
+        let bound = bad.about(&[]).unwrap();
+        assert!(
+            makers
+                .get(bound.kind())
+                .unwrap()
+                .make(&bound, &makers)
+                .is_err()
+        );
     }
 }
 
