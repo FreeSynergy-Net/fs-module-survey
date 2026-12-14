@@ -68,3 +68,16 @@ pub fn transition(from: SurveyState, step: Step) -> Result<SurveyState, Refusal>
         _ => Err(conflict("survey-step-not-possible")),
     }
 }
+
+impl SurveyState {
+    /// The commands a creator is offered on a survey in this state; the door strikes what the rules deny.
+    #[must_use]
+    pub fn offers(self) -> &'static [&'static str] {
+        match self {
+            Self::Draft => &["survey.update", "survey.publish", "survey.delete"],
+            Self::Open => &["survey.close"],
+            Self::Closed => &["survey.reopen", "survey.archive"],
+            Self::Archived => &["survey.delete"],
+        }
+    }
+}

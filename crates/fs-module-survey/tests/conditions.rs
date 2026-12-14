@@ -55,7 +55,7 @@ fn every_registered_leaf_refuses_what_it_does_not_take() {
         let faults = check_leaf_maker(maker, &good, &makers);
         assert_eq!(faults, Vec::<String>::new(), "{key}");
         // The kit row doubles the first argument only: here every argument, and a fact, is given twice.
-        let mut bound = good;
+        let bound = good;
         assert!(
             takes_with(&bound, &[Value::new("about.answered.q", "yes")]),
             "{key}"

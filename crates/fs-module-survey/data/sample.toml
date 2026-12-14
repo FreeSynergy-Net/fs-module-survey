@@ -1,0 +1,41 @@
+# Sample data of the module survey (the import format, TOML): one survey with three kinds of question and four answers.
+# It is made through the commands of the module (create, add question, publish, answer, close), as people would; the people
+# who answer are sample people, they exist nowhere else. Read by `fs_module_survey::sample`.
+
+[[surveys]]
+name = "Summer festival"
+way = "anonymous-open"
+min_group = 3
+# Who answers, one sheet each: sample people, written as ids.
+respondents = [
+  "urn:uuid:0190a000-0000-7000-8000-0000000000a1",
+  "urn:uuid:0190a000-0000-7000-8000-0000000000a2",
+  "urn:uuid:0190a000-0000-7000-8000-0000000000a3",
+  "urn:uuid:0190a000-0000-7000-8000-0000000000a4",
+]
+
+[[surveys.questions]]
+kind = "single-choice"
+title = "Which day suits you best?"
+options = [
+  { id = "sat", label = "Saturday" },
+  { id = "sun", label = "Sunday" },
+]
+# The part of a mark this question takes (`option`, `weight`, `text`), then one answer per respondent in the order of
+# `respondents`; `-` = no answer.
+part = "option"
+answers = ["sat", "sat", "sun", "sat"]
+
+[[surveys.questions]]
+kind = "scale"
+title = "How was the music?"
+min = 1
+max = 5
+part = "weight"
+answers = ["5", "4", "4", "-"]
+
+[[surveys.questions]]
+kind = "text"
+title = "What should we do differently?"
+part = "text"
+answers = ["More shade", "-", "A second stage", "More shade"]

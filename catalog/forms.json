@@ -1,0 +1,60 @@
+[
+  {
+    "name": "rows",
+    "version": "1.0.0",
+    "type": "Survey",
+    "map": {
+      "items": "Survey",
+      "label": "name",
+      "columns": [
+        "state",
+        "way",
+        "answers"
+      ]
+    },
+    "fields": {
+      "name": "text",
+      "state": "text",
+      "way": "text",
+      "answers": "number"
+    }
+  },
+  {
+    "name": "rows",
+    "version": "1.0.0",
+    "type": "Result",
+    "map": {
+      "items": "Result",
+      "label": "title",
+      "columns": [
+        "kind",
+        "answers",
+        "summary"
+      ]
+    },
+    "fields": {
+      "title": "text",
+      "kind": "text",
+      "answers": "number",
+      "summary": "text"
+    }
+  },
+  {
+    "name": "single-record",
+    "version": "1.2.0",
+    "type": "Survey",
+    "map": {
+      "item": "Survey",
+      "label": "name",
+      "state": "state",
+      "summary": "way",
+      "fields": "question"
+    },
+    "fields": {
+      "name": "text",
+      "state": "text",
+      "way": "text",
+      "question": "text"
+    }
+  }
+]

@@ -103,7 +103,7 @@ impl Script for Create {
         row.ai_locked = args.yes("ai_locked")?;
         row.admits_locked = args.yes("admits_locked")?;
         let id = new_id(now).map_err(layer)?;
-        envelope::insert(c, id, "Survey", &row.name, &sent.who().person(), now)
+        envelope::insert(c, id, "Survey", &row.name, sent.who().person(), now)
             .await
             .map_err(layer)?;
         put(c, id, &row, now).await?;
