@@ -106,7 +106,11 @@ impl Fx {
         let made = self.run_as(BOSS, Actor::Person, "survey.create", None, &args);
         let s = made.await.unwrap().record;
         let q = [("kind", "text"), ("title", "Why?")];
-        let q = self.run(BOSS, "survey.question.add", &s, &q).await.unwrap().record;
+        let q = self
+            .run(BOSS, "survey.question.add", &s, &q)
+            .await
+            .unwrap()
+            .record;
         self.run(BOSS, "survey.publish", &s, &[]).await.unwrap();
         let q = q.trim_start_matches("urn:uuid:").to_owned();
         (s, format!("answer.{q}.1.text"))
@@ -114,7 +118,9 @@ impl Fx {
 
     pub async fn submit(&self, who: u8, s: &str, field: &str, text: &str) -> Result<(), Refusal> {
         let args = [(field, text)];
-        self.run(who, "survey.response.submit", s, &args).await.map(drop)
+        self.run(who, "survey.response.submit", s, &args)
+            .await
+            .map(drop)
     }
 
     pub async fn out(&self, s: &str, class: Class) -> Vec<(i64, Sheet)> {

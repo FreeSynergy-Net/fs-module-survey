@@ -76,9 +76,17 @@ async fn a_survey_is_designed_published_and_closed() {
         fx.run("survey.publish", on, &[]).await.is_err(),
         "no question yet"
     );
-    let first = fx.run("survey.question.add", on, &PICK).await.unwrap().record;
+    let first = fx
+        .run("survey.question.add", on, &PICK)
+        .await
+        .unwrap()
+        .record;
     let text = [("kind", "text"), ("title", "Why?")];
-    let second = fx.run("survey.question.add", on, &text).await.unwrap().record;
+    let second = fx
+        .run("survey.question.add", on, &text)
+        .await
+        .unwrap()
+        .record;
     let q = Some(second.as_str());
     fx.run("survey.question.move", q, &[("position", "1")])
         .await
@@ -91,7 +99,9 @@ async fn a_survey_is_designed_published_and_closed() {
             .await
             .is_err()
     );
-    fx.run("survey.question.remove", Some(&first), &[]).await.unwrap();
+    fx.run("survey.question.remove", Some(&first), &[])
+        .await
+        .unwrap();
     fx.run("survey.classify", on, &[("category.1", "club")])
         .await
         .unwrap();

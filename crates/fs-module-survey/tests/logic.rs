@@ -39,7 +39,9 @@ async fn a_condition_is_stored_as_rows_replaced_and_taken_away() {
     set(&fx, &text, &[]).await.unwrap();
     assert_eq!(fx.count(ROWS).await, 0);
     set(&fx, &text, &equals(&pick, "a")).await.unwrap();
-    fx.run(BOSS, "survey.question.remove", &text, &[]).await.unwrap();
+    fx.run(BOSS, "survey.question.remove", &text, &[])
+        .await
+        .unwrap();
     assert_eq!(fx.count(ROWS).await, 0);
 }
 
@@ -80,11 +82,17 @@ async fn publish_refuses_a_condition_that_lost_its_question() {
     let (s, pick, text) = draft(&fx).await;
     set(&fx, &text, &equals(&pick, "a")).await.unwrap();
     let first = [("position", "1")];
-    fx.run(BOSS, "survey.question.move", &text, &first).await.unwrap();
+    fx.run(BOSS, "survey.question.move", &text, &first)
+        .await
+        .unwrap();
     let refused = fx.run(BOSS, "survey.publish", &s, &[]).await.unwrap_err();
     assert_eq!(refused.detail, "condition-needs-an-earlier-question");
-    fx.run(BOSS, "survey.question.move", &pick, &first).await.unwrap();
-    fx.run(BOSS, "survey.question.remove", &pick, &[]).await.unwrap();
+    fx.run(BOSS, "survey.question.move", &pick, &first)
+        .await
+        .unwrap();
+    fx.run(BOSS, "survey.question.remove", &pick, &[])
+        .await
+        .unwrap();
     assert!(fx.run(BOSS, "survey.publish", &s, &[]).await.is_err());
 }
 
@@ -113,7 +121,9 @@ async fn the_door_takes_answers_only_to_what_is_asked() {
     fx.run(2, "survey.response.submit", &s, &[june, because])
         .await
         .unwrap();
-    fx.run(3, "survey.response.submit", &s, &[july]).await.unwrap();
+    fx.run(3, "survey.response.submit", &s, &[july])
+        .await
+        .unwrap();
 }
 
 #[test]

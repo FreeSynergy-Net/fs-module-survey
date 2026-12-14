@@ -56,7 +56,9 @@ async fn a_nested_condition_is_stored_as_rows_and_the_door_follows_it() {
     assert_eq!(missing, "required-question-not-answered");
     let all = [june, sun, x];
     fx.run(2, "survey.response.submit", &s, &all).await.unwrap();
-    fx.run(3, "survey.response.submit", &s, &[june, no]).await.unwrap();
+    fx.run(3, "survey.response.submit", &s, &[june, no])
+        .await
+        .unwrap();
 }
 
 #[tokio::test]
@@ -227,5 +229,7 @@ async fn a_skipped_question_is_open_and_an_empty_one_is_no() {
     assert_eq!(refused.unwrap_err().detail, "question-not-asked");
     // `mid` reached and left empty: it is known that it does not say `no`.
     let empty = [(choice.as_str(), "a"), why, x];
-    fx.run(2, "survey.response.submit", &s, &empty).await.unwrap();
+    fx.run(2, "survey.response.submit", &s, &empty)
+        .await
+        .unwrap();
 }

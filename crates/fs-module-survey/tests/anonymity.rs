@@ -154,7 +154,9 @@ async fn nothing_of_the_sender_is_written() {
                 .unwrap();
             let token = fx.post.0.lock().unwrap()[0].1.clone();
             let args = [("token", token.as_str()), (f.as_str(), "x")];
-            fx.run(2, "survey.response.submit", &s, &args).await.unwrap();
+            fx.run(2, "survey.response.submit", &s, &args)
+                .await
+                .unwrap();
         } else {
             fx.submit(2, &s, &f, "x").await.unwrap();
         }

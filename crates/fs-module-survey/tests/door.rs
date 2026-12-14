@@ -14,6 +14,9 @@ use fs_module_survey::rules::{Creators, SurveyRules};
 use fs_module_survey::way::{Class, IssuedTokens, Shown, Token, TokenHash, standard};
 use fs_types::Utc;
 
+/// The key of the answering command.
+const SUBMIT: &str = "survey.response.submit";
+
 struct Any;
 impl IssuedTokens for Any {
     fn class_of(&self, _t: &TokenHash) -> Option<Class> {
@@ -62,10 +65,10 @@ async fn a_token_works_once() {
     assert_eq!(to, who);
     assert!(!format!("{said:?}").contains(&token));
     let args = [("token", token.as_str()), (f.as_str(), "x")];
-    fx.run(2, "survey.response.submit", &s, &args).await.unwrap();
-    assert!(fx.run(2, "survey.response.submit", &s, &args).await.is_err());
+    fx.run(2, SUBMIT, &s, &args).await.unwrap();
+    assert!(fx.run(2, SUBMIT, &s, &args).await.is_err());
     let wrong = [("token", "nothing"), (f.as_str(), "x")];
-    assert!(fx.run(2, "survey.response.submit", &s, &wrong).await.is_err());
+    assert!(fx.run(2, SUBMIT, &s, &wrong).await.is_err());
     assert_eq!(fx.waiting(&s, Class::Person).await, 1);
 }
 
@@ -77,7 +80,7 @@ async fn ai_only_with_permission() {
     assert!(fx.submit(AI, &s, &f, "x").await.is_err());
     // A bot is an AI, whatever the marking says about its person.
     let args = [(f.as_str(), "x")];
-    let bot = fx.run_as(2, Actor::Bot, "survey.response.submit", Some(&s), &args);
+    let bot = fx.run_as(2, Actor::Bot, SUBMIT, Some(&s), &args);
     assert!(bot.await.is_err());
     assert_eq!(fx.waiting(&s, Class::Ai).await, 0);
 
@@ -95,7 +98,7 @@ async fn ai_only_with_permission() {
         .unwrap();
     let token = fx.post.0.lock().unwrap()[0].1.clone();
     let args = [("token", token.as_str()), (f.as_str(), "x")];
-    assert!(fx.run(AI, "survey.response.submit", &s, &args).await.is_err());
+    assert!(fx.run(AI, SUBMIT, &s, &args).await.is_err());
     assert_eq!(fx.waiting(&s, Class::Ai).await, 0);
     // The refused token is kept.
     assert_eq!(fx.count("SELECT COUNT(*) FROM survey_token").await, 1);
@@ -180,7 +183,7 @@ fn create_for_all_the_rest_for_the_creator() {
         assert!(!may(&boss, command, None), "{command}");
     }
     // Decision A, first row: a sender who is not the creator reaches the door.
-    for command in ["survey.response.submit", "survey.response.save", "survey.response.voluntary"] {
+    for command in [SUBMIT, "survey.response.save", "survey.response.voluntary"] {
         assert!(may(&other, command, Some("s")), "{command}");
     }
     assert!(may(&boss, "survey.allow-ai", Some("s")));
@@ -200,7 +203,7 @@ fn in_a_run(n: u8) -> Context {
 async fn the_door_refuses_the_uninvited() {
     let fx = Fx::new().await;
     let (s, f) = fx.open("named", &[("admits", "survey.invited")]).await;
-    for command in ["survey.response.submit", "survey.response.save"] {
+    for command in [SUBMIT, "survey.response.save"] {
         let said = fx.run(2, command, &s, &[(&f, "x")]).await.unwrap_err();
         assert_eq!(said.detail, "not-admitted", "{command}");
     }
@@ -226,7 +229,7 @@ async fn a_run_answers_as_an_ai() {
     let fx = Fx::new().await;
     let (s, f) = fx.open("anonymous-open", &[]).await;
     let args = [(f.as_str(), "x")];
-    let by_run = || fx.send(in_a_run(2), "survey.response.submit", Some(&s), &args);
+    let by_run = || fx.send(in_a_run(2), SUBMIT, Some(&s), &args);
     assert_eq!(by_run().await.unwrap_err().detail, "ai-not-allowed");
     fx.submit(2, &s, &f, "x").await.unwrap();
     let yes = [("allowed", "yes")];
@@ -239,7 +242,7 @@ async fn a_run_answers_as_an_ai() {
     let (s, f) = fx.open("named", &[]).await;
     fx.run(BOSS, "survey.allow-ai", &s, &yes).await.unwrap();
     let args = [(f.as_str(), "x")];
-    let said = fx.send(in_a_run(2), "survey.response.submit", Some(&s), &args);
+    let said = fx.send(in_a_run(2), SUBMIT, Some(&s), &args);
     said.await.unwrap();
     let kept = format!(
         "SELECT COUNT(*) FROM survey_response WHERE person = '{}' AND class = '{}'",
@@ -256,7 +259,7 @@ async fn a_run_answers_as_an_ai() {
         .unwrap();
     let token = fx.post.0.lock().unwrap()[0].1.clone();
     let args = [("token", token.as_str()), (f.as_str(), "x")];
-    let said = fx.send(in_a_run(2), "survey.response.submit", Some(&s), &args);
+    let said = fx.send(in_a_run(2), SUBMIT, Some(&s), &args);
     assert_eq!(said.await.unwrap_err().detail, "ai-not-allowed");
 }
 
@@ -273,7 +276,7 @@ async fn the_door_does_not_say_which_surveys_exist() {
     let said = |s: String| {
         let fx = &fx;
         async move {
-            let refused = fx.run(2, "survey.response.submit", &s, &[]).await.unwrap_err();
+            let refused = fx.run(2, SUBMIT, &s, &[]).await.unwrap_err();
             format!("{refused:?}")
         }
     };
