@@ -41,7 +41,7 @@ fn declared() -> Result<Declaration, Refusal> {
     // `declaration` reads the key, kind, activity and the flags; record or set plays no part in it
     let text = include_str!("../data/commands.json");
     let commands = read_commands(text, |_| CommandKind::Set)
-        .map_err(|e| Refusal::of("bad-arguments", 400, &e.to_string()))?;
+        .map_err(|e| Refusal::from_wire("bad-arguments", 400, &e.to_string(), None))?;
     declaration(&commands)
 }
 
@@ -51,7 +51,8 @@ impl SurveyCore {
     /// # Errors
     /// The store is unavailable, or what is declared and what is handled differ: no module then.
     pub async fn open(store: Store, ports: &Ports) -> Result<Self, Refusal> {
-        let commands = handlers(ports).map_err(|_| Refusal::of("internal", 500, "commands"))?;
+        let commands =
+            handlers(ports).map_err(|_| Refusal::from_wire("internal", 500, "commands", None))?;
         let declared = declared()?;
         declared.handled_by(commands.keys())?;
         let ledger = Arc::new(Ledger::default());
@@ -89,7 +90,12 @@ impl ModuleRead for SurveyCore {
     }
 
     async fn blob(&self, _cx: &Context, _record: &str, _field: &str) -> Result<Blob, Refusal> {
-        Err(Refusal::of("unsupported", 501, "no file field"))
+        Err(Refusal::from_wire(
+            "unsupported",
+            501,
+            "no file field",
+            None,
+        ))
     }
 
     async fn changes(&self, _cx: &Context, _q: ChangesQuery) -> Result<ChangePage, Refusal> {
@@ -107,7 +113,7 @@ impl ModuleCore for SurveyCore {
         let handler = self
             .commands
             .get(key)
-            .ok_or_else(|| Refusal::of("unknown-command", 404, "no such command"))?;
+            .ok_or_else(|| Refusal::from_wire("unknown-command", 404, "no such command", None))?;
         let done = handler.run(&self.store, sent).await?;
         // The change is committed; if the ledger cannot read, a new record has no creator until the next read (closed).
         let _ = self.ledger.read(&self.store).await;
@@ -120,7 +126,12 @@ impl ModuleCore for SurveyCore {
         _step: StepRef,
         _at: Utc,
     ) -> Result<Applied, Refusal> {
-        Err(Refusal::of("not-revertible", 422, "no change is recorded"))
+        Err(Refusal::from_wire(
+            "not-revertible",
+            422,
+            "no change is recorded",
+            None,
+        ))
     }
 
     async fn command_of(&self, _cx: &Context, _change: &str) -> Result<Option<String>, Refusal> {

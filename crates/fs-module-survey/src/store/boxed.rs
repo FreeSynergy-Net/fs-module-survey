@@ -21,7 +21,7 @@ use crate::way::Class;
 pub type Sheet = Vec<(String, Answer)>;
 
 fn lost() -> Refusal {
-    Refusal::of("unavailable", 503, "store-unavailable")
+    Refusal::from_wire("unavailable", 503, "store-unavailable", None)
 }
 
 fn random_id() -> Result<ObjectId, Refusal> {

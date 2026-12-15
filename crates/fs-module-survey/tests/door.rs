@@ -9,6 +9,7 @@ use std::sync::Arc;
 use common::{AI, BOSS, Fx, context, person};
 use fs_interfaces::module::{Actor, Ask, Context, RightsRules};
 use fs_interfaces::object::ProfileRef;
+use fs_kernel_decision::{Decide, Ruling};
 use fs_module_survey::ports::Ports;
 use fs_module_survey::rules::{Creators, SurveyRules};
 use fs_module_survey::way::{Class, IssuedTokens, Shown, Token, TokenHash, standard};
@@ -114,7 +115,7 @@ async fn admits_and_locks() {
     ];
     let (s, f) = fx.open("named", &extra).await;
     let said = fx.submit(2, &s, &f, "x").await.unwrap_err();
-    assert_eq!(said.detail, "not-admitted");
+    assert_eq!(said.detail(), "not-admitted");
     let who = person(2);
     fx.run(BOSS, "survey.invite", &s, &[("person.1", &who)])
         .await
@@ -126,10 +127,10 @@ async fn admits_and_locks() {
     fx.submit(2, &s, &f, "again").await.unwrap();
     assert_eq!(fx.count("SELECT COUNT(*) FROM survey_response").await, 1);
     let said = fx.run(BOSS, "survey.widen", &s, &[]).await.unwrap_err();
-    assert_eq!(said.detail, "admits-locked");
+    assert_eq!(said.detail(), "admits-locked");
     let yes = [("allowed", "yes")];
     let said = fx.run(BOSS, "survey.allow-ai", &s, &yes);
-    assert_eq!(said.await.unwrap_err().detail, "ai-locked");
+    assert_eq!(said.await.unwrap_err().detail(), "ai-locked");
     fx.run(BOSS, "survey.close", &s, &[]).await.unwrap();
     assert!(fx.submit(2, &s, &f, "late").await.is_err());
     fx.run(BOSS, "survey.delete", &s, &[]).await.unwrap();
@@ -165,9 +166,10 @@ impl Creators for Boss {
 fn create_for_all_the_rest_for_the_creator() {
     let rules = SurveyRules::new(Arc::new(Boss));
     let may = |who: &Context, command: &str, record| {
-        rules
-            .may(&Ask::new(who, command, record, Utc::from_millis(1)))
-            .is_allowed()
+        matches!(
+            rules.decide(&Ask::new(who, command, record, Utc::from_millis(1))),
+            Ruling::Yes(_)
+        )
     };
     let (boss, other) = (context(BOSS, Actor::Person), context(2, Actor::Person));
     assert!(may(&other, "survey.create", None));
@@ -205,7 +207,7 @@ async fn the_door_refuses_the_uninvited() {
     let (s, f) = fx.open("named", &[("admits", "survey.invited")]).await;
     for command in [SUBMIT, "survey.response.save"] {
         let said = fx.run(2, command, &s, &[(&f, "x")]).await.unwrap_err();
-        assert_eq!(said.detail, "not-admitted", "{command}");
+        assert_eq!(said.detail(), "not-admitted", "{command}");
     }
 }
 
@@ -217,7 +219,11 @@ async fn allow_ai_is_refused_in_a_run() {
     for allowed in ["yes", "no"] {
         let args = [("allowed", allowed)];
         let said = fx.send(in_a_run(BOSS), "survey.allow-ai", Some(&s), &args);
-        assert_eq!(said.await.unwrap_err().detail, "not-a-person", "{allowed}");
+        assert_eq!(
+            said.await.unwrap_err().detail(),
+            "not-a-person",
+            "{allowed}"
+        );
     }
     let sql = "SELECT COUNT(*) FROM survey_survey WHERE ai_allowed = 1";
     assert_eq!(fx.count(sql).await, 0);
@@ -230,7 +236,7 @@ async fn a_run_answers_as_an_ai() {
     let (s, f) = fx.open("anonymous-open", &[]).await;
     let args = [(f.as_str(), "x")];
     let by_run = || fx.send(in_a_run(2), SUBMIT, Some(&s), &args);
-    assert_eq!(by_run().await.unwrap_err().detail, "ai-not-allowed");
+    assert_eq!(by_run().await.unwrap_err().detail(), "ai-not-allowed");
     fx.submit(2, &s, &f, "x").await.unwrap();
     let yes = [("allowed", "yes")];
     fx.run(BOSS, "survey.allow-ai", &s, &yes).await.unwrap();
@@ -260,7 +266,7 @@ async fn a_run_answers_as_an_ai() {
     let token = fx.post.0.lock().unwrap()[0].1.clone();
     let args = [("token", token.as_str()), (f.as_str(), "x")];
     let said = fx.send(in_a_run(2), SUBMIT, Some(&s), &args);
-    assert_eq!(said.await.unwrap_err().detail, "ai-not-allowed");
+    assert_eq!(said.await.unwrap_err().detail(), "ai-not-allowed");
 }
 
 /// An unknown survey, a draft and a trashed one answer the same.

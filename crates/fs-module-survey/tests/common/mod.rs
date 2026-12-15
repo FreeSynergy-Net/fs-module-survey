@@ -12,6 +12,7 @@ use fs_module_survey::store::Store;
 use fs_module_survey::store::boxed::{Sheet, held_back, released};
 use fs_module_survey::way::Class;
 use fs_objects::v5::codec::{get_int, parse_id};
+use fs_types::contract_name::{CheckedName, CommandKey, KindName};
 use fs_types::{BasicValue, ObjectId, PersonArt, PersonRef, Reference, Utc};
 
 pub fn person(n: u8) -> String {
@@ -77,7 +78,11 @@ impl Fx {
         record: Option<&str>,
         args: &[(&str, &str)],
     ) -> Result<Applied, Refusal> {
-        let mut command = Command::new("Survey", "Update", key);
+        let mut command = Command::new(
+            KindName::parse("Survey").expect("a kind name"),
+            "Update",
+            &CommandKey::parse(key).expect("a command key"),
+        );
         if let Some(r) = record {
             command = command.on(r);
         }

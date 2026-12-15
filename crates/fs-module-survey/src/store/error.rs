@@ -13,6 +13,6 @@ pub(crate) fn layer(e: Error) -> Refusal {
         Error::NotFound(_) => not_found(),
         Error::Changed { .. } => conflict("changed-in-the-meantime"),
         Error::Invalid(_) => bad("value-does-not-fit"),
-        _ => Refusal::of("unavailable", 503, "store-unavailable"),
+        _ => Refusal::from_wire("unavailable", 503, "store-unavailable", None),
     }
 }

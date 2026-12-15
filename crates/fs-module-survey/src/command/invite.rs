@@ -50,11 +50,10 @@ impl Script for Invite {
             record_invited(c, id, person).await?;
             if way.issues_tokens() {
                 let token = fs_ballot::random::token()
-                    .map_err(|_| Refusal::of("unavailable", 503, "no-randomness"))?;
-                self.0
-                    .delivery
-                    .deliver(person, id, &token)
-                    .map_err(|_| Refusal::of("unavailable", 503, "token-not-delivered"))?;
+                    .map_err(|_| Refusal::from_wire("unavailable", 503, "no-randomness", None))?;
+                self.0.delivery.deliver(person, id, &token).map_err(|_| {
+                    Refusal::from_wire("unavailable", 503, "token-not-delivered", None)
+                })?;
                 tokens.push((fs_ballot::hash_token(&token), class));
             }
         }

@@ -7,7 +7,8 @@
 
 use std::sync::Arc;
 
-use fs_interfaces::module::{Ask, Caller, Context, HiddenReason, RightsRules, Verdict};
+use fs_interfaces::module::{Allowed, Ask, Caller, Context, Denied, HiddenReason, RightsRules};
+use fs_kernel_decision::{Decide, Ruling};
 use fs_types::BasicValue;
 
 /// The reason when the sender did not make the survey, or there is none.
@@ -55,24 +56,29 @@ impl SurveyRules {
     }
 }
 
-impl RightsRules for SurveyRules {
-    fn may(&self, ask: &Ask<'_>) -> Verdict {
+impl Decide<Ask<'_>> for SurveyRules {
+    type Yes = Allowed;
+    type No = Denied;
+
+    fn decide(&self, ask: &Ask<'_>) -> Ruling<Allowed, Denied> {
         if !matches!(ask.who.caller(), Caller::Connection { .. }) {
-            return Verdict::deny(NO_CONNECTION);
+            return Ruling::No(Denied::fixed(NO_CONNECTION));
         }
         if ask.command == "survey.create" || ANSWERING.contains(&ask.command) {
-            return Verdict::Allow;
+            return Ruling::Yes(Allowed::new());
         }
         if ask.command == "survey.allow-ai" && !in_person(ask.who) {
-            return Verdict::deny(NOT_A_PERSON);
+            return Ruling::No(Denied::fixed(NOT_A_PERSON));
         }
         if self.made(ask.who, ask.record) {
-            Verdict::Allow
+            Ruling::Yes(Allowed::new())
         } else {
-            Verdict::deny(NOT_CREATOR)
+            Ruling::No(Denied::fixed(NOT_CREATOR))
         }
     }
+}
 
+impl RightsRules for SurveyRules {
     fn hidden(&self, who: &Context, record: &str, _field: &str) -> Option<HiddenReason> {
         (!self.made(who, Some(record))).then_some(HiddenReason::NoRight)
     }

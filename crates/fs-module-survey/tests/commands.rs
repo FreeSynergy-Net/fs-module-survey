@@ -8,6 +8,7 @@ use fs_module::{CommandKind, read_commands};
 use fs_module_survey::command::handlers;
 use fs_module_survey::ports::Ports;
 use fs_module_survey::store::Store;
+use fs_types::contract_name::{CheckedName, CommandKey, KindName};
 use fs_types::{BasicValue, PersonArt, PersonRef, Reference, Utc};
 
 const COMMANDS: &str = include_str!("../../../catalog/commands.json");
@@ -31,7 +32,11 @@ impl Fx {
         record: Option<&str>,
         args: &[(&str, &str)],
     ) -> Result<Applied, Refusal> {
-        let mut command = Command::new("Survey", "Update", key);
+        let mut command = Command::new(
+            KindName::parse("Survey").expect("a kind name"),
+            "Update",
+            &CommandKey::parse(key).expect("a command key"),
+        );
         if let Some(r) = record {
             command = command.on(r);
         }
@@ -133,7 +138,7 @@ async fn admits_takes_one_leaf_and_the_public_way_does_not_open() {
         .unwrap();
     fx.run("survey.question.add", on, &PICK).await.unwrap();
     let said = fx.run("survey.publish", on, &[]).await.unwrap_err();
-    assert_eq!(said.detail, "way-not-built-yet");
+    assert_eq!(said.detail(), "way-not-built-yet");
 }
 
 #[tokio::test]

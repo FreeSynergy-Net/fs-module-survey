@@ -74,6 +74,7 @@ pub(super) async fn expected(
 ) -> Result<Revision, Refusal> {
     if let Some(seen) = &sent.command().what.expect {
         return seen
+            .wire()
             .parse()
             .map(Revision)
             .map_err(|_| bad("expect-not-a-revision"));

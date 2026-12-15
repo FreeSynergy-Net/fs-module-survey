@@ -53,10 +53,11 @@ pub async fn page(
 ) -> Result<Page, Refusal> {
     let all = entries();
     let Some((key, served)) = q.pick(all.iter().map(|(key, served)| (key, (key, *served)))) else {
-        return Err(Refusal::of(
+        return Err(Refusal::from_wire(
             "unknown-form",
             404,
             "only rows@1.0.0 and single-record@1.2.0 of the types Survey and Result",
+            None,
         ));
     };
     let mut page = match served {

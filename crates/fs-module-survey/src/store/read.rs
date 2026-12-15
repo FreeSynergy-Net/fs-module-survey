@@ -52,8 +52,8 @@ pub(crate) async fn survey(c: &Conn<'_>, id: ObjectId) -> Result<SurveyRow, Refu
         Ok((row, word))
     };
     let (mut row, word) = read().map_err(layer)?;
-    row.state =
-        SurveyState::of(&word).ok_or_else(|| Refusal::of("unavailable", 503, "store-damaged"))?;
+    row.state = SurveyState::of(&word)
+        .ok_or_else(|| Refusal::from_wire("unavailable", 503, "store-damaged", None))?;
     Ok(row)
 }
 

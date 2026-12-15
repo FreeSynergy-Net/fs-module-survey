@@ -42,7 +42,7 @@ async fn widen_releases_nothing() {
         fx.submit(who, &s, &f, "first").await.unwrap();
     }
     let said = fx.run(BOSS, "survey.widen", &s, &[]).await.unwrap_err();
-    assert_eq!(said.detail, "nothing-to-widen");
+    assert_eq!(said.detail(), "nothing-to-widen");
     assert_eq!(fx.out(&s, Class::Person).await.len(), 0);
     assert_eq!(fx.waiting(&s, Class::Person).await, 3);
     let sql = "SELECT COUNT(*) FROM survey_survey WHERE stage <> 0";
@@ -57,7 +57,7 @@ async fn a_survey_with_a_box_is_not_reopened() {
         let (s, _) = fx.open(way, &[]).await;
         fx.run(BOSS, "survey.close", &s, &[]).await.unwrap();
         let said = fx.run(BOSS, "survey.reopen", &s, &[]).await.unwrap_err();
-        assert_eq!(said.detail, "box-was-released", "{way}");
+        assert_eq!(said.detail(), "box-was-released", "{way}");
     }
     let (s, f) = fx.open("named", &[]).await;
     fx.run(BOSS, "survey.close", &s, &[]).await.unwrap();
@@ -186,6 +186,6 @@ async fn a_group_below_the_floor_is_refused() {
             )
             .await
             .unwrap_err();
-        assert_eq!(said.detail, "min-group-below-the-floor", "{way}");
+        assert_eq!(said.detail(), "min-group-below-the-floor", "{way}");
     }
 }

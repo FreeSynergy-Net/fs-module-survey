@@ -37,7 +37,7 @@ pub(crate) async fn lines(c: &Conn<'_>, after: Option<ObjectId>) -> Result<Vec<L
         params.push(id_value(id));
     }
     sql.push_str(" ORDER BY s.id DESC");
-    let damaged = || Refusal::of("unavailable", 503, "store-damaged");
+    let damaged = || Refusal::from_wire("unavailable", 503, "store-damaged", None);
     let mut out = Vec::new();
     for r in &c.query(&sql, params).await.map_err(layer)? {
         let word = get_text(r, 2).map_err(layer)?;

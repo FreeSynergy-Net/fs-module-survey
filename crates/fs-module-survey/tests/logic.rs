@@ -86,7 +86,7 @@ async fn publish_refuses_a_condition_that_lost_its_question() {
         .await
         .unwrap();
     let refused = fx.run(BOSS, "survey.publish", &s, &[]).await.unwrap_err();
-    assert_eq!(refused.detail, "condition-needs-an-earlier-question");
+    assert_eq!(refused.detail(), "condition-needs-an-earlier-question");
     fx.run(BOSS, "survey.question.move", &pick, &first)
         .await
         .unwrap();
@@ -110,12 +110,12 @@ async fn the_door_takes_answers_only_to_what_is_asked() {
     for key in ["survey.response.save", "survey.response.submit"] {
         for args in [&[july, because][..], &[because][..]] {
             let refused = fx.run(2, key, &s, args).await.unwrap_err();
-            assert_eq!(refused.detail, "question-not-asked", "{key}");
+            assert_eq!(refused.detail(), "question-not-asked", "{key}");
         }
     }
     let missing = fx.run(2, "survey.response.submit", &s, &[june]).await;
     assert_eq!(
-        missing.unwrap_err().detail,
+        missing.unwrap_err().detail(),
         "required-question-not-answered"
     );
     fx.run(2, "survey.response.submit", &s, &[june, because])
@@ -164,7 +164,7 @@ async fn damaged_condition_rows_refuse_publish() {
     damage(&fx).await;
     let said = fx.run(BOSS, "survey.publish", &s, &[]).await;
     let refused = said.expect_err("damage is never `no condition`");
-    assert_eq!(refused.detail, "store-damaged");
+    assert_eq!(refused.detail(), "store-damaged");
 }
 
 #[tokio::test]
@@ -177,5 +177,5 @@ async fn damaged_condition_rows_refuse_submit() {
     let args = [(choice.as_str(), "b")];
     let said = fx.run(2, "survey.response.submit", &s, &args).await;
     let refused = said.expect_err("damage is never `no condition`");
-    assert_eq!(refused.detail, "store-damaged");
+    assert_eq!(refused.detail(), "store-damaged");
 }

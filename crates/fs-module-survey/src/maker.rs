@@ -33,7 +33,7 @@ pub async fn build(start: &Start) -> io::Result<Guarded<SurveyCore>> {
     let path = file
         .to_str()
         .ok_or_else(|| io::Error::other("the data folder has no text name"))?;
-    let refused = |e: fs_interfaces::module::Refusal| io::Error::other(e.detail);
+    let refused = |e: fs_interfaces::module::Refusal| io::Error::other(e.detail());
     let store = Store::open(path, (start.clock())().millis())
         .await
         .map_err(refused)?;

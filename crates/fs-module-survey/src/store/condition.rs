@@ -49,7 +49,7 @@ pub(crate) async fn conditions(
             .or_default()
             .push(Value::new(&path, &value));
     }
-    let damaged = || Refusal::of("unavailable", 503, "store-damaged");
+    let damaged = || Refusal::from_wire("unavailable", 503, "store-damaged", None);
     pairs
         .into_iter()
         .map(|(owner, pairs)| {

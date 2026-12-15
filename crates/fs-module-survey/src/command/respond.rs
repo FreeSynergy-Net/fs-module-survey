@@ -41,7 +41,7 @@ async fn door(
     // An unknown (or trashed) survey and one that is not open answer the SAME: the door is no way to ask which ids exist.
     let closed = || conflict("survey-is-not-open");
     let row = survey(c, id).await.map_err(|said| {
-        if said.detail == not_found().detail {
+        if said.detail() == not_found().detail() {
             closed()
         } else {
             said

@@ -8,6 +8,7 @@ use std::sync::Arc;
 
 use fs_interfaces::module::{Actor, Caller, Context};
 use fs_interfaces::object::{Command, Handlers};
+use fs_types::contract_name::{CheckedName, CommandKey, KindName};
 use fs_types::{BasicValue, PersonArt, PersonRef, Reference, Utc};
 use toml::{Table, Value};
 
@@ -62,7 +63,9 @@ impl Run<'_> {
         record: Option<&str>,
         args: &[(String, String)],
     ) -> Result<String, Refusal> {
-        let mut command = Command::new("Survey", "Update", key);
+        let kind = KindName::parse("Survey").map_err(|_| damaged())?;
+        let name = CommandKey::parse(key).map_err(|_| damaged())?;
+        let mut command = Command::new(kind, "Update", &name);
         if let Some(r) = record {
             command = command.on(r);
         }

@@ -36,5 +36,5 @@ pub async fn add(fx: &Fx, survey: &str, question: &[(&str, &str)]) -> String {
 
 pub async fn set(fx: &Fx, question: &str, args: &[(&str, &str)]) -> Result<(), String> {
     let done = fx.run(BOSS, "survey.logic.set", question, args).await;
-    done.map(drop).map_err(|r| r.detail)
+    done.map(drop).map_err(|r| r.detail().to_owned())
 }

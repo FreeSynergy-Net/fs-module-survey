@@ -49,11 +49,11 @@ async fn a_nested_condition_is_stored_as_rows_and_the_door_follows_it() {
     let x = (rest.as_str(), "x");
     for args in [[june, no, x], [july, sun, x]] {
         let refused = fx.run(2, "survey.response.submit", &s, &args).await;
-        assert_eq!(refused.unwrap_err().detail, "question-not-asked");
+        assert_eq!(refused.unwrap_err().detail(), "question-not-asked");
     }
     let missing = fx.run(2, "survey.response.submit", &s, &[june, sun]).await;
-    let missing = missing.unwrap_err().detail;
-    assert_eq!(missing, "required-question-not-answered");
+    let missing = missing.unwrap_err();
+    assert_eq!(missing.detail(), "required-question-not-answered");
     let all = [june, sun, x];
     fx.run(2, "survey.response.submit", &s, &all).await.unwrap();
     fx.run(3, "survey.response.submit", &s, &[june, no])
@@ -151,7 +151,7 @@ async fn damaged(rows: &str) {
             fx.run(BOSS, "survey.publish", &s, &[]).await
         };
         let refused = said.expect_err("damage is never a smaller condition");
-        assert_eq!(refused.detail, "store-damaged", "{rows} {published}");
+        assert_eq!(refused.detail(), "store-damaged", "{rows} {published}");
     }
 }
 
@@ -226,7 +226,7 @@ async fn a_skipped_question_is_open_and_an_empty_one_is_no() {
     // `mid` skipped: nobody was asked, so `not` does not turn that into a yes.
     let skipped = [(choice.as_str(), "b"), why, x];
     let refused = fx.run(2, "survey.response.submit", &s, &skipped).await;
-    assert_eq!(refused.unwrap_err().detail, "question-not-asked");
+    assert_eq!(refused.unwrap_err().detail(), "question-not-asked");
     // `mid` reached and left empty: it is known that it does not say `no`.
     let empty = [(choice.as_str(), "a"), why, x];
     fx.run(2, "survey.response.submit", &s, &empty)

@@ -151,7 +151,7 @@ mod tests {
         let store = Store::open(":memory:", 1_000).await.unwrap();
         let c = store.layer().begin().await.unwrap();
         let said = spend(&c, ObjectId([7; 16]), "gone").await.unwrap_err();
-        assert_eq!(said.detail, "token-unknown-or-spent");
+        assert_eq!(said.detail(), "token-unknown-or-spent");
         c.finish(Ok(())).await.unwrap();
     }
 }

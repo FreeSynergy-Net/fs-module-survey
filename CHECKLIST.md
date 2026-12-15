@@ -12,3 +12,4 @@ What is left to complete THIS repo. Tick the existing line in the same commit th
 - [ ] CI line: run the check on pull requests (branch `unreviewed/pr-trigger`).
 - [ ] Tag only after fs-tally is in the registry and pinned here (the pin card below).
 - [ ] Program `fs-surveys` (repo FreeSynergy-Net/fs-surveys) depends on this module; keep both in step.
+- [ ] Remove the dev `[patch]` block of the root `Cargo.toml` and take the registry versions once the 0.7.0 crates are published; then bump the package version to 0.7.0.

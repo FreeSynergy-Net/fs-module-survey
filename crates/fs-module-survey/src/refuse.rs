@@ -7,23 +7,23 @@ use fs_interfaces::module::Refusal;
 /// `bad-arguments` 400.
 #[must_use]
 pub fn bad(code: &str) -> Refusal {
-    Refusal::of("bad-arguments", 400, code)
+    Refusal::from_wire("bad-arguments", 400, code, None)
 }
 
 /// `conflict` 409.
 #[must_use]
 pub fn conflict(code: &str) -> Refusal {
-    Refusal::of("conflict", 409, code)
+    Refusal::from_wire("conflict", 409, code, None)
 }
 
 /// `not-found` 404.
 #[must_use]
 pub fn not_found() -> Refusal {
-    Refusal::of("not-found", 404, "survey-or-question-unknown")
+    Refusal::from_wire("not-found", 404, "survey-or-question-unknown", None)
 }
 
 /// `forbidden` 403.
 #[must_use]
 pub fn forbidden(code: &str) -> Refusal {
-    Refusal::of("forbidden", 403, code)
+    Refusal::from_wire("forbidden", 403, code, None)
 }
