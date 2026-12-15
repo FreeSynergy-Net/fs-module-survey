@@ -24,14 +24,14 @@ fs-module = { version = "0.7.0", registry = "freesynergy" }
 # The sample data is TOML (the import format).
 toml = "0.8"
 # The maker only: the door `Guarded` and the `Maker` of a linked program.
-fs-rpc = { version = "0.6.7", registry = "freesynergy", optional = true }
+fs-rpc = { version = "0.7.0", registry = "freesynergy", optional = true }
 fs-kernel-registry = { version = "0.7.0", registry = "freesynergy", optional = true }
 # The contract: Registry, ConditionSpec, Handler, Stamped, Refusal, the module halves and the forms.
 fs-interfaces = { version = "0.7.0", registry = "freesynergy" }
 # The decision shape of the rules: `Decide`, `Ruling`.
 fs-kernel-decision = { version = "0.7.0", registry = "freesynergy" }
 # The value rules of a text mark (BasicRules); FT-1 changes the one adapter `kind/field.rs`.
-fs-types = { version = "0.1.5", registry = "freesynergy" }
+fs-types = { version = "0.1.13", registry = "freesynergy" }
 fs-objects = { version = "0.2", registry = "freesynergy", features = ["v5"] }
 # Only the shape `Ballot`; counting is not this module's job.
 fs-tally = { version = "0.4", registry = "freesynergy" }
