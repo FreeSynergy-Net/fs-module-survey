@@ -9,12 +9,3 @@ repository = "https://github.com/FreeSynergy-Net/fs-module-survey"
 edition = "2024"
 license = "Apache-2.0"
 rust-version = "1.95"
-
-
-# DEV-ONLY (CLAUDE.md 4b): interfaces, rpc and types 0.7.0/0.1.13 are served; only fs-module-person 0.7.0 is not in the registry yet.
-# This block MUST be removed before any release; then take the registry versions.
-# Form found by the starter probe: the table named by the registry index URL (a second table form is ignored).
-[patch."https://github.com/FreeSynergy-Net/fs-crates"]
-# fs-module-person next/0.7.0 (72172d8b, 0.7.0 line): fs-person-service from the registry (0.6.6) is on the 0.6 shapes. DEV-ONLY, removed with the block above.
-fs-person = { git = "https://github.com/FreeSynergy-Net/fs-module-person", rev = "72172d8b9d272d0075fc6cdb2a2d008c77266389" }
-fs-person-service = { git = "https://github.com/FreeSynergy-Net/fs-module-person", rev = "72172d8b9d272d0075fc6cdb2a2d008c77266389" }
