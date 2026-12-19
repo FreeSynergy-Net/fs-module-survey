@@ -1,0 +1,25 @@
+[package]
+name = "fs-survey-service"
+description = "The survey module as a service of FreeSynergy: one process per person, serving the surveys of the person behind the door"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = ["freesynergy"]
+rust-version.workspace = true
+
+[lib]
+name = "fs_survey_service"
+
+[[bin]]
+name = "fs-survey-service"
+path = "src/main.rs"
+
+[dependencies]
+fs-module-survey = { version = "0.0.1", path = "../fs-module-survey", registry = "freesynergy" }
+# The shell every module service starts by, and the door it asks for.
+fs-kernel-service-shell = { version = "0.9", registry = "freesynergy" }
+fs-rpc = { version = "0.9", registry = "freesynergy" }
+# The owner source of the module person (the installation's "me"); the client side only.
+fs-person-service = { version = "0.7", registry = "freesynergy", default-features = false, features = ["client"] }

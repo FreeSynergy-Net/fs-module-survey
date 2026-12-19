@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/fs-module-survey"]
+members = ["crates/fs-module-survey", "crates/fs-survey-service"]
 
 [workspace.package]
 version = "0.0.1"

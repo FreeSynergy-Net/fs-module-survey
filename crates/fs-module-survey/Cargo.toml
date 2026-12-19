@@ -24,7 +24,7 @@ fs-module = { version = "0.7.0", registry = "freesynergy" }
 # The sample data is TOML (the import format).
 toml = "0.8"
 # The maker only: the door `Guarded` and the `Maker` of a linked program.
-fs-rpc = { version = "0.7.0", registry = "freesynergy", optional = true }
+fs-rpc = { version = "0.9", registry = "freesynergy", optional = true }
 fs-kernel-registry = { version = "0.7.0", registry = "freesynergy", optional = true }
 # The contract: Registry, ConditionSpec, Handler, Stamped, Refusal, the module halves and the forms.
 fs-interfaces = { version = "0.7.0", registry = "freesynergy" }

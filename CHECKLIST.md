@@ -7,11 +7,12 @@ What is left to complete THIS repo. Tick the existing line in the same commit th
 - [ ] Forms still missing: survey designer (add and move questions) and the answer form for people who answer. They need a rule of who may SEE an open survey (today reading is the creator only) and a form for entering a value; ask fs-kernel-forms whether `fields-in-groups` or a new form fits, never invent a form name here.
 - [ ] Ports of the served module: the person module must bring `Marking` (who is an AI) and `Delivery` (tokens to people) before answering works for real; until then every answer counts as an AI and no token is issued.
 - [ ] Question kind next to the title in the one-survey form: `single-record` carries one text per question, so the kind and the options are not shown yet; a later minor of the form or a rows form of the questions.
-- [ ] Keys commit in fs-kernel-interfaces 0.7.1 (fs-kernel-interfaces maintainers), so the contract names the `survey.*` keys.
-- [ ] Release the served module only after the keys commit above (it is served from the dev branch already).
+- [x] 2026-12-19 Keys commit in fs-kernel-interfaces 0.7.1 (fs-kernel-interfaces maintainers), so the contract names the `survey.*` keys (the 20 keys are in 0.7.1 and in 0.7.9).
+- [x] 2026-12-19 Release the served module only after the keys commit above: the service crate `fs-survey-service` and the release caller exist (branch `unreviewed/survey-service`); the tag is the advisors' row.
 - [ ] CI line: run the check on pull requests (branch `unreviewed/pr-trigger`).
 - [x] Tag only after fs-tally is in the registry and pinned here (the pin card below): `fs-tally 0.4` is served and pinned (2026-12-15).
 - [ ] Program `fs-surveys` (repo FreeSynergy-Net/fs-surveys) depends on this module; keep both in step.
 - [x] Remove the dev `[patch]` block of the root `Cargo.toml` and take the registry versions once the 0.7.0 crates are published (2026-12-15; the package version bump to 0.7.0 is not done, the tag is 0.0.1).
 - [ ] After CN-1 (platform connections): publish a survey as a platform poll (`PollMirror`) and take totals or ballots back the way the survey itself works: an anonymous survey goes only to an anonymous platform poll, and its totals come back in a separate lane, never joined to a person (CONTRACT-connection.md P2).
 - [ ] FULL review and mutation tests of fs-module-survey (rights, anonymity lanes, ballot box) before V1.
+- [ ] The person module has a client of its own on the 0.9 line: `fs-person-service` 0.7 still pulls `fs-rpc` 0.7 next to 0.9 (owner source only); drop the second copy when the person service moves to 0.9.

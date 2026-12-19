@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="addon">
+  <id>net.freesynergy.modules.Survey</id>
+  <extends>net.freesynergy.Starter</extends>
+  <name>Survey</name>
+  <summary>FreeSynergy module survey: surveys with questions and results (working version: only the creator sees a survey)</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-survey</url>
+  <custom>
+    <value key="fs:provides">survey@0.0.1</value>
+  </custom>
+  <releases>
+    <release version="0.0.1"/>
+  </releases>
+</component>
