@@ -3,7 +3,7 @@
 FreeSynergy module `survey`: ask and collect. A survey is a list of questions; ActivityStreams 2 `Question` is the standard it
 follows.
 
-**Status: 0.0.1, not released, no service yet.** What is here: the survey in typed tables, eight kinds of question as
+**Status: 0.0.2, not released, no service yet.** What is here: the survey in typed tables, eight kinds of question as
 objects, five answer conditions, the design commands, three ways in (named, anonymous-open, anonymous-once), the ballot box,
 answering, invitations, conditions on a stored question (`survey.logic.set`: comparisons joined by all / any / one / not) and the rights
 rules. What is NOT here yet: a public link; voluntary details; summaries and export
@@ -28,7 +28,7 @@ Licence: MIT OR Apache-2.0.
 FreeSynergy-Modul `survey`: fragen und sammeln. Eine Umfrage ist eine Liste von Fragen; der Standard dafür ist `Question` aus
 ActivityStreams 2.
 
-**Stand: 0.0.1, nicht veröffentlicht, noch kein Dienst.** Hier ist: die Umfrage in typisierten Tabellen, acht Frage-Arten als
+**Stand: 0.0.2, nicht veröffentlicht, noch kein Dienst.** Hier ist: die Umfrage in typisierten Tabellen, acht Frage-Arten als
 Objekte, fünf Antwort-Bedingungen, die Gestaltungs-Befehle, drei Teilnahmewege (namentlich, anonym offen, anonym einmal), die Urne,
 das Antworten, Einladungen, Bedingungen an gespeicherten Fragen (`survey.logic.set`: Vergleiche verbunden mit all / any / one / not) und die
 Rechte-Regeln. NOCH NICHT hier: öffentlicher Link, freiwillige Angaben,

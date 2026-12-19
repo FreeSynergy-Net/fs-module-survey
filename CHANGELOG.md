@@ -1,8 +1,10 @@
 # Changelog
 
-## 0.0.1 - 15.12.2026
+## 0.0.2 - 19.12.2026
 
 Working version, only lightly tested, may change.
+
+0.0.1 was only a tag-prep tag without release; first release is 0.0.2.
 
 - The module package carries `catalog/settings.toml` (an empty list: no settings yet) and `LICENSE-MIT`; the licence is now `MIT OR Apache-2.0` like the other modules, so the package builds. (Written with AI help, Claude Sonnet 5.5)
 - The module has a service now: crate `fs-survey-service` (one process per person, on the shell of every module service, the owner from the module person) and a release caller `kind: module`, name `survey`, so the release brings the module package (rpm, and the Windows MSI). The service opens the same door as the linked maker (`build`, one implementation). The crates move to `fs-rpc` 0.9. Only the creator sees and changes a survey; answering by others, anonymous answers, the designer and decisions are not offered yet. Until the person module brings the Marking and Delivery ports, every answer counts as an AI answer and no token is issued. (Written with AI help, Claude Sonnet 5.5)

@@ -1,6 +1,6 @@
 {
   "module": "survey",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "contract": "survey",
   "contract_version": "0.1.0",
   "scope": "own-contract",

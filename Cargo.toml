@@ -3,7 +3,7 @@ resolver = "2"
 members = ["crates/fs-module-survey", "crates/fs-survey-service"]
 
 [workspace.package]
-version = "0.0.1"
+version = "0.0.2"
 authors = ["FreeSynergy <support@freesynergy.net>"]
 repository = "https://github.com/FreeSynergy-Net/fs-module-survey"
 edition = "2024"

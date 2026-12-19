@@ -17,7 +17,7 @@ name = "fs-survey-service"
 path = "src/main.rs"
 
 [dependencies]
-fs-module-survey = { version = "0.0.1", path = "../fs-module-survey", registry = "freesynergy" }
+fs-module-survey = { version = "0.0.2", path = "../fs-module-survey", registry = "freesynergy" }
 # The shell every module service starts by, and the door it asks for.
 fs-kernel-service-shell = { version = "0.9", registry = "freesynergy" }
 fs-rpc = { version = "0.9", registry = "freesynergy" }

@@ -930,7 +930,7 @@ dependencies = [
 
 [[package]]
 name = "fs-module-survey"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "capnp",
  "fs-ballot",
@@ -1093,7 +1093,7 @@ dependencies = [
 
 [[package]]
 name = "fs-survey-service"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "fs-kernel-service-shell",
  "fs-module-survey",

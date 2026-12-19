@@ -8,9 +8,9 @@
   <project_license>MIT OR Apache-2.0</project_license>
   <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-survey</url>
   <custom>
-    <value key="fs:provides">survey@0.0.1</value>
+    <value key="fs:provides">survey@0.0.2</value>
   </custom>
   <releases>
-    <release version="0.0.1"/>
+    <release version="0.0.2"/>
   </releases>
 </component>
