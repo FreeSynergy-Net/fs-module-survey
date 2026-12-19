@@ -22,7 +22,12 @@ fn the_copies_in_the_crate_are_the_catalog() {
         .unwrap()
         .count();
     assert_eq!(std::fs::read_dir(root.join("data")).unwrap().count(), outer);
-    for name in ["commands.json", "forms.json", "sample.toml"] {
+    for name in [
+        "commands.json",
+        "forms.json",
+        "sample.toml",
+        "settings.toml",
+    ] {
         let (a, b) = (
             root.join("../../catalog").join(name),
             root.join("data").join(name),

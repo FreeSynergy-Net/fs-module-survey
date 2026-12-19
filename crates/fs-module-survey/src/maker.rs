@@ -19,6 +19,7 @@ const CATALOG: &[CatalogFile] = &[
     CatalogFile::new("commands.json", include_bytes!("../data/commands.json")),
     CatalogFile::new("forms.json", include_bytes!("../data/forms.json")),
     CatalogFile::new("sample.toml", include_bytes!("../data/sample.toml")),
+    CatalogFile::new("settings.toml", include_bytes!("../data/settings.toml")),
 ];
 
 /// The module over its store `objects.db` in [`Start::data`], behind its door. Call it inside the `LocalSet` of the program.
