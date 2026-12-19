@@ -7,5 +7,5 @@ version = "0.0.1"
 authors = ["FreeSynergy <support@freesynergy.net>"]
 repository = "https://github.com/FreeSynergy-Net/fs-module-survey"
 edition = "2024"
-license = "Apache-2.0"
+license = "MIT OR Apache-2.0"
 rust-version = "1.95"

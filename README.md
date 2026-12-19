@@ -21,7 +21,7 @@ is the way for that.
 This repository is written with the help of Claude (Anthropic), an AI (Claude Sonnet 5.5). The commits say so (`Co-Authored-By`).
 Every change is meant to be checked by tests and by a second review before it lands on `main`.
 
-Licence: Apache-2.0.
+Licence: MIT OR Apache-2.0.
 
 ## Auf Deutsch
 
@@ -39,4 +39,4 @@ Person als KI und es wird keine Marke ausgegeben.
 Gruppe schützt davor, EINEN Bogen zu lesen, nicht vor jemandem, der eine offene Umfrage selbst anlegt und mit eigenen Bögen
 füllt; dafür ist `anonymous-once` da.
 
-Mit Hilfe von Claude (KI, Anthropic; Claude Sonnet 5.5) gebaut. Lizenz Apache-2.0.
+Mit Hilfe von Claude (KI, Anthropic; Claude Sonnet 5.5) gebaut. Lizenz MIT OR Apache-2.0.
