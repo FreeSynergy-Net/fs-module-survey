@@ -6,7 +6,8 @@ use capnp::capability::FromClientHook as _;
 use fs_interfaces::formsource_capnp::form_source;
 use fs_interfaces::module::Actor;
 use fs_module_survey::build;
-use fs_module_survey::sample;
+#[path = "common/sample.rs"]
+mod sample;
 use fs_module_survey::store::Store;
 use fs_rpc::{Caller, FixedActor, PerConnection as _, Start, prepare_data_dir};
 use fs_types::{BasicValue, PersonArt, PersonRef, Reference, Utc};

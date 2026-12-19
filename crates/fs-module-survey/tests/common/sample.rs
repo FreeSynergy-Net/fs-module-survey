@@ -1,8 +1,10 @@
-//! The sample survey: made through the commands of the module, as people would make and answer it.
+//! The sample survey (a test helper: it builds contexts of sample callers, which the shipped module never does): made through the commands of the module, as people would make and answer it.
 //!
 //! Pattern: Builder (from data) – `catalog/sample.toml` (the import format, TOML) read at the edge; every step is a command
 //! of the module, so the rules check every sample value too. The people who answer are sample people with their own
 //! contexts; the box releases only at the close, by the rule of the smallest group.
+
+#![allow(dead_code, clippy::result_large_err)]
 
 use std::sync::Arc;
 
@@ -12,14 +14,14 @@ use fs_types::contract_name::{CheckedName, CommandKey, KindName};
 use fs_types::{BasicValue, PersonArt, PersonRef, Reference, Utc};
 use toml::{Table, Value};
 
-use crate::command::handlers;
-use crate::ports::{Marking, Ports};
-use crate::refuse::bad;
-use crate::store::Store;
 use fs_interfaces::module::Refusal;
+use fs_module_survey::command::handlers;
+use fs_module_survey::ports::{Marking, Ports};
+use fs_module_survey::refuse::bad;
+use fs_module_survey::store::Store;
 
 /// The sample file the crate ships (a test holds it equal to `catalog/sample.toml`).
-pub const SAMPLE: &str = include_str!("../data/sample.toml");
+pub const SAMPLE: &str = include_str!("../../data/sample.toml");
 
 /// Everybody who answers in the sample is a person.
 struct People;
