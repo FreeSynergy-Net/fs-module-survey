@@ -16,3 +16,6 @@ What is left to complete THIS repo. Tick the existing line in the same commit th
 - [ ] After CN-1 (platform connections): publish a survey as a platform poll (`PollMirror`) and take totals or ballots back the way the survey itself works: an anonymous survey goes only to an anonymous platform poll, and its totals come back in a separate lane, never joined to a person (CONTRACT-connection.md P2).
 - [ ] FULL review and mutation tests of fs-module-survey (rights, anonymity lanes, ballot box) before V1.
 - [ ] The person module has a client of its own on the 0.9 line: `fs-person-service` 0.7 still pulls `fs-rpc` 0.7 next to 0.9 (owner source only); drop the second copy when the person service moves to 0.9.
+- [ ] 21.12. Doors gate is red on main · The doors gate fails at src/rules.rs:25 (Context::run); the cleanup needs a decision on an allow entry. (bug)
+- [ ] 21.12. Survey participation review items S-1 to S-5 · The DS4-4 sentence is done; S-1 to S-5 are due with the service package. (started)
+- [ ] 21.12. Survey delivery port · The delivery port waits for the messages move.
