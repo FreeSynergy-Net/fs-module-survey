@@ -52,6 +52,9 @@ async fn other_spellings_of_a_sensitive_name_are_refused_too() {
         " PD:HEALTH ",
         "dpv-pd:Health",
         "HEALTH",
+        "https://w3id.org/dpv/pd#Health",
+        "http://w3id.org/dpv/pd#health",
+        "https://w3id.org/dpv#Health",
     ] {
         let said = fx
             .run(BOSS, "survey.classify", &s, &[("category.1", spelling)])
@@ -107,7 +110,16 @@ async fn an_encrypted_store_takes_the_sensitive_category_and_reclassifying_repla
 #[test]
 fn the_list_is_data_comments_are_skipped_names_are_trimmed() {
     let list = Sensitive::parse("# a comment\n\n  pd:Health \npd:Religion\n");
-    assert!(list.holds("pd:Health") && list.holds(" pd:Religion ") && list.holds("dpv:health"));
+    assert!(
+        list.holds("pd:Health")
+            && list.holds(" pd:Religion ")
+            && list.holds("dpv:health")
+            && list.holds(
+                "https://w3id.org/dpv/pd#Pd:Health"
+                    .replace("Pd:", "")
+                    .as_str()
+            )
+    );
     assert!(!list.holds("# a comment") && !list.holds("club"));
     assert!(Sensitive::shipped().holds(HEALTH));
 }
