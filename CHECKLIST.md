@@ -16,3 +16,9 @@ What is left to complete THIS repo. Tick the existing line in the same commit th
 - [ ] After CN-1 (platform connections): publish a survey as a platform poll (`PollMirror`) and take totals or ballots back the way the survey itself works: an anonymous survey goes only to an anonymous platform poll, and its totals come back in a separate lane, never joined to a person (CONTRACT-connection.md P2).
 - [ ] FULL review and mutation tests of fs-module-survey (rights, anonymity lanes, ballot box) before V1.
 - [ ] The person module has a client of its own on the 0.9 line: `fs-person-service` 0.7 still pulls `fs-rpc` 0.7 next to 0.9 (owner source only); drop the second copy when the person service moves to 0.9.
+- [ ] 23.12. Gaps of the dead program core `fs-forms-core` (deleted in fs-kernel-forms, branch unreviewed/c12-delete-forms-core, so these are module lines now; keyword scan 23.12.: none of them is in this module): CSV export of results with protection against spreadsheet formulas (a cell starting with `=`, `+`, `-`, `@` is neutralised), as an export format at the edge (the old `csv.rs` and its review tests)
+- [ ] 23.12. Sensitive surveys: the DPV data categories of a survey, and refusal to open a sensitive survey on an unencrypted store (the old `sensitive` tests)
+- [ ] 23.12. Response patterns and signals (the old `check/patterns.rs`) shown beside the results of an OPEN survey, never naming a person of an anonymous one
+- [ ] 23.12. A group lookup port (`GroupLookup`): who belongs to the group a survey is addressed to, read through the group module, no copy of the member list
+- [ ] 23.12. The feed of a survey (`Subscription`, `SurveyListener`, `SurveyFeed`): events of new answers and closing for listeners, with `sees` per record on every path
+- [ ] 23.12. One lock per survey from read to save, shared by every clone of the handle (the old race tests): two answers at the same time never lose one
