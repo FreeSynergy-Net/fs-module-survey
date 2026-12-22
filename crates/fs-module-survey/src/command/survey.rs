@@ -11,8 +11,9 @@ use fs_types::ObjectId;
 use super::args::{Args, changed, draft, record};
 use super::unit::Script;
 use crate::refuse::{bad, conflict};
+use crate::sensitive::Sensitive;
 use crate::state::SurveyState;
-use crate::store::{CATEGORY, SURVEY, SurveyRow, layer, survey};
+use crate::store::{CATEGORY, SURVEY, Store, SurveyRow, layer, survey};
 use crate::way;
 
 /// The only leaf `admits` takes until a foreign leaf can be answered (OE-6).
@@ -126,6 +127,15 @@ impl Script for Update {
 pub(super) struct Classify;
 impl Script for Classify {
     const KEY: &'static str = "survey.classify";
+    fn admits_store(&self, store: &Store, sent: &Stamped) -> Result<(), Refusal> {
+        let sensitive = Sensitive::shipped();
+        let args = Args::of(sent, |n| n.starts_with("category."))?;
+        let any = args.names().any(|(_, category)| sensitive.holds(category));
+        if any && !store.is_encrypted() {
+            return Err(conflict("encryption-required"));
+        }
+        Ok(())
+    }
     async fn run(&self, c: &Conn<'_>, sent: &Stamped) -> Result<ObjectId, Refusal> {
         let id = record(sent)?;
         survey(c, id).await?;

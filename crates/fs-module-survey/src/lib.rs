@@ -17,6 +17,7 @@ pub mod pages;
 pub mod ports;
 pub mod refuse;
 pub mod rules;
+pub mod sensitive;
 pub mod state;
 pub mod store;
 pub mod way;

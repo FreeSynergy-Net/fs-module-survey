@@ -1,0 +1,11 @@
+# Shipped default: the categories of personal data that need an encrypted store (GDPR Art. 9, named as DPV terms).
+# One name per line; a line starting with # is a comment. Data, not code: replace the list, no code change.
+# Card: check each name against the DPV release in use (CHECKLIST).
+pd:Health
+pd:Religion
+pd:PoliticalOpinion
+pd:EthnicOrigin
+pd:TradeUnionMembership
+pd:SexualOrientation
+pd:GeneticData
+pd:BiometricData

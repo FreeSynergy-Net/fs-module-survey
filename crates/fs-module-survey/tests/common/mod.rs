@@ -48,13 +48,18 @@ pub struct Fx {
 
 impl Fx {
     pub async fn new() -> Self {
+        Self::on(Store::open(":memory:", 1_000).await.unwrap())
+    }
+
+    /// The module over a store the test opened itself (an encrypted file, for example).
+    pub fn on(store: Store) -> Self {
         let post = Arc::new(Post::default());
         let ports = Ports {
             marking: Arc::new(Marked),
             delivery: post.clone(),
         };
         Self {
-            store: Store::open(":memory:", 1_000).await.unwrap(),
+            store,
             all: handlers(&ports).unwrap(),
             post,
         }

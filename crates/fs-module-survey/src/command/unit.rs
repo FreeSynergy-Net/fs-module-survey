@@ -14,6 +14,14 @@ use crate::store::{Store, layer};
 pub(super) trait Script: Send + Sync + 'static {
     const KEY: &'static str;
     async fn run(&self, c: &Conn<'_>, sent: &Stamped) -> Result<ObjectId, Refusal>;
+
+    /// A refusal that depends on how the store itself was opened (before any work); by default none.
+    ///
+    /// # Errors
+    /// A refusal the command owes for this store.
+    fn admits_store(&self, _store: &Store, _sent: &Stamped) -> Result<(), Refusal> {
+        Ok(())
+    }
 }
 
 pub(super) struct Of<S>(S);
@@ -33,6 +41,7 @@ impl<S: Script> Keyed for Of<S> {
 impl<S: Script> Handler<Store> for Of<S> {
     fn run<'a>(&'a self, store: &'a Store, sent: &'a Stamped) -> Reply<'a, Applied> {
         Box::pin(async move {
+            self.0.admits_store(store, sent)?;
             let c = store.layer().begin().await.map_err(layer)?;
             match self.0.run(&c, sent).await {
                 Ok(id) => {
