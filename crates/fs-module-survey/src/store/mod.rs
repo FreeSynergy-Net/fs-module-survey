@@ -25,4 +25,4 @@ pub(crate) use write::{put_question, set_positions};
 
 mod db;
 
-pub use db::Store;
+pub use db::{Encryption, Store};

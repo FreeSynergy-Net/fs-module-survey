@@ -4,6 +4,19 @@
 
 use std::collections::BTreeSet;
 
+/// A category in the form that is compared: trimmed, ASCII-lowercase, without a known prefix (`dpv-pd:`, `dpv:`, `pd:`), so
+/// `Health`, `pd:health` and `dpv:Health` are the same category. Categories are free text until the survey sheet makes them a
+/// choice list; until then a spelling must not get past the check.
+fn normal(category: &str) -> String {
+    let lower = category.trim().to_ascii_lowercase();
+    for prefix in ["dpv-pd:", "dpv:", "pd:"] {
+        if let Some(rest) = lower.strip_prefix(prefix) {
+            return rest.trim().to_owned();
+        }
+    }
+    lower
+}
+
 /// The categories that count as sensitive personal data.
 #[derive(Clone, Debug)]
 pub struct Sensitive(BTreeSet<String>);
@@ -22,7 +35,7 @@ impl Sensitive {
             text.lines()
                 .map(str::trim)
                 .filter(|l| !l.is_empty() && !l.starts_with('#'))
-                .map(str::to_owned)
+                .map(normal)
                 .collect(),
         )
     }
@@ -30,6 +43,6 @@ impl Sensitive {
     /// Whether `category` is on the list.
     #[must_use]
     pub fn holds(&self, category: &str) -> bool {
-        self.0.contains(category.trim())
+        self.0.contains(&normal(category))
     }
 }

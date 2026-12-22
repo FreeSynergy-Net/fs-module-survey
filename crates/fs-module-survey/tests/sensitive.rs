@@ -7,7 +7,7 @@ mod common;
 
 use common::{BOSS, Fx};
 use fs_module_survey::sensitive::Sensitive;
-use fs_module_survey::store::Store;
+use fs_module_survey::store::{Encryption, Store};
 use fs_objects::{Cipher, EncryptionKey, StaticKeyProvider};
 
 const HEALTH: &str = "pd:Health";
@@ -40,6 +40,31 @@ async fn an_unencrypted_store_refuses_a_sensitive_category_and_changes_nothing()
     assert_eq!(fx.count(CATEGORIES).await, 0);
 }
 
+/// Categories are free text until the sheet: another spelling of a sensitive name must not get past the check.
+#[tokio::test]
+async fn other_spellings_of_a_sensitive_name_are_refused_too() {
+    let fx = Fx::new().await;
+    let s = draft(&fx).await;
+    for spelling in [
+        "pd:health",
+        "dpv:Health",
+        "Health",
+        " PD:HEALTH ",
+        "dpv-pd:Health",
+        "HEALTH",
+    ] {
+        let said = fx
+            .run(BOSS, "survey.classify", &s, &[("category.1", spelling)])
+            .await;
+        assert_eq!(
+            said.unwrap_err().detail(),
+            "encryption-required",
+            "{spelling}"
+        );
+    }
+    assert_eq!(fx.count(CATEGORIES).await, 0);
+}
+
 #[tokio::test]
 async fn a_category_that_is_not_sensitive_needs_no_encryption() {
     let fx = Fx::new().await;
@@ -59,7 +84,7 @@ async fn an_encrypted_store_takes_the_sensitive_category_and_reclassifying_repla
     let store = Store::open_encrypted(path.to_str().unwrap(), 1_000, &keys, "survey")
         .await
         .unwrap();
-    assert!(store.is_encrypted());
+    assert_eq!(store.encryption(), Encryption::Key);
     let fx = Fx::on(store);
     let s = draft(&fx).await;
     fx.run(BOSS, "survey.classify", &s, &[("category.1", HEALTH)])
@@ -82,7 +107,7 @@ async fn an_encrypted_store_takes_the_sensitive_category_and_reclassifying_repla
 #[test]
 fn the_list_is_data_comments_are_skipped_names_are_trimmed() {
     let list = Sensitive::parse("# a comment\n\n  pd:Health \npd:Religion\n");
-    assert!(list.holds("pd:Health") && list.holds(" pd:Religion "));
+    assert!(list.holds("pd:Health") && list.holds(" pd:Religion ") && list.holds("dpv:health"));
     assert!(!list.holds("# a comment") && !list.holds("club"));
     assert!(Sensitive::shipped().holds(HEALTH));
 }

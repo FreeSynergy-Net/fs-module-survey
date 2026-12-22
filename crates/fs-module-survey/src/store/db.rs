@@ -7,8 +7,19 @@ use fs_objects::v5;
 
 use super::{DOMAIN, layer};
 
+/// How the store file was opened.
+///
+/// Pattern: Value object (a meaningful answer instead of a bare flag).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Encryption {
+    /// Pages and log are plain.
+    None,
+    /// Pages and log are encrypted by a key.
+    Key,
+}
+
 /// The survey database (one file, one program: the module `survey`).
-pub struct Store(v5::Store, bool);
+pub struct Store(v5::Store, Encryption);
 
 impl Store {
     /// Open or create the database at `path`.
@@ -18,7 +29,7 @@ impl Store {
     pub async fn open(path: &str, now: i64) -> Result<Self, Refusal> {
         let inner = v5::Store::open(path, now).await.map_err(layer)?;
         inner.register_domain(&DOMAIN, now).await.map_err(layer)?;
-        Ok(Self(inner, false))
+        Ok(Self(inner, Encryption::None))
     }
 
     /// Open or create the database at `path` with pages and log encrypted by the key `keys` gives for `store_name`.
@@ -35,12 +46,12 @@ impl Store {
             .await
             .map_err(layer)?;
         inner.register_domain(&DOMAIN, now).await.map_err(layer)?;
-        Ok(Self(inner, true))
+        Ok(Self(inner, Encryption::Key))
     }
 
-    /// Whether the file is encrypted (opened with a key); sensitive categories are refused when it is not.
+    /// How the file was opened; sensitive categories are refused unless it is [`Encryption::Key`].
     #[must_use]
-    pub fn is_encrypted(&self) -> bool {
+    pub fn encryption(&self) -> Encryption {
         self.1
     }
 
