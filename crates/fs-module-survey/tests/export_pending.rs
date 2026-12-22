@@ -1,7 +1,7 @@
 //! Kit rows of the export (DS-8, G1), written down and PENDING: export is the host's `records.exchange` word plus the CSV
 //! format package (its writer protects against spreadsheet formulas, for every module), not a command of this module.
 //! Each row is `#[ignore]` with the reason; it turns into a real test when the survey sheet and the CSV format package exist.
-//! Source of the rules: the old core's tests/review.rs and tests/ai_apart.rs (csv_export_is_apart).
+//! Source of the rules: the old core's `tests/review.rs` and `tests/ai_apart.rs` (`csv_export_is_apart`).
 
 const UNTIL: &str = "until the survey sheet + CSV format package (DS-8 G1)";
 

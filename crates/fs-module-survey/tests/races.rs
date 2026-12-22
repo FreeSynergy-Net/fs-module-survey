@@ -1,5 +1,5 @@
 //! Races: two commands at the same moment on one survey give ONE consistent result (DS-8: the module's
-//! equivalent of the old core's "one lock per survey from read to save", tests races/invite_lock).
+//! equivalent of the old core's "one lock per survey from read to save", tests `races`/`invite_lock`).
 //!
 //! The module runs every command in one unit of work on one database; these tests start the competing
 //! commands together and check that the second one sees what the first one wrote.
