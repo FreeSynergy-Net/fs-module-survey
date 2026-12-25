@@ -4,6 +4,7 @@ What is left to complete THIS repo. Tick the existing line in the same commit th
 
 - [x] 2026-12-25 The commands are written as a sheet: root `commands.toml` (all 20 words natives), the catalog JSON generated, help texts as keys
 - [ ] 2026-12-25 Sheet words (a plain create and update, the records.trash set) once a rule can say that an anonymous way needs a minimum group size; until then a generic word would be a way around the floor of the anonymous ways
+- [ ] 2026-12-25 The generated `catalog/commands.json` is regenerated from `commands.toml` and compared in the check (a hand edit goes red): the gate is the tool's, card in the CHECKLIST of fs-tool-release ("regenerate `catalog/commands.json` ... in the check job of every module repo"); it must cover a repo with a root `commands.toml` BESIDE a root `Cargo.toml` (this repo); until then the test `the_sheet_has_no_generic_word` holds the word list equal.
 - [ ] 2026-12-25 The paper count says 21 commands; the module has 20 (the table row names every word): correct the paper
 - [x] 2026-12-14 Command keys follow the contract-word rule (`survey.question.*`, `survey.logic.set`, `survey.response.*`; branch `unreviewed/sv-keys`).
 - [x] 2026-12-14 Forms file `catalog/forms.json`: survey list (`rows@1.0.0`), one survey with its questions (`single-record@1.2.0`) and its result (`rows@1.0.0`, type `Result`), served behind the door with a sample survey (branch `unreviewed/sv-forms`).

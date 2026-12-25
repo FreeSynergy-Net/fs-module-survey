@@ -130,8 +130,10 @@ const SHEET: &str = include_str!("../../../commands.toml");
 /// the group floor of a survey (the floor of the anonymous ways lives in the natives; a generic word would go around it).
 #[test]
 fn the_sheet_has_no_generic_word() {
+    // the PARSED sheet has no `kinds` key at all (a line search would miss an inline `kinds = [...]`, a dotted key or a quoted key)
+    let parsed: toml::Table = toml::from_str(SHEET).unwrap();
     assert!(
-        !SHEET.lines().any(|l| l.trim_start().starts_with("[[kinds")),
+        !parsed.contains_key("kinds"),
         "commands.toml names a kind: a generic word could bypass the floor of the anonymous ways"
     );
     // and every word the sheet declares is in the catalog the crate embeds, in the same order
