@@ -81,7 +81,8 @@ fn the_words_pair_up_and_cover_every_label() {
     let mut labels = BTreeSet::from(["survey".to_owned()]);
     for c in root["commands"].as_array().unwrap() {
         labels.extend(c["label"].as_str().map(str::to_owned));
-        for p in c["params"].as_array().unwrap() {
+        labels.extend(c["help"]["text"].as_str().map(str::to_owned));
+        for p in c["params"].as_array().into_iter().flatten() {
             labels.extend(p["label"].as_str().map(str::to_owned));
         }
     }
@@ -121,4 +122,31 @@ fn the_sample_has_three_kinds_and_an_answer_for_every_respondent() {
     for q in questions {
         assert_eq!(q["answers"].as_array().unwrap().len(), people);
     }
+}
+
+const SHEET: &str = include_str!("../../../commands.toml");
+
+/// The sheet declares natives only: no kind with generic words, so no generic create or update can change the `way`, the `state` or
+/// the group floor of a survey (the floor of the anonymous ways lives in the natives; a generic word would go around it).
+#[test]
+fn the_sheet_has_no_generic_word() {
+    assert!(
+        !SHEET.lines().any(|l| l.trim_start().starts_with("[[kinds")),
+        "commands.toml names a kind: a generic word could bypass the floor of the anonymous ways"
+    );
+    // and every word the sheet declares is in the catalog the crate embeds, in the same order
+    let sheet: Vec<&str> = SHEET
+        .lines()
+        .filter_map(|l| l.strip_prefix("capability = \""))
+        .filter_map(|l| l.strip_suffix('"'))
+        .collect();
+    let root: Value = serde_json::from_str(COMMANDS).unwrap();
+    let catalog: Vec<&str> = root["commands"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|c| c["capability"].as_str())
+        .collect();
+    assert_eq!(sheet, catalog);
+    assert_eq!(sheet.len(), 20);
 }

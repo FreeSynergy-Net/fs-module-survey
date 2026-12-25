@@ -1,530 +1,468 @@
 {
-  "module": "survey",
-  "version": "0.0.2",
-  "contract": "survey",
-  "contract_version": "0.1.0",
-  "scope": "own-contract",
-  "form_source_level": 2,
-  "provides": [],
-  "requires": [{ "module": "person", "required": true, "at_least": "0.5.0" }],
+  "catalog_version": "1.0.0",
   "commands": [
     {
-      "capability": "survey.create",
-      "object": "Survey",
+      "access": "write",
       "activity": "Create",
       "call": "FormSource.invoke",
+      "capability": "survey.create",
+      "help": {
+        "text": "survey.help.create",
+        "topic": "survey-create"
+      },
       "label": "survey.cmd.survey-create",
-      "access": "write",
+      "object": "Survey",
       "params": [
         {
-          "path": "name",
-          "type": "text",
           "label": "survey.param.name",
-          "required": true
+          "path": "name",
+          "required": true,
+          "type": "text"
         },
         {
-          "path": "way",
-          "type": "text",
           "label": "survey.param.way",
-          "required": true
+          "path": "way",
+          "required": true,
+          "type": "text"
         },
         {
-          "path": "min_group",
-          "type": "number",
           "label": "survey.param.min_group",
-          "required": false
+          "path": "min_group",
+          "required": false,
+          "type": "number"
         },
         {
-          "path": "admits",
-          "type": "text",
           "label": "survey.param.admits",
-          "required": false
+          "path": "admits",
+          "required": false,
+          "type": "text"
         },
         {
-          "path": "ai_locked",
-          "type": "text",
           "label": "survey.param.ai_locked",
-          "required": false
+          "path": "ai_locked",
+          "required": false,
+          "type": "text"
         },
         {
-          "path": "admits_locked",
-          "type": "text",
           "label": "survey.param.admits_locked",
-          "required": false
+          "path": "admits_locked",
+          "required": false,
+          "type": "text"
         }
-      ],
-      "help": {
-        "topic": "survey-create",
-        "text": {
-          "en": "Create a survey as a draft. `way` is named, anonymous-open, anonymous-once or public; `admits` is empty or survey.invited.",
-          "de": "Legt eine Umfrage als Entwurf an. `way` ist named, anonymous-open, anonymous-once oder public; `admits` ist leer oder survey.invited."
-        }
-      }
+      ]
     },
     {
+      "access": "write",
+      "activity": "Update",
+      "call": "FormSource.invoke",
       "capability": "survey.update",
-      "object": "Survey",
-      "activity": "Update",
-      "call": "FormSource.invoke",
+      "help": {
+        "text": "survey.help.update",
+        "topic": "survey-update"
+      },
       "label": "survey.cmd.survey-update",
-      "access": "write",
+      "object": "Survey",
       "params": [
         {
-          "path": "name",
-          "type": "text",
           "label": "survey.param.name",
-          "required": false
+          "path": "name",
+          "required": false,
+          "type": "text"
         },
         {
-          "path": "way",
-          "type": "text",
           "label": "survey.param.way",
-          "required": false
+          "path": "way",
+          "required": false,
+          "type": "text"
         },
         {
-          "path": "min_group",
-          "type": "number",
           "label": "survey.param.min_group",
-          "required": false
+          "path": "min_group",
+          "required": false,
+          "type": "number"
         },
         {
-          "path": "admits",
-          "type": "text",
           "label": "survey.param.admits",
-          "required": false
+          "path": "admits",
+          "required": false,
+          "type": "text"
         }
-      ],
-      "help": {
-        "topic": "survey-update",
-        "text": {
-          "en": "Change a draft survey.",
-          "de": "Ändert eine Umfrage im Entwurf."
-        }
-      }
+      ]
     },
     {
-      "capability": "survey.classify",
-      "object": "Survey",
+      "access": "write",
       "activity": "Update",
       "call": "FormSource.invoke",
+      "capability": "survey.classify",
+      "help": {
+        "text": "survey.help.classify",
+        "topic": "survey-classify"
+      },
       "label": "survey.cmd.survey-classify",
-      "access": "write",
+      "object": "Survey",
       "params": [
         {
-          "path": "category.<n>",
-          "type": "text",
           "label": "survey.param.category",
-          "required": false
+          "path": "category.<n>",
+          "required": false,
+          "type": "text"
         }
-      ],
-      "help": {
-        "topic": "survey-classify",
-        "text": {
-          "en": "Set the categories of a survey.",
-          "de": "Setzt die Kategorien einer Umfrage."
-        }
-      }
+      ]
     },
     {
-      "capability": "survey.question.add",
-      "object": "Survey",
+      "access": "write",
       "activity": "Add",
       "call": "FormSource.invoke",
+      "capability": "survey.question.add",
+      "help": {
+        "text": "survey.help.question-add",
+        "topic": "question-add"
+      },
       "label": "survey.cmd.question-add",
-      "access": "write",
+      "object": "Survey",
       "params": [
         {
-          "path": "kind",
-          "type": "text",
           "label": "survey.param.kind",
-          "required": true
+          "path": "kind",
+          "required": true,
+          "type": "text"
         },
         {
-          "path": "title",
-          "type": "text",
           "label": "survey.param.title",
-          "required": false
+          "path": "title",
+          "required": false,
+          "type": "text"
         },
         {
-          "path": "required",
-          "type": "bool",
           "label": "survey.param.required",
-          "required": false
+          "path": "required",
+          "required": false,
+          "type": "bool"
         },
         {
-          "path": "min",
-          "type": "number",
           "label": "survey.param.min",
-          "required": false
+          "path": "min",
+          "required": false,
+          "type": "number"
         },
         {
-          "path": "max",
-          "type": "number",
           "label": "survey.param.max",
-          "required": false
+          "path": "max",
+          "required": false,
+          "type": "number"
         },
         {
-          "path": "option.<n>.id",
-          "type": "text",
           "label": "survey.param.option.id",
-          "required": false
+          "path": "option.<n>.id",
+          "required": false,
+          "type": "text"
         },
         {
-          "path": "option.<n>.label",
-          "type": "text",
           "label": "survey.param.option.label",
-          "required": false
+          "path": "option.<n>.label",
+          "required": false,
+          "type": "text"
         }
-      ],
-      "help": {
-        "topic": "question-add",
-        "text": {
-          "en": "Add a question to a draft survey (the record is the survey).",
-          "de": "Fügt einer Umfrage im Entwurf eine Frage hinzu (der Datensatz ist die Umfrage)."
-        }
-      }
+      ]
     },
     {
+      "access": "write",
+      "activity": "Update",
+      "call": "FormSource.invoke",
       "capability": "survey.question.update",
-      "object": "Survey",
-      "activity": "Update",
-      "call": "FormSource.invoke",
+      "help": {
+        "text": "survey.help.question-update",
+        "topic": "question-update"
+      },
       "label": "survey.cmd.question-update",
-      "access": "write",
+      "object": "Survey",
       "params": [
         {
-          "path": "title",
-          "type": "text",
           "label": "survey.param.title",
-          "required": false
+          "path": "title",
+          "required": false,
+          "type": "text"
         },
         {
-          "path": "required",
-          "type": "bool",
           "label": "survey.param.required",
-          "required": false
+          "path": "required",
+          "required": false,
+          "type": "bool"
         },
         {
-          "path": "min",
-          "type": "number",
           "label": "survey.param.min",
-          "required": false
+          "path": "min",
+          "required": false,
+          "type": "number"
         },
         {
-          "path": "max",
-          "type": "number",
           "label": "survey.param.max",
-          "required": false
+          "path": "max",
+          "required": false,
+          "type": "number"
         },
         {
-          "path": "option.<n>.id",
-          "type": "text",
           "label": "survey.param.option.id",
-          "required": false
+          "path": "option.<n>.id",
+          "required": false,
+          "type": "text"
         },
         {
-          "path": "option.<n>.label",
-          "type": "text",
           "label": "survey.param.option.label",
-          "required": false
+          "path": "option.<n>.label",
+          "required": false,
+          "type": "text"
         }
-      ],
-      "help": {
-        "topic": "question-update",
-        "text": {
-          "en": "Change a question of a draft survey.",
-          "de": "Ändert eine Frage einer Umfrage im Entwurf."
-        }
-      }
+      ]
     },
     {
-      "capability": "survey.question.move",
-      "object": "Survey",
+      "access": "write",
       "activity": "Update",
       "call": "FormSource.invoke",
+      "capability": "survey.question.move",
+      "help": {
+        "text": "survey.help.question-move",
+        "topic": "question-move"
+      },
       "label": "survey.cmd.question-move",
-      "access": "write",
+      "object": "Survey",
       "params": [
         {
-          "path": "position",
-          "type": "number",
           "label": "survey.param.position",
-          "required": true
+          "path": "position",
+          "required": true,
+          "type": "number"
         }
-      ],
-      "help": {
-        "topic": "question-move",
-        "text": {
-          "en": "Move a question to a position (from 1).",
-          "de": "Verschiebt eine Frage an eine Stelle (ab 1)."
-        }
-      }
+      ]
     },
     {
-      "capability": "survey.question.remove",
-      "object": "Survey",
+      "access": "delete",
       "activity": "Remove",
       "call": "FormSource.invoke",
-      "label": "survey.cmd.question-remove",
-      "access": "delete",
-      "params": [],
+      "capability": "survey.question.remove",
       "help": {
-        "topic": "question-remove",
-        "text": {
-          "en": "Remove a question from a draft survey.",
-          "de": "Entfernt eine Frage aus einer Umfrage im Entwurf."
-        }
-      }
+        "text": "survey.help.question-remove",
+        "topic": "question-remove"
+      },
+      "label": "survey.cmd.question-remove",
+      "object": "Survey"
     },
     {
-      "capability": "survey.logic.set",
-      "object": "Survey",
+      "access": "write",
       "activity": "Update",
       "call": "FormSource.invoke",
+      "capability": "survey.logic.set",
+      "help": {
+        "text": "survey.help.logic-set",
+        "topic": "logic-set"
+      },
       "label": "survey.cmd.logic-set",
-      "access": "write",
+      "object": "Survey",
       "params": [
         {
-          "path": "condition.<path>",
-          "type": "text",
           "label": "survey.param.condition",
-          "required": false
+          "path": "condition.<path>",
+          "required": false,
+          "type": "text"
         }
-      ],
-      "help": {
-        "topic": "logic-set",
-        "text": {
-          "en": "Say when a question of a draft survey is asked (the record is the question): condition.kind, condition.arg.question, condition.arg.value. all, any, one and not join comparisons: condition.kind, condition.1.kind, condition.1.arg.question, condition.2.kind and so on. A comparison names an earlier question. Without arguments the question is always asked.",
-          "de": "Legt fest, wann eine Frage einer Umfrage im Entwurf gestellt wird (der Datensatz ist die Frage): condition.kind, condition.arg.question, condition.arg.value. all, any, one und not verbinden Vergleiche: condition.kind, condition.1.kind, condition.1.arg.question, condition.2.kind und so weiter. Ein Vergleich nennt eine frühere Frage. Ohne Argumente wird die Frage immer gestellt."
-        }
-      }
+      ]
     },
     {
+      "access": "write",
+      "activity": "Update",
+      "call": "FormSource.invoke",
       "capability": "survey.publish",
-      "object": "Survey",
-      "activity": "Update",
-      "call": "FormSource.invoke",
+      "help": {
+        "text": "survey.help.publish",
+        "topic": "survey-publish"
+      },
       "label": "survey.cmd.survey-publish",
-      "access": "write",
-      "params": [],
-      "help": {
-        "topic": "survey-publish",
-        "text": {
-          "en": "Open a draft survey. For now only named surveys can be opened.",
-          "de": "Öffnet eine Umfrage im Entwurf. Vorerst lassen sich nur namentliche Umfragen öffnen."
-        }
-      }
+      "object": "Survey"
     },
     {
+      "access": "write",
+      "activity": "Update",
+      "call": "FormSource.invoke",
       "capability": "survey.close",
-      "object": "Survey",
-      "activity": "Update",
-      "call": "FormSource.invoke",
+      "help": {
+        "text": "survey.help.close",
+        "topic": "survey-close"
+      },
       "label": "survey.cmd.survey-close",
-      "access": "write",
-      "params": [],
-      "help": {
-        "topic": "survey-close",
-        "text": {
-          "en": "Close an open survey.",
-          "de": "Schließt eine offene Umfrage."
-        }
-      }
+      "object": "Survey"
     },
     {
+      "access": "write",
+      "activity": "Update",
+      "call": "FormSource.invoke",
       "capability": "survey.reopen",
-      "object": "Survey",
-      "activity": "Update",
-      "call": "FormSource.invoke",
+      "help": {
+        "text": "survey.help.reopen",
+        "topic": "survey-reopen"
+      },
       "label": "survey.cmd.survey-reopen",
-      "access": "write",
-      "params": [],
-      "help": {
-        "topic": "survey-reopen",
-        "text": {
-          "en": "Open a closed survey again. Not for an anonymous one: its answers were released.",
-          "de": "Öffnet eine geschlossene Umfrage wieder. Nicht bei einer anonymen: Ihre Antworten sind freigegeben."
-        }
-      }
+      "object": "Survey"
     },
     {
-      "capability": "survey.archive",
-      "object": "Survey",
+      "access": "write",
       "activity": "Update",
       "call": "FormSource.invoke",
-      "label": "survey.cmd.survey-archive",
-      "access": "write",
-      "params": [],
+      "capability": "survey.archive",
       "help": {
-        "topic": "survey-archive",
-        "text": {
-          "en": "Archive a closed survey.",
-          "de": "Legt eine geschlossene Umfrage ins Archiv."
-        }
-      }
+        "text": "survey.help.archive",
+        "topic": "survey-archive"
+      },
+      "label": "survey.cmd.survey-archive",
+      "object": "Survey"
     },
     {
-      "capability": "survey.delete",
-      "object": "Survey",
+      "access": "delete",
       "activity": "Delete",
       "call": "FormSource.invoke",
-      "label": "survey.cmd.survey-delete",
-      "access": "delete",
-      "params": [],
+      "capability": "survey.delete",
       "help": {
-        "topic": "survey-delete",
-        "text": {
-          "en": "Move a survey to the trash.",
-          "de": "Legt eine Umfrage in den Papierkorb."
-        }
+        "text": "survey.help.delete",
+        "topic": "survey-delete"
       },
+      "label": "survey.cmd.survey-delete",
+      "object": "Survey",
       "revert": "survey.restore"
     },
     {
-      "capability": "survey.restore",
-      "object": "Survey",
+      "access": "write",
       "activity": "Update",
       "call": "FormSource.invoke",
-      "label": "survey.cmd.survey-restore",
-      "access": "write",
-      "params": [],
+      "capability": "survey.restore",
       "help": {
-        "topic": "survey-restore",
-        "text": {
-          "en": "Bring a survey back from the trash.",
-          "de": "Holt eine Umfrage aus dem Papierkorb zurück."
-        }
-      }
+        "text": "survey.help.restore",
+        "topic": "survey-restore"
+      },
+      "label": "survey.cmd.survey-restore",
+      "object": "Survey"
     },
     {
-      "capability": "survey.purge",
-      "object": "Survey",
+      "access": "delete",
       "activity": "Delete",
       "call": "FormSource.invoke",
+      "capability": "survey.purge",
+      "help": {
+        "text": "survey.help.purge",
+        "topic": "survey-purge"
+      },
       "label": "survey.cmd.survey-purge",
-      "access": "delete",
-      "params": [],
-      "help": {
-        "topic": "survey-purge",
-        "text": {
-          "en": "Delete a trashed survey for good.",
-          "de": "Löscht eine Umfrage aus dem Papierkorb endgültig."
-        }
-      }
+      "object": "Survey"
     },
     {
+      "access": "write",
+      "activity": "Update",
+      "call": "FormSource.invoke",
       "capability": "survey.invite",
-      "object": "Survey",
-      "activity": "Update",
-      "call": "FormSource.invoke",
+      "help": {
+        "text": "survey.help.invite",
+        "topic": "survey-invite"
+      },
       "label": "survey.cmd.survey-invite",
-      "access": "write",
+      "object": "Survey",
       "params": [
         {
-          "path": "person.<n>",
-          "type": "text",
           "label": "survey.param.person",
-          "required": true
+          "path": "person.<n>",
+          "required": true,
+          "type": "text"
         }
-      ],
-      "help": {
-        "topic": "survey-invite",
-        "text": {
-          "en": "Invite people to an open survey. A way with tokens sends each person their own.",
-          "de": "Lädt Menschen zu einer offenen Umfrage ein. Ein Weg mit Marken schickt jeder Person ihre eigene."
-        }
-      }
+      ]
     },
     {
+      "access": "write",
+      "activity": "Update",
+      "call": "FormSource.invoke",
       "capability": "survey.widen",
-      "object": "Survey",
-      "activity": "Update",
-      "call": "FormSource.invoke",
-      "label": "survey.cmd.survey-widen",
-      "access": "write",
-      "params": [],
       "help": {
-        "topic": "survey-widen",
-        "text": {
-          "en": "Let more people answer. Not possible yet: the command is refused.",
-          "de": "Lässt mehr Menschen antworten. Noch nicht möglich: Der Befehl wird abgelehnt."
-        }
-      }
+        "text": "survey.help.widen",
+        "topic": "survey-widen"
+      },
+      "label": "survey.cmd.survey-widen",
+      "object": "Survey"
     },
     {
-      "capability": "survey.allow-ai",
-      "object": "Survey",
+      "access": "write",
       "activity": "Update",
       "call": "FormSource.invoke",
+      "capability": "survey.allow-ai",
+      "help": {
+        "text": "survey.help.allow-ai",
+        "topic": "survey-allow-ai"
+      },
       "label": "survey.cmd.survey-allow-ai",
-      "access": "write",
+      "object": "Survey",
       "params": [
         {
-          "path": "allowed",
-          "type": "text",
           "label": "survey.param.allowed",
-          "required": true
+          "path": "allowed",
+          "required": true,
+          "type": "text"
         }
-      ],
-      "help": {
-        "topic": "survey-allow-ai",
-        "text": {
-          "en": "Allow AIs to answer (yes or no). Only a person can do this.",
-          "de": "Erlaubt KI zu antworten (yes oder no). Das kann nur ein Mensch."
-        }
-      }
+      ]
     },
     {
-      "capability": "survey.response.submit",
-      "object": "Survey",
+      "access": "write",
       "activity": "Create",
       "call": "FormSource.invoke",
+      "capability": "survey.response.submit",
+      "help": {
+        "text": "survey.help.response-submit",
+        "topic": "response-submit"
+      },
       "label": "survey.cmd.response-submit",
-      "access": "write",
+      "object": "Survey",
       "params": [
         {
-          "path": "answer.<question>.<n>.<part>",
-          "type": "text",
           "label": "survey.param.answer",
-          "required": false
+          "path": "answer.<question>.<n>.<part>",
+          "required": false,
+          "type": "text"
         },
         {
-          "path": "token",
-          "type": "text",
           "label": "survey.param.token",
-          "required": false
+          "path": "token",
+          "required": false,
+          "type": "text"
         }
-      ],
-      "help": {
-        "topic": "response-submit",
-        "text": {
-          "en": "Hand in your answers.",
-          "de": "Gibt deine Antworten ab."
-        }
-      }
+      ]
     },
     {
-      "capability": "survey.response.save",
-      "object": "Survey",
+      "access": "write",
       "activity": "Update",
       "call": "FormSource.invoke",
+      "capability": "survey.response.save",
+      "help": {
+        "text": "survey.help.response-save",
+        "topic": "response-save"
+      },
       "label": "survey.cmd.response-save",
-      "access": "write",
+      "object": "Survey",
       "params": [
         {
-          "path": "answer.<question>.<n>.<part>",
-          "type": "text",
           "label": "survey.param.answer",
-          "required": false
+          "path": "answer.<question>.<n>.<part>",
+          "required": false,
+          "type": "text"
         }
-      ],
-      "help": {
-        "topic": "response-save",
-        "text": {
-          "en": "Keep a draft of your answers (named surveys only).",
-          "de": "Speichert einen Entwurf deiner Antworten (nur namentliche Umfragen)."
-        }
-      }
+      ]
     }
-  ]
+  ],
+  "contract": "survey",
+  "contract_version": "0.1.0",
+  "form_source_level": 2,
+  "generated": "by `fs-blueprint commands` from commands.toml: do not edit",
+  "module": "survey",
+  "requires": [
+    {
+      "at_least": "0.5.0",
+      "module": "person",
+      "required": true
+    }
+  ],
+  "scope": "own-contract",
+  "version": "0.0.2"
 }
