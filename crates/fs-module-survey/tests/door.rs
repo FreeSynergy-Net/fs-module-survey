@@ -185,7 +185,11 @@ fn create_for_all_the_rest_for_the_creator() {
         assert!(!may(&boss, command, None), "{command}");
     }
     // Decision A, first row: a sender who is not the creator reaches the door.
-    for command in [SUBMIT, "surveys.response.save", "surveys.response.voluntary"] {
+    for command in [
+        SUBMIT,
+        "surveys.response.save",
+        "surveys.response.voluntary",
+    ] {
         assert!(may(&other, command, Some("s")), "{command}");
     }
     assert!(may(&boss, "surveys.allow-ai", Some("s")));

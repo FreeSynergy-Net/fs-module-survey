@@ -55,7 +55,9 @@ async fn a_nested_condition_is_stored_as_rows_and_the_door_follows_it() {
     let missing = missing.unwrap_err();
     assert_eq!(missing.detail(), "required-question-not-answered");
     let all = [june, sun, x];
-    fx.run(2, "surveys.response.submit", &s, &all).await.unwrap();
+    fx.run(2, "surveys.response.submit", &s, &all)
+        .await
+        .unwrap();
     fx.run(3, "surveys.response.submit", &s, &[june, no])
         .await
         .unwrap();

@@ -59,7 +59,10 @@ impl Fx {
 
     async fn survey(&self, way: &str) -> String {
         let args = [("name", "Summer"), ("way", way)];
-        self.run("surveys.create", None, &args).await.unwrap().record
+        self.run("surveys.create", None, &args)
+            .await
+            .unwrap()
+            .record
     }
 }
 
@@ -111,7 +114,11 @@ async fn a_survey_is_designed_published_and_closed() {
         .await
         .unwrap();
     fx.run("surveys.publish", on, &[]).await.unwrap();
-    assert!(fx.run("surveys.update", on, &[("name", "x")]).await.is_err());
+    assert!(
+        fx.run("surveys.update", on, &[("name", "x")])
+            .await
+            .is_err()
+    );
     assert!(fx.run("surveys.question.add", on, &PICK).await.is_err());
     for step in [
         "surveys.close",
@@ -152,7 +159,11 @@ async fn trash_restore_purge() {
         "not in the trash"
     );
     fx.run("surveys.delete", on, &[]).await.unwrap();
-    assert!(fx.run("surveys.update", on, &[("name", "x")]).await.is_err());
+    assert!(
+        fx.run("surveys.update", on, &[("name", "x")])
+            .await
+            .is_err()
+    );
     fx.run("surveys.restore", on, &[]).await.unwrap();
     fx.run("surveys.delete", on, &[]).await.unwrap();
     fx.run("surveys.purge", on, &[]).await.unwrap();
