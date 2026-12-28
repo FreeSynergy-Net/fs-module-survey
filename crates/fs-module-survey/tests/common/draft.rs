@@ -9,7 +9,7 @@ pub const ROWS: &str = "SELECT COUNT(*) FROM survey_condition";
 /// A draft with a pick (options `a`, `b`) and a required text: `(survey, pick, text)`, the questions as bare ids.
 pub async fn draft(fx: &Fx) -> (String, String, String) {
     let args = [("name", "Summer"), ("way", "named")];
-    let made = fx.run_as(BOSS, Actor::Person, "survey.create", None, &args);
+    let made = fx.run_as(BOSS, Actor::Person, "surveys.create", None, &args);
     let s = made.await.unwrap().record;
     let pick = [
         ("kind", "single-choice"),
@@ -27,7 +27,7 @@ pub async fn draft(fx: &Fx) -> (String, String, String) {
 
 /// One more question; its bare id.
 pub async fn add(fx: &Fx, survey: &str, question: &[(&str, &str)]) -> String {
-    let made = fx.run(BOSS, "survey.question.add", survey, question).await;
+    let made = fx.run(BOSS, "surveys.question.add", survey, question).await;
     made.unwrap()
         .record
         .trim_start_matches("urn:uuid:")
@@ -35,6 +35,6 @@ pub async fn add(fx: &Fx, survey: &str, question: &[(&str, &str)]) -> String {
 }
 
 pub async fn set(fx: &Fx, question: &str, args: &[(&str, &str)]) -> Result<(), String> {
-    let done = fx.run(BOSS, "survey.logic.set", question, args).await;
+    let done = fx.run(BOSS, "surveys.logic.set", question, args).await;
     done.map(drop).map_err(|r| r.detail().to_owned())
 }

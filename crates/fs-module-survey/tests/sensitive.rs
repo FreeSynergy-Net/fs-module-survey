@@ -18,7 +18,7 @@ async fn draft(fx: &Fx) -> String {
     let made = fx.run_as(
         BOSS,
         fs_interfaces::module::Actor::Person,
-        "survey.create",
+        "surveys.create",
         None,
         &args,
     );
@@ -30,13 +30,13 @@ async fn an_unencrypted_store_refuses_a_sensitive_category_and_changes_nothing()
     let fx = Fx::new().await;
     let s = draft(&fx).await;
     let said = fx
-        .run(BOSS, "survey.classify", &s, &[("category.1", HEALTH)])
+        .run(BOSS, "surveys.classify", &s, &[("category.1", HEALTH)])
         .await;
     assert_eq!(said.unwrap_err().detail(), "encryption-required");
     assert_eq!(fx.count(CATEGORIES).await, 0);
     // one sensitive among several refuses all of them
     let mixed = [("category.1", "club"), ("category.2", HEALTH)];
-    assert!(fx.run(BOSS, "survey.classify", &s, &mixed).await.is_err());
+    assert!(fx.run(BOSS, "surveys.classify", &s, &mixed).await.is_err());
     assert_eq!(fx.count(CATEGORIES).await, 0);
 }
 
@@ -57,7 +57,7 @@ async fn other_spellings_of_a_sensitive_name_are_refused_too() {
         "https://w3id.org/dpv#Health",
     ] {
         let said = fx
-            .run(BOSS, "survey.classify", &s, &[("category.1", spelling)])
+            .run(BOSS, "surveys.classify", &s, &[("category.1", spelling)])
             .await;
         assert_eq!(
             said.unwrap_err().detail(),
@@ -72,7 +72,7 @@ async fn other_spellings_of_a_sensitive_name_are_refused_too() {
 async fn a_category_that_is_not_sensitive_needs_no_encryption() {
     let fx = Fx::new().await;
     let s = draft(&fx).await;
-    fx.run(BOSS, "survey.classify", &s, &[("category.1", "club")])
+    fx.run(BOSS, "surveys.classify", &s, &[("category.1", "club")])
         .await
         .unwrap();
     assert_eq!(fx.count(CATEGORIES).await, 1);
@@ -90,14 +90,14 @@ async fn an_encrypted_store_takes_the_sensitive_category_and_reclassifying_repla
     assert_eq!(store.encryption(), Encryption::Key);
     let fx = Fx::on(store);
     let s = draft(&fx).await;
-    fx.run(BOSS, "survey.classify", &s, &[("category.1", HEALTH)])
+    fx.run(BOSS, "surveys.classify", &s, &[("category.1", HEALTH)])
         .await
         .unwrap();
     let health = "SELECT COUNT(*) FROM survey_category WHERE category = 'pd:Health'";
     assert_eq!(fx.count(health).await, 1);
     fx.run(
         BOSS,
-        "survey.classify",
+        "surveys.classify",
         &s,
         &[("category.1", "pd:Religion")],
     )

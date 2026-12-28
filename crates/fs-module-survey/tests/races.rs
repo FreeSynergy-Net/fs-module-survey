@@ -11,7 +11,7 @@ mod common;
 use common::{BOSS, Fx, person};
 use fs_module_survey::way::Class;
 
-const SUBMIT: &str = "survey.response.submit";
+const SUBMIT: &str = "surveys.response.submit";
 
 /// A token is spent by exactly one of two answers sent at once; the box holds one answer.
 #[tokio::test]
@@ -19,7 +19,7 @@ async fn one_token_one_answer_when_sent_twice_at_once() {
     let fx = Fx::new().await;
     let (s, f) = fx.open("anonymous-once", &[]).await;
     let who = person(2);
-    fx.run(BOSS, "survey.invite", &s, &[("person.1", &who)])
+    fx.run(BOSS, "surveys.invite", &s, &[("person.1", &who)])
         .await
         .unwrap();
     let (_, token) = fx.post.0.lock().unwrap()[0].clone();
@@ -54,7 +54,7 @@ async fn an_answer_and_a_close_at_the_same_moment_agree() {
     let args = [(f.as_str(), "x")];
     let (answer, closed) = tokio::join!(
         fx.run(2, SUBMIT, &s, &args),
-        fx.run(BOSS, "survey.close", &s, &[])
+        fx.run(BOSS, "surveys.close", &s, &[])
     );
     closed.unwrap();
     let kept = fx.waiting(&s, Class::Person).await + fx.out(&s, Class::Person).await.len();

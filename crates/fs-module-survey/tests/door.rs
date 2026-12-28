@@ -16,7 +16,7 @@ use fs_module_survey::way::{Class, IssuedTokens, Shown, Token, TokenHash, standa
 use fs_types::Utc;
 
 /// The key of the answering command.
-const SUBMIT: &str = "survey.response.submit";
+const SUBMIT: &str = "surveys.response.submit";
 
 struct Any;
 impl IssuedTokens for Any {
@@ -59,7 +59,7 @@ async fn a_token_works_once() {
     assert!(fx.submit(2, &s, &f, "no token").await.is_err());
     let who = person(2);
     let said = fx
-        .run(BOSS, "survey.invite", &s, &[("person.1", &who)])
+        .run(BOSS, "surveys.invite", &s, &[("person.1", &who)])
         .await
         .unwrap();
     let (to, token) = fx.post.0.lock().unwrap()[0].clone();
@@ -87,14 +87,14 @@ async fn ai_only_with_permission() {
 
     let (s, f) = fx.open("anonymous-once", &[]).await;
     let allow = [("allowed", "yes")];
-    let by_bot = fx.run_as(BOSS, Actor::Bot, "survey.allow-ai", Some(&s), &allow);
+    let by_bot = fx.run_as(BOSS, Actor::Bot, "surveys.allow-ai", Some(&s), &allow);
     assert!(by_bot.await.is_err());
-    fx.run(BOSS, "survey.allow-ai", &s, &allow).await.unwrap();
+    fx.run(BOSS, "surveys.allow-ai", &s, &allow).await.unwrap();
     let ai = person(AI);
-    fx.run(BOSS, "survey.invite", &s, &[("person.1", &ai)])
+    fx.run(BOSS, "surveys.invite", &s, &[("person.1", &ai)])
         .await
         .unwrap();
-    fx.run(BOSS, "survey.allow-ai", &s, &[("allowed", "no")])
+    fx.run(BOSS, "surveys.allow-ai", &s, &[("allowed", "no")])
         .await
         .unwrap();
     let token = fx.post.0.lock().unwrap()[0].1.clone();
@@ -117,24 +117,24 @@ async fn admits_and_locks() {
     let said = fx.submit(2, &s, &f, "x").await.unwrap_err();
     assert_eq!(said.detail(), "not-admitted");
     let who = person(2);
-    fx.run(BOSS, "survey.invite", &s, &[("person.1", &who)])
+    fx.run(BOSS, "surveys.invite", &s, &[("person.1", &who)])
         .await
         .unwrap();
-    fx.run(2, "survey.response.save", &s, &[(&f, "draft")])
+    fx.run(2, "surveys.response.save", &s, &[(&f, "draft")])
         .await
         .unwrap();
     fx.submit(2, &s, &f, "x").await.unwrap();
     fx.submit(2, &s, &f, "again").await.unwrap();
     assert_eq!(fx.count("SELECT COUNT(*) FROM survey_response").await, 1);
-    let said = fx.run(BOSS, "survey.widen", &s, &[]).await.unwrap_err();
+    let said = fx.run(BOSS, "surveys.widen", &s, &[]).await.unwrap_err();
     assert_eq!(said.detail(), "admits-locked");
     let yes = [("allowed", "yes")];
-    let said = fx.run(BOSS, "survey.allow-ai", &s, &yes);
+    let said = fx.run(BOSS, "surveys.allow-ai", &s, &yes);
     assert_eq!(said.await.unwrap_err().detail(), "ai-locked");
-    fx.run(BOSS, "survey.close", &s, &[]).await.unwrap();
+    fx.run(BOSS, "surveys.close", &s, &[]).await.unwrap();
     assert!(fx.submit(2, &s, &f, "late").await.is_err());
-    fx.run(BOSS, "survey.delete", &s, &[]).await.unwrap();
-    fx.run(BOSS, "survey.purge", &s, &[]).await.unwrap();
+    fx.run(BOSS, "surveys.delete", &s, &[]).await.unwrap();
+    fx.run(BOSS, "surveys.purge", &s, &[]).await.unwrap();
     for table in ["survey_response", "survey_answer_mark", "survey_invited"] {
         let sql = format!("SELECT COUNT(*) FROM {table}");
         assert_eq!(fx.count(&sql).await, 0, "{table}");
@@ -150,7 +150,7 @@ async fn no_ports_fails_closed() {
     assert!(fx.submit(2, &s, &f, "x").await.is_err());
     let who = person(2);
     let args = [("person.1", who.as_str())];
-    let invite = fx.run(BOSS, "survey.invite", &s, &args);
+    let invite = fx.run(BOSS, "surveys.invite", &s, &args);
     assert!(invite.await.is_err());
     assert_eq!(fx.count("SELECT COUNT(*) FROM survey_invited").await, 0);
 }
@@ -172,12 +172,12 @@ fn create_for_all_the_rest_for_the_creator() {
         )
     };
     let (boss, other) = (context(BOSS, Actor::Person), context(2, Actor::Person));
-    assert!(may(&other, "survey.create", None));
+    assert!(may(&other, "surveys.create", None));
     for command in [
-        "survey.update",
-        "survey.invite",
-        "survey.widen",
-        "survey.response.other",
+        "surveys.update",
+        "surveys.invite",
+        "surveys.widen",
+        "surveys.response.other",
     ] {
         assert!(may(&boss, command, Some("s")), "{command}");
         assert!(!may(&other, command, Some("s")), "{command}");
@@ -185,14 +185,14 @@ fn create_for_all_the_rest_for_the_creator() {
         assert!(!may(&boss, command, None), "{command}");
     }
     // Decision A, first row: a sender who is not the creator reaches the door.
-    for command in [SUBMIT, "survey.response.save", "survey.response.voluntary"] {
+    for command in [SUBMIT, "surveys.response.save", "surveys.response.voluntary"] {
         assert!(may(&other, command, Some("s")), "{command}");
     }
-    assert!(may(&boss, "survey.allow-ai", Some("s")));
+    assert!(may(&boss, "surveys.allow-ai", Some("s")));
     let bot = context(BOSS, Actor::Bot);
-    assert!(!may(&bot, "survey.allow-ai", Some("s")));
+    assert!(!may(&bot, "surveys.allow-ai", Some("s")));
     // A run on the creator's own context is not the creator in person.
-    assert!(!may(&in_a_run(BOSS), "survey.allow-ai", Some("s")));
+    assert!(!may(&in_a_run(BOSS), "surveys.allow-ai", Some("s")));
     assert!(rules.hidden(&other, "s", "name").is_some());
 }
 
@@ -205,7 +205,7 @@ fn in_a_run(n: u8) -> Context {
 async fn the_door_refuses_the_uninvited() {
     let fx = Fx::new().await;
     let (s, f) = fx.open("named", &[("admits", "survey.invited")]).await;
-    for command in [SUBMIT, "survey.response.save"] {
+    for command in [SUBMIT, "surveys.response.save"] {
         let said = fx.run(2, command, &s, &[(&f, "x")]).await.unwrap_err();
         assert_eq!(said.detail(), "not-admitted", "{command}");
     }
@@ -218,7 +218,7 @@ async fn allow_ai_is_refused_in_a_run() {
     let (s, _) = fx.open("named", &[]).await;
     for allowed in ["yes", "no"] {
         let args = [("allowed", allowed)];
-        let said = fx.send(in_a_run(BOSS), "survey.allow-ai", Some(&s), &args);
+        let said = fx.send(in_a_run(BOSS), "surveys.allow-ai", Some(&s), &args);
         assert_eq!(
             said.await.unwrap_err().detail(),
             "not-a-person",
@@ -239,14 +239,14 @@ async fn a_run_answers_as_an_ai() {
     assert_eq!(by_run().await.unwrap_err().detail(), "ai-not-allowed");
     fx.submit(2, &s, &f, "x").await.unwrap();
     let yes = [("allowed", "yes")];
-    fx.run(BOSS, "survey.allow-ai", &s, &yes).await.unwrap();
+    fx.run(BOSS, "surveys.allow-ai", &s, &yes).await.unwrap();
     by_run().await.unwrap();
     assert_eq!(fx.waiting(&s, Class::Person).await, 1);
     assert_eq!(fx.waiting(&s, Class::Ai).await, 1);
 
     // `named` keeps the person, in the AI class.
     let (s, f) = fx.open("named", &[]).await;
-    fx.run(BOSS, "survey.allow-ai", &s, &yes).await.unwrap();
+    fx.run(BOSS, "surveys.allow-ai", &s, &yes).await.unwrap();
     let args = [(f.as_str(), "x")];
     let said = fx.send(in_a_run(2), SUBMIT, Some(&s), &args);
     said.await.unwrap();
@@ -260,7 +260,7 @@ async fn a_run_answers_as_an_ai() {
     // A token issued to a person does not make a run one.
     let (s, f) = fx.open("anonymous-once", &[]).await;
     let who = person(2);
-    fx.run(BOSS, "survey.invite", &s, &[("person.1", &who)])
+    fx.run(BOSS, "surveys.invite", &s, &[("person.1", &who)])
         .await
         .unwrap();
     let token = fx.post.0.lock().unwrap()[0].1.clone();
@@ -274,10 +274,10 @@ async fn a_run_answers_as_an_ai() {
 async fn the_door_does_not_say_which_surveys_exist() {
     let fx = Fx::new().await;
     let args = [("name", "n"), ("way", "named")];
-    let draft = fx.run_as(BOSS, Actor::Person, "survey.create", None, &args);
+    let draft = fx.run_as(BOSS, Actor::Person, "surveys.create", None, &args);
     let draft = draft.await.unwrap().record;
     let (trashed, _) = fx.open("named", &[]).await;
-    fx.run(BOSS, "survey.delete", &trashed, &[]).await.unwrap();
+    fx.run(BOSS, "surveys.delete", &trashed, &[]).await.unwrap();
     let unknown = "urn:uuid:0190a000-0000-7000-8000-0000000000ff";
     let said = |s: String| {
         let fx = &fx;

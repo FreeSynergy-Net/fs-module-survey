@@ -5,46 +5,46 @@
       "access": "write",
       "activity": "Create",
       "call": "FormSource.invoke",
-      "capability": "survey.create",
+      "capability": "surveys.create",
       "help": {
-        "text": "survey.help.create",
+        "text": "surveys.help.create",
         "topic": "survey-create"
       },
-      "label": "survey.cmd.survey-create",
+      "label": "surveys.cmd.survey-create",
       "object": "Survey",
       "params": [
         {
-          "label": "survey.param.name",
+          "label": "surveys.param.name",
           "path": "name",
           "required": true,
           "type": "text"
         },
         {
-          "label": "survey.param.way",
+          "label": "surveys.param.way",
           "path": "way",
           "required": true,
           "type": "text"
         },
         {
-          "label": "survey.param.min_group",
+          "label": "surveys.param.min_group",
           "path": "min_group",
           "required": false,
           "type": "number"
         },
         {
-          "label": "survey.param.admits",
+          "label": "surveys.param.admits",
           "path": "admits",
           "required": false,
           "type": "text"
         },
         {
-          "label": "survey.param.ai_locked",
+          "label": "surveys.param.ai_locked",
           "path": "ai_locked",
           "required": false,
           "type": "text"
         },
         {
-          "label": "survey.param.admits_locked",
+          "label": "surveys.param.admits_locked",
           "path": "admits_locked",
           "required": false,
           "type": "text"
@@ -55,34 +55,34 @@
       "access": "write",
       "activity": "Update",
       "call": "FormSource.invoke",
-      "capability": "survey.update",
+      "capability": "surveys.update",
       "help": {
-        "text": "survey.help.update",
+        "text": "surveys.help.update",
         "topic": "survey-update"
       },
-      "label": "survey.cmd.survey-update",
+      "label": "surveys.cmd.survey-update",
       "object": "Survey",
       "params": [
         {
-          "label": "survey.param.name",
+          "label": "surveys.param.name",
           "path": "name",
           "required": false,
           "type": "text"
         },
         {
-          "label": "survey.param.way",
+          "label": "surveys.param.way",
           "path": "way",
           "required": false,
           "type": "text"
         },
         {
-          "label": "survey.param.min_group",
+          "label": "surveys.param.min_group",
           "path": "min_group",
           "required": false,
           "type": "number"
         },
         {
-          "label": "survey.param.admits",
+          "label": "surveys.param.admits",
           "path": "admits",
           "required": false,
           "type": "text"
@@ -93,16 +93,16 @@
       "access": "write",
       "activity": "Update",
       "call": "FormSource.invoke",
-      "capability": "survey.classify",
+      "capability": "surveys.classify",
       "help": {
-        "text": "survey.help.classify",
+        "text": "surveys.help.classify",
         "topic": "survey-classify"
       },
-      "label": "survey.cmd.survey-classify",
+      "label": "surveys.cmd.survey-classify",
       "object": "Survey",
       "params": [
         {
-          "label": "survey.param.category",
+          "label": "surveys.param.category",
           "path": "category.<n>",
           "required": false,
           "type": "text"
@@ -113,52 +113,52 @@
       "access": "write",
       "activity": "Add",
       "call": "FormSource.invoke",
-      "capability": "survey.question.add",
+      "capability": "surveys.question.add",
       "help": {
-        "text": "survey.help.question-add",
+        "text": "surveys.help.question-add",
         "topic": "question-add"
       },
-      "label": "survey.cmd.question-add",
+      "label": "surveys.cmd.question-add",
       "object": "Survey",
       "params": [
         {
-          "label": "survey.param.kind",
+          "label": "surveys.param.kind",
           "path": "kind",
           "required": true,
           "type": "text"
         },
         {
-          "label": "survey.param.title",
+          "label": "surveys.param.title",
           "path": "title",
           "required": false,
           "type": "text"
         },
         {
-          "label": "survey.param.required",
+          "label": "surveys.param.required",
           "path": "required",
           "required": false,
           "type": "bool"
         },
         {
-          "label": "survey.param.min",
+          "label": "surveys.param.min",
           "path": "min",
           "required": false,
           "type": "number"
         },
         {
-          "label": "survey.param.max",
+          "label": "surveys.param.max",
           "path": "max",
           "required": false,
           "type": "number"
         },
         {
-          "label": "survey.param.option.id",
+          "label": "surveys.param.option.id",
           "path": "option.<n>.id",
           "required": false,
           "type": "text"
         },
         {
-          "label": "survey.param.option.label",
+          "label": "surveys.param.option.label",
           "path": "option.<n>.label",
           "required": false,
           "type": "text"
@@ -169,46 +169,46 @@
       "access": "write",
       "activity": "Update",
       "call": "FormSource.invoke",
-      "capability": "survey.question.update",
+      "capability": "surveys.question.update",
       "help": {
-        "text": "survey.help.question-update",
+        "text": "surveys.help.question-update",
         "topic": "question-update"
       },
-      "label": "survey.cmd.question-update",
+      "label": "surveys.cmd.question-update",
       "object": "Survey",
       "params": [
         {
-          "label": "survey.param.title",
+          "label": "surveys.param.title",
           "path": "title",
           "required": false,
           "type": "text"
         },
         {
-          "label": "survey.param.required",
+          "label": "surveys.param.required",
           "path": "required",
           "required": false,
           "type": "bool"
         },
         {
-          "label": "survey.param.min",
+          "label": "surveys.param.min",
           "path": "min",
           "required": false,
           "type": "number"
         },
         {
-          "label": "survey.param.max",
+          "label": "surveys.param.max",
           "path": "max",
           "required": false,
           "type": "number"
         },
         {
-          "label": "survey.param.option.id",
+          "label": "surveys.param.option.id",
           "path": "option.<n>.id",
           "required": false,
           "type": "text"
         },
         {
-          "label": "survey.param.option.label",
+          "label": "surveys.param.option.label",
           "path": "option.<n>.label",
           "required": false,
           "type": "text"
@@ -219,16 +219,16 @@
       "access": "write",
       "activity": "Update",
       "call": "FormSource.invoke",
-      "capability": "survey.question.move",
+      "capability": "surveys.question.move",
       "help": {
-        "text": "survey.help.question-move",
+        "text": "surveys.help.question-move",
         "topic": "question-move"
       },
-      "label": "survey.cmd.question-move",
+      "label": "surveys.cmd.question-move",
       "object": "Survey",
       "params": [
         {
-          "label": "survey.param.position",
+          "label": "surveys.param.position",
           "path": "position",
           "required": true,
           "type": "number"
@@ -239,28 +239,28 @@
       "access": "delete",
       "activity": "Remove",
       "call": "FormSource.invoke",
-      "capability": "survey.question.remove",
+      "capability": "surveys.question.remove",
       "help": {
-        "text": "survey.help.question-remove",
+        "text": "surveys.help.question-remove",
         "topic": "question-remove"
       },
-      "label": "survey.cmd.question-remove",
+      "label": "surveys.cmd.question-remove",
       "object": "Survey"
     },
     {
       "access": "write",
       "activity": "Update",
       "call": "FormSource.invoke",
-      "capability": "survey.logic.set",
+      "capability": "surveys.logic.set",
       "help": {
-        "text": "survey.help.logic-set",
+        "text": "surveys.help.logic-set",
         "topic": "logic-set"
       },
-      "label": "survey.cmd.logic-set",
+      "label": "surveys.cmd.logic-set",
       "object": "Survey",
       "params": [
         {
-          "label": "survey.param.condition",
+          "label": "surveys.param.condition",
           "path": "condition.<path>",
           "required": false,
           "type": "text"
@@ -271,101 +271,101 @@
       "access": "write",
       "activity": "Update",
       "call": "FormSource.invoke",
-      "capability": "survey.publish",
+      "capability": "surveys.publish",
       "help": {
-        "text": "survey.help.publish",
+        "text": "surveys.help.publish",
         "topic": "survey-publish"
       },
-      "label": "survey.cmd.survey-publish",
+      "label": "surveys.cmd.survey-publish",
       "object": "Survey"
     },
     {
       "access": "write",
       "activity": "Update",
       "call": "FormSource.invoke",
-      "capability": "survey.close",
+      "capability": "surveys.close",
       "help": {
-        "text": "survey.help.close",
+        "text": "surveys.help.close",
         "topic": "survey-close"
       },
-      "label": "survey.cmd.survey-close",
+      "label": "surveys.cmd.survey-close",
       "object": "Survey"
     },
     {
       "access": "write",
       "activity": "Update",
       "call": "FormSource.invoke",
-      "capability": "survey.reopen",
+      "capability": "surveys.reopen",
       "help": {
-        "text": "survey.help.reopen",
+        "text": "surveys.help.reopen",
         "topic": "survey-reopen"
       },
-      "label": "survey.cmd.survey-reopen",
+      "label": "surveys.cmd.survey-reopen",
       "object": "Survey"
     },
     {
       "access": "write",
       "activity": "Update",
       "call": "FormSource.invoke",
-      "capability": "survey.archive",
+      "capability": "surveys.archive",
       "help": {
-        "text": "survey.help.archive",
+        "text": "surveys.help.archive",
         "topic": "survey-archive"
       },
-      "label": "survey.cmd.survey-archive",
+      "label": "surveys.cmd.survey-archive",
       "object": "Survey"
     },
     {
       "access": "delete",
       "activity": "Delete",
       "call": "FormSource.invoke",
-      "capability": "survey.delete",
+      "capability": "surveys.delete",
       "help": {
-        "text": "survey.help.delete",
+        "text": "surveys.help.delete",
         "topic": "survey-delete"
       },
-      "label": "survey.cmd.survey-delete",
+      "label": "surveys.cmd.survey-delete",
       "object": "Survey",
-      "revert": "survey.restore"
+      "revert": "surveys.restore"
     },
     {
       "access": "write",
       "activity": "Update",
       "call": "FormSource.invoke",
-      "capability": "survey.restore",
+      "capability": "surveys.restore",
       "help": {
-        "text": "survey.help.restore",
+        "text": "surveys.help.restore",
         "topic": "survey-restore"
       },
-      "label": "survey.cmd.survey-restore",
+      "label": "surveys.cmd.survey-restore",
       "object": "Survey"
     },
     {
       "access": "delete",
       "activity": "Delete",
       "call": "FormSource.invoke",
-      "capability": "survey.purge",
+      "capability": "surveys.purge",
       "help": {
-        "text": "survey.help.purge",
+        "text": "surveys.help.purge",
         "topic": "survey-purge"
       },
-      "label": "survey.cmd.survey-purge",
+      "label": "surveys.cmd.survey-purge",
       "object": "Survey"
     },
     {
       "access": "write",
       "activity": "Update",
       "call": "FormSource.invoke",
-      "capability": "survey.invite",
+      "capability": "surveys.invite",
       "help": {
-        "text": "survey.help.invite",
+        "text": "surveys.help.invite",
         "topic": "survey-invite"
       },
-      "label": "survey.cmd.survey-invite",
+      "label": "surveys.cmd.survey-invite",
       "object": "Survey",
       "params": [
         {
-          "label": "survey.param.person",
+          "label": "surveys.param.person",
           "path": "person.<n>",
           "required": true,
           "type": "text"
@@ -376,28 +376,28 @@
       "access": "write",
       "activity": "Update",
       "call": "FormSource.invoke",
-      "capability": "survey.widen",
+      "capability": "surveys.widen",
       "help": {
-        "text": "survey.help.widen",
+        "text": "surveys.help.widen",
         "topic": "survey-widen"
       },
-      "label": "survey.cmd.survey-widen",
+      "label": "surveys.cmd.survey-widen",
       "object": "Survey"
     },
     {
       "access": "write",
       "activity": "Update",
       "call": "FormSource.invoke",
-      "capability": "survey.allow-ai",
+      "capability": "surveys.allow-ai",
       "help": {
-        "text": "survey.help.allow-ai",
+        "text": "surveys.help.allow-ai",
         "topic": "survey-allow-ai"
       },
-      "label": "survey.cmd.survey-allow-ai",
+      "label": "surveys.cmd.survey-allow-ai",
       "object": "Survey",
       "params": [
         {
-          "label": "survey.param.allowed",
+          "label": "surveys.param.allowed",
           "path": "allowed",
           "required": true,
           "type": "text"
@@ -408,22 +408,22 @@
       "access": "write",
       "activity": "Create",
       "call": "FormSource.invoke",
-      "capability": "survey.response.submit",
+      "capability": "surveys.response.submit",
       "help": {
-        "text": "survey.help.response-submit",
+        "text": "surveys.help.response-submit",
         "topic": "response-submit"
       },
-      "label": "survey.cmd.response-submit",
+      "label": "surveys.cmd.response-submit",
       "object": "Survey",
       "params": [
         {
-          "label": "survey.param.answer",
+          "label": "surveys.param.answer",
           "path": "answer.<question>.<n>.<part>",
           "required": false,
           "type": "text"
         },
         {
-          "label": "survey.param.token",
+          "label": "surveys.param.token",
           "path": "token",
           "required": false,
           "type": "text"
@@ -434,16 +434,16 @@
       "access": "write",
       "activity": "Update",
       "call": "FormSource.invoke",
-      "capability": "survey.response.save",
+      "capability": "surveys.response.save",
       "help": {
-        "text": "survey.help.response-save",
+        "text": "surveys.help.response-save",
         "topic": "response-save"
       },
-      "label": "survey.cmd.response-save",
+      "label": "surveys.cmd.response-save",
       "object": "Survey",
       "params": [
         {
-          "label": "survey.param.answer",
+          "label": "surveys.param.answer",
           "path": "answer.<question>.<n>.<part>",
           "required": false,
           "type": "text"
@@ -451,11 +451,11 @@
       ]
     }
   ],
-  "contract": "survey",
+  "contract": "surveys",
   "contract_version": "0.1.0",
   "form_source_level": 2,
   "generated": "by `fs-blueprint commands` from commands.toml: do not edit",
-  "module": "survey",
+  "module": "surveys",
   "requires": [
     {
       "at_least": "0.5.0",

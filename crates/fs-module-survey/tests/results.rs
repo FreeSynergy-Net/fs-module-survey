@@ -47,7 +47,7 @@ async fn below_the_smallest_group_nothing_is_counted() {
     let (s, f) = fx.open("anonymous-open", &[]).await;
     fx.submit(2, &s, &f, "first").await.unwrap();
     fx.submit(3, &s, &f, "second").await.unwrap();
-    fx.run(BOSS, "survey.close", &s, &[]).await.unwrap();
+    fx.run(BOSS, "surveys.close", &s, &[]).await.unwrap();
     assert_eq!(fx.waiting(&s, Class::Person).await, 2);
     let rows = result(&fx, &s).await;
     assert_eq!(rows.len(), 1);
@@ -65,7 +65,7 @@ async fn the_group_is_in_the_totals_come() {
             .await
             .unwrap();
     }
-    fx.run(BOSS, "survey.close", &s, &[]).await.unwrap();
+    fx.run(BOSS, "surveys.close", &s, &[]).await.unwrap();
     let rows = result(&fx, &s).await;
     assert_eq!(rows.len(), 1);
     assert_eq!(of(&rows[0], "answers"), "3");

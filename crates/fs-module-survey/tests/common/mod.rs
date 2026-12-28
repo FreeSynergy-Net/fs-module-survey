@@ -113,22 +113,22 @@ impl Fx {
     pub async fn open(&self, way: &str, extra: &[(&str, &str)]) -> (String, String) {
         let mut args = vec![("name", "Summer"), ("way", way), ("min_group", "3")];
         args.extend_from_slice(extra);
-        let made = self.run_as(BOSS, Actor::Person, "survey.create", None, &args);
+        let made = self.run_as(BOSS, Actor::Person, "surveys.create", None, &args);
         let s = made.await.unwrap().record;
         let q = [("kind", "text"), ("title", "Why?")];
         let q = self
-            .run(BOSS, "survey.question.add", &s, &q)
+            .run(BOSS, "surveys.question.add", &s, &q)
             .await
             .unwrap()
             .record;
-        self.run(BOSS, "survey.publish", &s, &[]).await.unwrap();
+        self.run(BOSS, "surveys.publish", &s, &[]).await.unwrap();
         let q = q.trim_start_matches("urn:uuid:").to_owned();
         (s, format!("answer.{q}.1.text"))
     }
 
     pub async fn submit(&self, who: u8, s: &str, field: &str, text: &str) -> Result<(), Refusal> {
         let args = [(field, text)];
-        self.run(who, "survey.response.submit", s, &args)
+        self.run(who, "surveys.response.submit", s, &args)
             .await
             .map(drop)
     }

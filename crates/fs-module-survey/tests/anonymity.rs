@@ -21,14 +21,14 @@ async fn released_only_at_close_and_a_small_rest_stays() {
     assert_eq!(fx.waiting(&s, Class::Person).await, 3);
     // Reading twice changed nothing.
     assert_eq!(fx.out(&s, Class::Person).await.len(), 0);
-    fx.run(BOSS, "survey.close", &s, &[]).await.unwrap();
+    fx.run(BOSS, "surveys.close", &s, &[]).await.unwrap();
     assert_eq!(fx.out(&s, Class::Person).await.len(), 3);
 
     let (s, f) = fx.open("anonymous-open", &[]).await;
     for who in [5, 6] {
         fx.submit(who, &s, &f, "few").await.unwrap();
     }
-    fx.run(BOSS, "survey.close", &s, &[]).await.unwrap();
+    fx.run(BOSS, "surveys.close", &s, &[]).await.unwrap();
     assert_eq!(fx.out(&s, Class::Person).await.len(), 0);
     assert_eq!(fx.waiting(&s, Class::Person).await, 2);
 }
@@ -41,7 +41,7 @@ async fn widen_releases_nothing() {
     for who in [2, 3, 4] {
         fx.submit(who, &s, &f, "first").await.unwrap();
     }
-    let said = fx.run(BOSS, "survey.widen", &s, &[]).await.unwrap_err();
+    let said = fx.run(BOSS, "surveys.widen", &s, &[]).await.unwrap_err();
     assert_eq!(said.detail(), "nothing-to-widen");
     assert_eq!(fx.out(&s, Class::Person).await.len(), 0);
     assert_eq!(fx.waiting(&s, Class::Person).await, 3);
@@ -55,13 +55,13 @@ async fn a_survey_with_a_box_is_not_reopened() {
     let fx = Fx::new().await;
     for way in ["anonymous-open", "anonymous-once"] {
         let (s, _) = fx.open(way, &[]).await;
-        fx.run(BOSS, "survey.close", &s, &[]).await.unwrap();
-        let said = fx.run(BOSS, "survey.reopen", &s, &[]).await.unwrap_err();
+        fx.run(BOSS, "surveys.close", &s, &[]).await.unwrap();
+        let said = fx.run(BOSS, "surveys.reopen", &s, &[]).await.unwrap_err();
         assert_eq!(said.detail(), "box-was-released", "{way}");
     }
     let (s, f) = fx.open("named", &[]).await;
-    fx.run(BOSS, "survey.close", &s, &[]).await.unwrap();
-    fx.run(BOSS, "survey.reopen", &s, &[]).await.unwrap();
+    fx.run(BOSS, "surveys.close", &s, &[]).await.unwrap();
+    fx.run(BOSS, "surveys.reopen", &s, &[]).await.unwrap();
     fx.submit(2, &s, &f, "again").await.unwrap();
 }
 
@@ -105,7 +105,7 @@ async fn a_named_survey_never_releases() {
     for who in [2, 3, 4] {
         fx.submit(who, &s, &f, "yes").await.unwrap();
     }
-    fx.run(BOSS, "survey.close", &s, &[]).await.unwrap();
+    fx.run(BOSS, "surveys.close", &s, &[]).await.unwrap();
     assert_eq!(fx.out(&s, Class::Person).await.len(), 0);
     assert_eq!(fx.count("SELECT COUNT(*) FROM survey_box").await, 0);
     assert_eq!(fx.count("SELECT COUNT(*) FROM survey_response").await, 3);
@@ -116,26 +116,26 @@ async fn a_named_survey_never_releases() {
 async fn each_lane_is_counted_alone() {
     let fx = Fx::new().await;
     let (s, f) = fx.open("anonymous-open", &[]).await;
-    fx.run(BOSS, "survey.allow-ai", &s, &[("allowed", "yes")])
+    fx.run(BOSS, "surveys.allow-ai", &s, &[("allowed", "yes")])
         .await
         .unwrap();
     for who in [2, 3] {
         fx.submit(who, &s, &f, "person").await.unwrap();
     }
     fx.submit(AI, &s, &f, "machine").await.unwrap();
-    fx.run(BOSS, "survey.close", &s, &[]).await.unwrap();
+    fx.run(BOSS, "surveys.close", &s, &[]).await.unwrap();
     // Together they are three; neither lane is.
     assert_eq!(fx.out(&s, Class::Person).await.len(), 0);
     assert_eq!(fx.out(&s, Class::Ai).await.len(), 0);
 
     let (s, f) = fx.open("anonymous-open", &[]).await;
-    fx.run(BOSS, "survey.allow-ai", &s, &[("allowed", "yes")])
+    fx.run(BOSS, "surveys.allow-ai", &s, &[("allowed", "yes")])
         .await
         .unwrap();
     for who in [2, 3, 4, AI] {
         fx.submit(who, &s, &f, "x").await.unwrap();
     }
-    fx.run(BOSS, "survey.close", &s, &[]).await.unwrap();
+    fx.run(BOSS, "surveys.close", &s, &[]).await.unwrap();
     assert_eq!(fx.out(&s, Class::Person).await.len(), 3);
     assert_eq!(fx.out(&s, Class::Ai).await.len(), 0);
     assert_eq!(fx.waiting(&s, Class::Ai).await, 1);
@@ -149,12 +149,12 @@ async fn nothing_of_the_sender_is_written() {
         let (s, f) = fx.open(way, &[]).await;
         if way == "anonymous-once" {
             let who = person(2);
-            fx.run(BOSS, "survey.invite", &s, &[("person.1", &who)])
+            fx.run(BOSS, "surveys.invite", &s, &[("person.1", &who)])
                 .await
                 .unwrap();
             let token = fx.post.0.lock().unwrap()[0].1.clone();
             let args = [("token", token.as_str()), (f.as_str(), "x")];
-            fx.run(2, "survey.response.submit", &s, &args)
+            fx.run(2, "surveys.response.submit", &s, &args)
                 .await
                 .unwrap();
         } else {
@@ -180,7 +180,7 @@ async fn a_group_below_the_floor_is_refused() {
             .run_as(
                 BOSS,
                 fs_interfaces::module::Actor::Person,
-                "survey.create",
+                "surveys.create",
                 None,
                 &args,
             )

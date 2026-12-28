@@ -89,7 +89,7 @@ fn known(name: &str) -> bool {
 
 pub(super) struct Submit(pub(super) Ports);
 impl Script for Submit {
-    const KEY: &'static str = "survey.response.submit";
+    const KEY: &'static str = "surveys.response.submit";
     async fn run(&self, c: &Conn<'_>, sent: &Stamped) -> Result<ObjectId, Refusal> {
         let id = record(sent)?;
         let args = Args::of(sent, known)?;
@@ -113,7 +113,7 @@ impl Script for Submit {
 /// A draft: only for ways that keep the person.
 pub(super) struct Save(pub(super) Ports);
 impl Script for Save {
-    const KEY: &'static str = "survey.response.save";
+    const KEY: &'static str = "surveys.response.save";
     async fn run(&self, c: &Conn<'_>, sent: &Stamped) -> Result<ObjectId, Refusal> {
         let id = record(sent)?;
         let args = Args::of(sent, |n| n.starts_with("answer."))?;

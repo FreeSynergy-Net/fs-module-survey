@@ -77,7 +77,7 @@ async fn put(c: &Conn<'_>, id: ObjectId, row: &SurveyRow, now: i64) -> Result<()
 
 pub(super) struct Create;
 impl Script for Create {
-    const KEY: &'static str = "survey.create";
+    const KEY: &'static str = "surveys.create";
     async fn run(&self, c: &Conn<'_>, sent: &Stamped) -> Result<ObjectId, Refusal> {
         // The two locks narrow only, and only at creation (module C sets them).
         let args = Args::of(sent, |n| {
@@ -114,7 +114,7 @@ impl Script for Create {
 
 pub(super) struct Update;
 impl Script for Update {
-    const KEY: &'static str = "survey.update";
+    const KEY: &'static str = "surveys.update";
     async fn run(&self, c: &Conn<'_>, sent: &Stamped) -> Result<ObjectId, Refusal> {
         let id = record(sent)?;
         let row = apply(draft(c, id).await?, &Args::of(sent, known)?)?;
@@ -126,7 +126,7 @@ impl Script for Update {
 
 pub(super) struct Classify;
 impl Script for Classify {
-    const KEY: &'static str = "survey.classify";
+    const KEY: &'static str = "surveys.classify";
     fn admits_store(&self, store: &Store, sent: &Stamped) -> Result<(), Refusal> {
         let sensitive = Sensitive::shipped();
         let args = Args::of(sent, |n| n.starts_with("category."))?;

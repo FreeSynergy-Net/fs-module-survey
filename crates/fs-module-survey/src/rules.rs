@@ -20,9 +20,9 @@ pub const NO_CONNECTION: &str = "no-connection";
 
 /// The commands of the people who answer: the rules let them through, the door decides.
 pub const ANSWERING: [&str; 3] = [
-    "survey.response.submit",
-    "survey.response.save",
-    "survey.response.voluntary",
+    "surveys.response.submit",
+    "surveys.response.save",
+    "surveys.response.voluntary",
 ];
 
 /// A person themselves: the actor is a person AND this is no run (a workflow step carries the person's actor).
@@ -64,10 +64,10 @@ impl Decide<Ask<'_>> for SurveyRules {
         if !matches!(ask.who.caller(), Caller::Connection { .. }) {
             return Ruling::No(Denied::fixed(NO_CONNECTION));
         }
-        if ask.command == "survey.create" || ANSWERING.contains(&ask.command) {
+        if ask.command == "surveys.create" || ANSWERING.contains(&ask.command) {
             return Ruling::Yes(Allowed::new());
         }
-        if ask.command == "survey.allow-ai" && !in_person(ask.who) {
+        if ask.command == "surveys.allow-ai" && !in_person(ask.who) {
             return Ruling::No(Denied::fixed(NOT_A_PERSON));
         }
         if self.made(ask.who, ask.record) {

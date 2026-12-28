@@ -38,7 +38,7 @@ async fn a_nested_condition_is_stored_as_rows_and_the_door_follows_it() {
     assert_eq!(fx.count(ROWS).await, 8);
     let deep = "SELECT COUNT(*) FROM survey_condition WHERE path = '2.1.arg.value'";
     assert_eq!(fx.count(deep).await, 1);
-    fx.run(BOSS, "survey.publish", &s, &[]).await.unwrap();
+    fx.run(BOSS, "surveys.publish", &s, &[]).await.unwrap();
     let choice = format!("answer.{pick}.1.option");
     let why = format!("answer.{text}.1.text");
     let rest = format!("answer.{more}.1.text");
@@ -48,15 +48,15 @@ async fn a_nested_condition_is_stored_as_rows_and_the_door_follows_it() {
     let no = (why.as_str(), "no");
     let x = (rest.as_str(), "x");
     for args in [[june, no, x], [july, sun, x]] {
-        let refused = fx.run(2, "survey.response.submit", &s, &args).await;
+        let refused = fx.run(2, "surveys.response.submit", &s, &args).await;
         assert_eq!(refused.unwrap_err().detail(), "question-not-asked");
     }
-    let missing = fx.run(2, "survey.response.submit", &s, &[june, sun]).await;
+    let missing = fx.run(2, "surveys.response.submit", &s, &[june, sun]).await;
     let missing = missing.unwrap_err();
     assert_eq!(missing.detail(), "required-question-not-answered");
     let all = [june, sun, x];
-    fx.run(2, "survey.response.submit", &s, &all).await.unwrap();
-    fx.run(3, "survey.response.submit", &s, &[june, no])
+    fx.run(2, "surveys.response.submit", &s, &all).await.unwrap();
+    fx.run(3, "surveys.response.submit", &s, &[june, no])
         .await
         .unwrap();
 }
@@ -137,7 +137,7 @@ async fn damaged(rows: &str) {
         let fx = Fx::new().await;
         let (s, [pick, ..]) = nested(&fx).await;
         if published {
-            fx.run(BOSS, "survey.publish", &s, &[]).await.unwrap();
+            fx.run(BOSS, "surveys.publish", &s, &[]).await.unwrap();
         }
         let c = fx.store.layer().begin().await.unwrap();
         let sql = format!("DELETE FROM survey_condition WHERE {rows}");
@@ -146,9 +146,9 @@ async fn damaged(rows: &str) {
         let choice = format!("answer.{pick}.1.option");
         let answer = [(choice.as_str(), "b")];
         let said = if published {
-            fx.run(2, "survey.response.submit", &s, &answer).await
+            fx.run(2, "surveys.response.submit", &s, &answer).await
         } else {
-            fx.run(BOSS, "survey.publish", &s, &[]).await
+            fx.run(BOSS, "surveys.publish", &s, &[]).await
         };
         let refused = said.expect_err("damage is never a smaller condition");
         assert_eq!(refused.detail(), "store-damaged", "{rows} {published}");
@@ -218,18 +218,18 @@ async fn a_skipped_question_is_open_and_an_empty_one_is_no() {
         ("condition.1.arg.value", "no"),
     ];
     set(&fx, &last, &not_no).await.unwrap();
-    fx.run(BOSS, "survey.publish", &s, &[]).await.unwrap();
+    fx.run(BOSS, "surveys.publish", &s, &[]).await.unwrap();
     let choice = format!("answer.{pick}.1.option");
     let why = format!("answer.{text}.1.text");
     let rest = format!("answer.{last}.1.text");
     let (why, x) = ((why.as_str(), "sun"), (rest.as_str(), "x"));
     // `mid` skipped: nobody was asked, so `not` does not turn that into a yes.
     let skipped = [(choice.as_str(), "b"), why, x];
-    let refused = fx.run(2, "survey.response.submit", &s, &skipped).await;
+    let refused = fx.run(2, "surveys.response.submit", &s, &skipped).await;
     assert_eq!(refused.unwrap_err().detail(), "question-not-asked");
     // `mid` reached and left empty: it is known that it does not say `no`.
     let empty = [(choice.as_str(), "a"), why, x];
-    fx.run(2, "survey.response.submit", &s, &empty)
+    fx.run(2, "surveys.response.submit", &s, &empty)
         .await
         .unwrap();
 }

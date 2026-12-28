@@ -153,7 +153,7 @@ pub async fn load(store: &Store, owner: &PersonRef, at: Utc) -> Result<Vec<Strin
                     .to_string(),
             ),
         ];
-        let id = run.command(&creator, "survey.create", None, &head).await?;
+        let id = run.command(&creator, "surveys.create", None, &head).await?;
         let mut sheets: Vec<Vec<(String, String)>> =
             vec![Vec::new(); list(survey, "respondents").len()];
         for q in list(survey, "questions") {
@@ -161,7 +161,7 @@ pub async fn load(store: &Store, owner: &PersonRef, at: Utc) -> Result<Vec<Strin
             let added = run
                 .command(
                     &creator,
-                    "survey.question.add",
+                    "surveys.question.add",
                     Some(&id),
                     &question_args(q)?,
                 )
@@ -177,14 +177,14 @@ pub async fn load(store: &Store, owner: &PersonRef, at: Utc) -> Result<Vec<Strin
                 }
             }
         }
-        run.command(&creator, "survey.publish", Some(&id), &[])
+        run.command(&creator, "surveys.publish", Some(&id), &[])
             .await?;
         for (person, sheet) in list(survey, "respondents").iter().zip(&sheets) {
             let who = context(person.as_str().ok_or_else(damaged)?, Actor::Person)?;
-            run.command(&who, "survey.response.submit", Some(&id), sheet)
+            run.command(&who, "surveys.response.submit", Some(&id), sheet)
                 .await?;
         }
-        run.command(&creator, "survey.close", Some(&id), &[])
+        run.command(&creator, "surveys.close", Some(&id), &[])
             .await?;
         made.push(id);
     }

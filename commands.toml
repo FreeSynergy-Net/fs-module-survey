@@ -1,376 +1,376 @@
 # Source of catalog/commands.json (`fs-blueprint commands`); the crate fs-module-survey embeds a copy (a test holds the two equal).
 # All words of the survey module are NATIVES ("declared = handled"): the Rust of crates/fs-module-survey serves every one of them. No sheet word and no kind with generic words yet:
 # a generic create or update cannot express the floor of the anonymous ways (an anonymous way needs a minimum group size), so it would be a way around it (card in CHECKLIST.md).
-module = "survey"
-contract = "survey"
+module = "surveys"
+contract = "surveys"
 scope = "own-contract"
 form_source_level = 2
 contract_version = "0.1.0"
 requires = [{ module = "person", required = true, at_least = "0.5.0" }]
 
 [[commands]]
-capability = "survey.create"
+capability = "surveys.create"
 object = "Survey"
 activity = "Create"
 call = "FormSource.invoke"
-label = "survey.cmd.survey-create"
+label = "surveys.cmd.survey-create"
 access = "write"
-help = { topic = "survey-create", text = "survey.help.create" }
+help = { topic = "survey-create", text = "surveys.help.create" }
 
 [[commands.params]]
 path = "name"
 type = "text"
 required = true
-label = "survey.param.name"
+label = "surveys.param.name"
 
 [[commands.params]]
 path = "way"
 type = "text"
 required = true
-label = "survey.param.way"
+label = "surveys.param.way"
 
 [[commands.params]]
 path = "min_group"
 type = "number"
 required = false
-label = "survey.param.min_group"
+label = "surveys.param.min_group"
 
 [[commands.params]]
 path = "admits"
 type = "text"
 required = false
-label = "survey.param.admits"
+label = "surveys.param.admits"
 
 [[commands.params]]
 path = "ai_locked"
 type = "text"
 required = false
-label = "survey.param.ai_locked"
+label = "surveys.param.ai_locked"
 
 [[commands.params]]
 path = "admits_locked"
 type = "text"
 required = false
-label = "survey.param.admits_locked"
+label = "surveys.param.admits_locked"
 
 [[commands]]
-capability = "survey.update"
+capability = "surveys.update"
 object = "Survey"
 activity = "Update"
 call = "FormSource.invoke"
-label = "survey.cmd.survey-update"
+label = "surveys.cmd.survey-update"
 access = "write"
-help = { topic = "survey-update", text = "survey.help.update" }
+help = { topic = "survey-update", text = "surveys.help.update" }
 
 [[commands.params]]
 path = "name"
 type = "text"
 required = false
-label = "survey.param.name"
+label = "surveys.param.name"
 
 [[commands.params]]
 path = "way"
 type = "text"
 required = false
-label = "survey.param.way"
+label = "surveys.param.way"
 
 [[commands.params]]
 path = "min_group"
 type = "number"
 required = false
-label = "survey.param.min_group"
+label = "surveys.param.min_group"
 
 [[commands.params]]
 path = "admits"
 type = "text"
 required = false
-label = "survey.param.admits"
+label = "surveys.param.admits"
 
 [[commands]]
-capability = "survey.classify"
+capability = "surveys.classify"
 object = "Survey"
 activity = "Update"
 call = "FormSource.invoke"
-label = "survey.cmd.survey-classify"
+label = "surveys.cmd.survey-classify"
 access = "write"
-help = { topic = "survey-classify", text = "survey.help.classify" }
+help = { topic = "survey-classify", text = "surveys.help.classify" }
 
 [[commands.params]]
 path = "category.<n>"
 type = "text"
 required = false
-label = "survey.param.category"
+label = "surveys.param.category"
 
 [[commands]]
-capability = "survey.question.add"
+capability = "surveys.question.add"
 object = "Survey"
 activity = "Add"
 call = "FormSource.invoke"
-label = "survey.cmd.question-add"
+label = "surveys.cmd.question-add"
 access = "write"
-help = { topic = "question-add", text = "survey.help.question-add" }
+help = { topic = "question-add", text = "surveys.help.question-add" }
 
 [[commands.params]]
 path = "kind"
 type = "text"
 required = true
-label = "survey.param.kind"
+label = "surveys.param.kind"
 
 [[commands.params]]
 path = "title"
 type = "text"
 required = false
-label = "survey.param.title"
+label = "surveys.param.title"
 
 [[commands.params]]
 path = "required"
 type = "bool"
 required = false
-label = "survey.param.required"
+label = "surveys.param.required"
 
 [[commands.params]]
 path = "min"
 type = "number"
 required = false
-label = "survey.param.min"
+label = "surveys.param.min"
 
 [[commands.params]]
 path = "max"
 type = "number"
 required = false
-label = "survey.param.max"
+label = "surveys.param.max"
 
 [[commands.params]]
 path = "option.<n>.id"
 type = "text"
 required = false
-label = "survey.param.option.id"
+label = "surveys.param.option.id"
 
 [[commands.params]]
 path = "option.<n>.label"
 type = "text"
 required = false
-label = "survey.param.option.label"
+label = "surveys.param.option.label"
 
 [[commands]]
-capability = "survey.question.update"
+capability = "surveys.question.update"
 object = "Survey"
 activity = "Update"
 call = "FormSource.invoke"
-label = "survey.cmd.question-update"
+label = "surveys.cmd.question-update"
 access = "write"
-help = { topic = "question-update", text = "survey.help.question-update" }
+help = { topic = "question-update", text = "surveys.help.question-update" }
 
 [[commands.params]]
 path = "title"
 type = "text"
 required = false
-label = "survey.param.title"
+label = "surveys.param.title"
 
 [[commands.params]]
 path = "required"
 type = "bool"
 required = false
-label = "survey.param.required"
+label = "surveys.param.required"
 
 [[commands.params]]
 path = "min"
 type = "number"
 required = false
-label = "survey.param.min"
+label = "surveys.param.min"
 
 [[commands.params]]
 path = "max"
 type = "number"
 required = false
-label = "survey.param.max"
+label = "surveys.param.max"
 
 [[commands.params]]
 path = "option.<n>.id"
 type = "text"
 required = false
-label = "survey.param.option.id"
+label = "surveys.param.option.id"
 
 [[commands.params]]
 path = "option.<n>.label"
 type = "text"
 required = false
-label = "survey.param.option.label"
+label = "surveys.param.option.label"
 
 [[commands]]
-capability = "survey.question.move"
+capability = "surveys.question.move"
 object = "Survey"
 activity = "Update"
 call = "FormSource.invoke"
-label = "survey.cmd.question-move"
+label = "surveys.cmd.question-move"
 access = "write"
-help = { topic = "question-move", text = "survey.help.question-move" }
+help = { topic = "question-move", text = "surveys.help.question-move" }
 
 [[commands.params]]
 path = "position"
 type = "number"
 required = true
-label = "survey.param.position"
+label = "surveys.param.position"
 
 [[commands]]
-capability = "survey.question.remove"
+capability = "surveys.question.remove"
 object = "Survey"
 activity = "Remove"
 call = "FormSource.invoke"
-label = "survey.cmd.question-remove"
+label = "surveys.cmd.question-remove"
 access = "delete"
-help = { topic = "question-remove", text = "survey.help.question-remove" }
+help = { topic = "question-remove", text = "surveys.help.question-remove" }
 
 [[commands]]
-capability = "survey.logic.set"
+capability = "surveys.logic.set"
 object = "Survey"
 activity = "Update"
 call = "FormSource.invoke"
-label = "survey.cmd.logic-set"
+label = "surveys.cmd.logic-set"
 access = "write"
-help = { topic = "logic-set", text = "survey.help.logic-set" }
+help = { topic = "logic-set", text = "surveys.help.logic-set" }
 
 [[commands.params]]
 path = "condition.<path>"
 type = "text"
 required = false
-label = "survey.param.condition"
+label = "surveys.param.condition"
 
 [[commands]]
-capability = "survey.publish"
+capability = "surveys.publish"
 object = "Survey"
 activity = "Update"
 call = "FormSource.invoke"
-label = "survey.cmd.survey-publish"
+label = "surveys.cmd.survey-publish"
 access = "write"
-help = { topic = "survey-publish", text = "survey.help.publish" }
+help = { topic = "survey-publish", text = "surveys.help.publish" }
 
 [[commands]]
-capability = "survey.close"
+capability = "surveys.close"
 object = "Survey"
 activity = "Update"
 call = "FormSource.invoke"
-label = "survey.cmd.survey-close"
+label = "surveys.cmd.survey-close"
 access = "write"
-help = { topic = "survey-close", text = "survey.help.close" }
+help = { topic = "survey-close", text = "surveys.help.close" }
 
 [[commands]]
-capability = "survey.reopen"
+capability = "surveys.reopen"
 object = "Survey"
 activity = "Update"
 call = "FormSource.invoke"
-label = "survey.cmd.survey-reopen"
+label = "surveys.cmd.survey-reopen"
 access = "write"
-help = { topic = "survey-reopen", text = "survey.help.reopen" }
+help = { topic = "survey-reopen", text = "surveys.help.reopen" }
 
 [[commands]]
-capability = "survey.archive"
+capability = "surveys.archive"
 object = "Survey"
 activity = "Update"
 call = "FormSource.invoke"
-label = "survey.cmd.survey-archive"
+label = "surveys.cmd.survey-archive"
 access = "write"
-help = { topic = "survey-archive", text = "survey.help.archive" }
+help = { topic = "survey-archive", text = "surveys.help.archive" }
 
 [[commands]]
-capability = "survey.delete"
+capability = "surveys.delete"
 object = "Survey"
 activity = "Delete"
 call = "FormSource.invoke"
-label = "survey.cmd.survey-delete"
+label = "surveys.cmd.survey-delete"
 access = "delete"
-revert = "survey.restore"
-help = { topic = "survey-delete", text = "survey.help.delete" }
+revert = "surveys.restore"
+help = { topic = "survey-delete", text = "surveys.help.delete" }
 
 [[commands]]
-capability = "survey.restore"
+capability = "surveys.restore"
 object = "Survey"
 activity = "Update"
 call = "FormSource.invoke"
-label = "survey.cmd.survey-restore"
+label = "surveys.cmd.survey-restore"
 access = "write"
-help = { topic = "survey-restore", text = "survey.help.restore" }
+help = { topic = "survey-restore", text = "surveys.help.restore" }
 
 [[commands]]
-capability = "survey.purge"
+capability = "surveys.purge"
 object = "Survey"
 activity = "Delete"
 call = "FormSource.invoke"
-label = "survey.cmd.survey-purge"
+label = "surveys.cmd.survey-purge"
 access = "delete"
-help = { topic = "survey-purge", text = "survey.help.purge" }
+help = { topic = "survey-purge", text = "surveys.help.purge" }
 
 [[commands]]
-capability = "survey.invite"
+capability = "surveys.invite"
 object = "Survey"
 activity = "Update"
 call = "FormSource.invoke"
-label = "survey.cmd.survey-invite"
+label = "surveys.cmd.survey-invite"
 access = "write"
-help = { topic = "survey-invite", text = "survey.help.invite" }
+help = { topic = "survey-invite", text = "surveys.help.invite" }
 
 [[commands.params]]
 path = "person.<n>"
 type = "text"
 required = true
-label = "survey.param.person"
+label = "surveys.param.person"
 
 [[commands]]
-capability = "survey.widen"
+capability = "surveys.widen"
 object = "Survey"
 activity = "Update"
 call = "FormSource.invoke"
-label = "survey.cmd.survey-widen"
+label = "surveys.cmd.survey-widen"
 access = "write"
-help = { topic = "survey-widen", text = "survey.help.widen" }
+help = { topic = "survey-widen", text = "surveys.help.widen" }
 
 [[commands]]
-capability = "survey.allow-ai"
+capability = "surveys.allow-ai"
 object = "Survey"
 activity = "Update"
 call = "FormSource.invoke"
-label = "survey.cmd.survey-allow-ai"
+label = "surveys.cmd.survey-allow-ai"
 access = "write"
-help = { topic = "survey-allow-ai", text = "survey.help.allow-ai" }
+help = { topic = "survey-allow-ai", text = "surveys.help.allow-ai" }
 
 [[commands.params]]
 path = "allowed"
 type = "text"
 required = true
-label = "survey.param.allowed"
+label = "surveys.param.allowed"
 
 [[commands]]
-capability = "survey.response.submit"
+capability = "surveys.response.submit"
 object = "Survey"
 activity = "Create"
 call = "FormSource.invoke"
-label = "survey.cmd.response-submit"
+label = "surveys.cmd.response-submit"
 access = "write"
-help = { topic = "response-submit", text = "survey.help.response-submit" }
+help = { topic = "response-submit", text = "surveys.help.response-submit" }
 
 [[commands.params]]
 path = "answer.<question>.<n>.<part>"
 type = "text"
 required = false
-label = "survey.param.answer"
+label = "surveys.param.answer"
 
 [[commands.params]]
 path = "token"
 type = "text"
 required = false
-label = "survey.param.token"
+label = "surveys.param.token"
 
 [[commands]]
-capability = "survey.response.save"
+capability = "surveys.response.save"
 object = "Survey"
 activity = "Update"
 call = "FormSource.invoke"
-label = "survey.cmd.response-save"
+label = "surveys.cmd.response-save"
 access = "write"
-help = { topic = "response-save", text = "survey.help.response-save" }
+help = { topic = "response-save", text = "surveys.help.response-save" }
 
 [[commands.params]]
 path = "answer.<question>.<n>.<part>"
 type = "text"
 required = false
-label = "survey.param.answer"
+label = "surveys.param.answer"

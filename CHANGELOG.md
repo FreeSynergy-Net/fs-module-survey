@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- BREAKING (module word wave 28.12.2026, user rule: objects singular, modules plural; cut row A2 11816): the module and contract word `survey` is now `surveys`: `commands.toml` header, the 20 capability keys (`surveys.create` ... `surveys.response.submit`), the text keys of labels, params and help (`surveys.cmd.*`, `surveys.param.*`, `surveys.help.*`), `catalog/commands.json` and its embedded copy, the provider and module name of the service. No alias: the old keys are gone. The contract id and version stay. The object stays `Survey`; the stored admits value `survey.invited` is unchanged (card in CHECKLIST.md). Written with the help of Claude Sonnet 5.5 (Anthropic).
+
 - Changed (written with AI help, Claude Sonnet 5.5): the source of the commands is now `commands.toml` at the repo root (the sheet shape of the other modules); `catalog/commands.json` and the copy the crate embeds are GENERATED from it by `fs-blueprint commands` and no longer written by hand. The help texts are keys (`survey.help.*`) with their words in `texts/en.mf2` and `texts/de.mf2`; the 20 words, their parameters and their behaviour are the same. All 20 words are natives (the Rust of the crate serves them); the sheet declares no kind with generic words, and a row says so.
 
 ## 0.0.2 - 19.12.2026

@@ -89,7 +89,7 @@ fn the_words_pair_up_and_cover_every_label() {
     let forms: Value = serde_json::from_str(FORMS).unwrap();
     for f in forms.as_array().unwrap() {
         for field in f["fields"].as_object().unwrap().keys() {
-            labels.insert(format!("survey.field.{field}"));
+            labels.insert(format!("surveys.field.{field}"));
         }
     }
     for (language, text) in [("en", EN), ("de", DE)] {

@@ -19,7 +19,7 @@ use crate::store::{put_condition, questions};
 
 pub(super) struct Set;
 impl Script for Set {
-    const KEY: &'static str = "survey.logic.set";
+    const KEY: &'static str = "surveys.logic.set";
     async fn run(&self, c: &Conn<'_>, sent: &Stamped) -> Result<ObjectId, Refusal> {
         let (survey, id) = of_record(c, sent).await?;
         Args::of(sent, |n| n.starts_with("condition."))?;

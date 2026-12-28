@@ -11,7 +11,7 @@ use crate::store::{Store, answered, layer, lines};
 
 const LIMIT: usize = 50;
 /// What a page offers on the set.
-const MAY_SET: [&str; 1] = ["survey.create"];
+const MAY_SET: [&str; 1] = ["surveys.create"];
 
 pub(super) async fn page(
     store: &Store,

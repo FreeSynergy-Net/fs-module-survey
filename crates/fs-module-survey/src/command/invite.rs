@@ -21,7 +21,7 @@ use crate::way::{self, Class};
 /// invitee who may not take part, or one delivery that fails, refuses the whole call: nothing is kept.
 pub(super) struct Invite(pub(super) Ports);
 impl Script for Invite {
-    const KEY: &'static str = "survey.invite";
+    const KEY: &'static str = "surveys.invite";
     async fn run(&self, c: &Conn<'_>, sent: &Stamped) -> Result<ObjectId, Refusal> {
         let id = record(sent)?;
         let args = Args::of(sent, |n| n.starts_with("person."))?;
@@ -70,7 +70,7 @@ impl Script for Invite {
 /// can grow, and with the rule "the electorate after is strictly larger".
 pub(super) struct Widen;
 impl Script for Widen {
-    const KEY: &'static str = "survey.widen";
+    const KEY: &'static str = "surveys.widen";
     async fn run(&self, c: &Conn<'_>, sent: &Stamped) -> Result<ObjectId, Refusal> {
         let id = record(sent)?;
         Args::of(sent, |_| false)?;
@@ -89,7 +89,7 @@ impl Script for Widen {
 /// refused.
 pub(super) struct AllowAi(pub(super) Ports);
 impl Script for AllowAi {
-    const KEY: &'static str = "survey.allow-ai";
+    const KEY: &'static str = "surveys.allow-ai";
     async fn run(&self, c: &Conn<'_>, sent: &Stamped) -> Result<ObjectId, Refusal> {
         let id = record(sent)?;
         let args = Args::of(sent, |n| n == "allowed")?;

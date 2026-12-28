@@ -37,7 +37,7 @@ pub(super) async fn of_record(
 /// The record is the survey; the answer names the new question.
 pub(super) struct Add;
 impl Script for Add {
-    const KEY: &'static str = "survey.question.add";
+    const KEY: &'static str = "surveys.question.add";
     async fn run(&self, c: &Conn<'_>, sent: &Stamped) -> Result<ObjectId, Refusal> {
         let survey = record(sent)?;
         draft(c, survey).await?;
@@ -58,7 +58,7 @@ impl Script for Add {
 
 pub(super) struct Update;
 impl Script for Update {
-    const KEY: &'static str = "survey.question.update";
+    const KEY: &'static str = "surveys.question.update";
     async fn run(&self, c: &Conn<'_>, sent: &Stamped) -> Result<ObjectId, Refusal> {
         let (survey, id) = of_record(c, sent).await?;
         // The kind of a question never changes.
@@ -73,7 +73,7 @@ impl Script for Update {
 
 pub(super) struct Move;
 impl Script for Move {
-    const KEY: &'static str = "survey.question.move";
+    const KEY: &'static str = "surveys.question.move";
     async fn run(&self, c: &Conn<'_>, sent: &Stamped) -> Result<ObjectId, Refusal> {
         let (survey, id) = of_record(c, sent).await?;
         let args = Args::of(sent, |n| n == "position")?;
@@ -92,7 +92,7 @@ impl Script for Move {
 
 pub(super) struct Remove;
 impl Script for Remove {
-    const KEY: &'static str = "survey.question.remove";
+    const KEY: &'static str = "surveys.question.remove";
     async fn run(&self, c: &Conn<'_>, sent: &Stamped) -> Result<ObjectId, Refusal> {
         let (survey, id) = of_record(c, sent).await?;
         Args::of(sent, |_| false)?;

@@ -59,7 +59,7 @@ impl Fx {
 
     async fn survey(&self, way: &str) -> String {
         let args = [("name", "Summer"), ("way", way)];
-        self.run("survey.create", None, &args).await.unwrap().record
+        self.run("surveys.create", None, &args).await.unwrap().record
     }
 }
 
@@ -78,46 +78,46 @@ async fn a_survey_is_designed_published_and_closed() {
     let s = fx.survey("named").await;
     let on = Some(s.as_str());
     assert!(
-        fx.run("survey.publish", on, &[]).await.is_err(),
+        fx.run("surveys.publish", on, &[]).await.is_err(),
         "no question yet"
     );
     let first = fx
-        .run("survey.question.add", on, &PICK)
+        .run("surveys.question.add", on, &PICK)
         .await
         .unwrap()
         .record;
     let text = [("kind", "text"), ("title", "Why?")];
     let second = fx
-        .run("survey.question.add", on, &text)
+        .run("surveys.question.add", on, &text)
         .await
         .unwrap()
         .record;
     let q = Some(second.as_str());
-    fx.run("survey.question.move", q, &[("position", "1")])
+    fx.run("surveys.question.move", q, &[("position", "1")])
         .await
         .unwrap();
-    fx.run("survey.question.update", q, &[("title", "Why then?")])
+    fx.run("surveys.question.update", q, &[("title", "Why then?")])
         .await
         .unwrap();
     assert!(
-        fx.run("survey.question.update", q, &[("kind", "scale")])
+        fx.run("surveys.question.update", q, &[("kind", "scale")])
             .await
             .is_err()
     );
-    fx.run("survey.question.remove", Some(&first), &[])
+    fx.run("surveys.question.remove", Some(&first), &[])
         .await
         .unwrap();
-    fx.run("survey.classify", on, &[("category.1", "club")])
+    fx.run("surveys.classify", on, &[("category.1", "club")])
         .await
         .unwrap();
-    fx.run("survey.publish", on, &[]).await.unwrap();
-    assert!(fx.run("survey.update", on, &[("name", "x")]).await.is_err());
-    assert!(fx.run("survey.question.add", on, &PICK).await.is_err());
+    fx.run("surveys.publish", on, &[]).await.unwrap();
+    assert!(fx.run("surveys.update", on, &[("name", "x")]).await.is_err());
+    assert!(fx.run("surveys.question.add", on, &PICK).await.is_err());
     for step in [
-        "survey.close",
-        "survey.reopen",
-        "survey.close",
-        "survey.archive",
+        "surveys.close",
+        "surveys.reopen",
+        "surveys.close",
+        "surveys.archive",
     ] {
         fx.run(step, on, &[]).await.unwrap();
     }
@@ -129,15 +129,15 @@ async fn admits_takes_one_leaf_and_the_public_way_does_not_open() {
     let s = fx.survey("public").await;
     let on = Some(s.as_str());
     assert!(
-        fx.run("survey.update", on, &[("admits", "group.member")])
+        fx.run("surveys.update", on, &[("admits", "group.member")])
             .await
             .is_err()
     );
-    fx.run("survey.update", on, &[("admits", "survey.invited")])
+    fx.run("surveys.update", on, &[("admits", "survey.invited")])
         .await
         .unwrap();
-    fx.run("survey.question.add", on, &PICK).await.unwrap();
-    let said = fx.run("survey.publish", on, &[]).await.unwrap_err();
+    fx.run("surveys.question.add", on, &PICK).await.unwrap();
+    let said = fx.run("surveys.publish", on, &[]).await.unwrap_err();
     assert_eq!(said.detail(), "way-not-built-yet");
 }
 
@@ -146,17 +146,17 @@ async fn trash_restore_purge() {
     let fx = Fx::new().await;
     let s = fx.survey("named").await;
     let on = Some(s.as_str());
-    fx.run("survey.question.add", on, &PICK).await.unwrap();
+    fx.run("surveys.question.add", on, &PICK).await.unwrap();
     assert!(
-        fx.run("survey.purge", on, &[]).await.is_err(),
+        fx.run("surveys.purge", on, &[]).await.is_err(),
         "not in the trash"
     );
-    fx.run("survey.delete", on, &[]).await.unwrap();
-    assert!(fx.run("survey.update", on, &[("name", "x")]).await.is_err());
-    fx.run("survey.restore", on, &[]).await.unwrap();
-    fx.run("survey.delete", on, &[]).await.unwrap();
-    fx.run("survey.purge", on, &[]).await.unwrap();
-    assert!(fx.run("survey.restore", on, &[]).await.is_err());
+    fx.run("surveys.delete", on, &[]).await.unwrap();
+    assert!(fx.run("surveys.update", on, &[("name", "x")]).await.is_err());
+    fx.run("surveys.restore", on, &[]).await.unwrap();
+    fx.run("surveys.delete", on, &[]).await.unwrap();
+    fx.run("surveys.purge", on, &[]).await.unwrap();
+    assert!(fx.run("surveys.restore", on, &[]).await.is_err());
 }
 
 #[test]

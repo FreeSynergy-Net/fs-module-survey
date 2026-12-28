@@ -25,7 +25,7 @@ use crate::rules::SurveyRules;
 use crate::store::{Ledger, Store};
 
 /// Who the module says it is: the module name and the contract.
-pub const PROVIDER: &str = "survey";
+pub const PROVIDER: &str = "surveys";
 
 /// The survey module over one store.
 pub struct SurveyCore {

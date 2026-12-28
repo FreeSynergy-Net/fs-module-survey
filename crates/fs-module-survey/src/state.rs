@@ -74,10 +74,10 @@ impl SurveyState {
     #[must_use]
     pub fn offers(self) -> &'static [&'static str] {
         match self {
-            Self::Draft => &["survey.update", "survey.publish", "survey.delete"],
-            Self::Open => &["survey.close"],
-            Self::Closed => &["survey.reopen", "survey.archive"],
-            Self::Archived => &["survey.delete"],
+            Self::Draft => &["surveys.update", "surveys.publish", "surveys.delete"],
+            Self::Open => &["surveys.close"],
+            Self::Closed => &["surveys.reopen", "surveys.archive"],
+            Self::Archived => &["surveys.delete"],
         }
     }
 }

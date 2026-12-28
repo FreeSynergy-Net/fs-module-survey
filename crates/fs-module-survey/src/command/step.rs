@@ -93,7 +93,7 @@ macro_rules! step {
         }
     };
 }
-step!(Publish, "survey.publish");
-step!(Close, "survey.close");
-step!(Reopen, "survey.reopen");
-step!(Archive, "survey.archive");
+step!(Publish, "surveys.publish");
+step!(Close, "surveys.close");
+step!(Reopen, "surveys.reopen");
+step!(Archive, "surveys.archive");
