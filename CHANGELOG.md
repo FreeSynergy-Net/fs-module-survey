@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Changed (AI-assisted by Claude Sonnet 5.5): the address of our crate repository is the sparse index (`.cargo/config.toml` and the source lines of `Cargo.lock`, nothing else; R5 window).
 - Changed (written with AI help, Claude Sonnet 5.5): the source of the commands is now `commands.toml` at the repo root (the sheet shape of the other modules); `catalog/commands.json` and the copy the crate embeds are GENERATED from it by `fs-blueprint commands` and no longer written by hand. The help texts are keys (`survey.help.*`) with their words in `texts/en.mf2` and `texts/de.mf2`; the 20 words, their parameters and their behaviour are the same. All 20 words are natives (the Rust of the crate serves them); the sheet declares no kind with generic words, and a row says so.
 
 ## 0.0.2 - 19.12.2026
